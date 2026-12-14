@@ -169,10 +169,6 @@ The search database is a fixed snapshot (NCBI Protein, Archaea, taxid 2157, 2026
 steps 03a/03c: downloading again gives today's records, and step 07 then stops at the check
 `expected_n_leaves: 6943` in `config/config.yaml`.
 
-## Analyses not in this repository
-
-- Cryo-EM processing (cryoSPARC, PyHI), model building (COOT, PHENIX, Maestro), DALI searches, and the
-  visual inspection of the AlphaFold models in ChimeraX are described in the Methods.
 
 ## Citation
 

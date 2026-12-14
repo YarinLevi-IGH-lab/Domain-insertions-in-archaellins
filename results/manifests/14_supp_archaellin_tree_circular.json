@@ -1,0 +1,791 @@
+{
+  "step": "14_supp_archaellin_tree_circular",
+  "run_utc": "2026-11-29T15:05:02+00:00",
+  "python": "3.11.3",
+  "params": {
+    "tree": "archaellin",
+    "newick_drawn": "results/tree/archaellin/archaellins_full.midpoint.nwk",
+    "newick_unrooted": "results/tree/archaellin/archaellins_full.nwk",
+    "width_mm": 210.0,
+    "dpi": 600,
+    "margin_mm": 3.0,
+    "start_end_deg": [
+      -355.0,
+      0.0
+    ],
+    "ladderize": true,
+    "align_leaf_label": false,
+    "leaf_label_size": 0,
+    "tree_r_lim": [
+      3.0,
+      84.0
+    ],
+    "ring_r_lim": {
+      "motility_FlaH": [
+        88.7,
+        90.0
+      ],
+      "motility_tandem": [
+        86.85,
+        88.15
+      ],
+      "motility_Che": [
+        85.0,
+        86.3
+      ],
+      "phylum": [
+        91.0,
+        97.0
+      ]
+    },
+    "branch_lw_pt": 0.12,
+    "branch_colour": "#52514e",
+    "structure_markers": {
+      "diameter_mm": 1.2,
+      "halo_pt": 0.5,
+      "edge_pt": {
+        "published": 0.25,
+        "this_study": 0.25,
+        "both": 0.55
+      },
+      "key_diameter_mm": 1.8,
+      "until_2026_11_29": {
+        "diameter_mm": 2.6,
+        "halo_pt": 1.8,
+        "edge_pt": {
+          "published": 0.4,
+          "this_study": 0.4,
+          "both": 1.4
+        }
+      },
+      "reason": "USER 2026-11-29 'the dots for structures (this study etc.) are huge and hide too much data': smallest size in 1.0-1.4 mm at which the three styles read apart at print size (600-dpi test strip over hairline branches); 1.2 mm keeps a 1.0 mm khaki core inside the 0.55-pt ring of 'both' (about twice the 0.25-pt outline of the others); at 1.0-1.1 mm the core is 0.8-0.9 mm and the ring reads almost as a black dot. Area incl. halo 18% of before."
+    },
+    "motility_tracks": {
+      "order_outer_to_inner": [
+        "FlaH",
+        "tandem",
+        "Che"
+      ],
+      "columns": {
+        "FlaH": "has_FlaH_locus",
+        "tandem": "has_tandem_archaellin",
+        "Che": "has_chemotaxis_gene"
+      },
+      "state_colours": {
+        "present": "#00C800",
+        "absent": "#C60000",
+        "not assessable": "#ffffff"
+      },
+      "not_assessable_drawn": false,
+      "frame": {
+        "colour": "#CCCCCC",
+        "lw_pt": 0.25,
+        "zorder": 0.99
+      },
+      "label_pt": 5.5,
+      "key_rows": [
+        "FlaH locus (outer)",
+        "tandem archaellin (middle)",
+        "Che, chemotaxis gene (inner)"
+      ],
+      "track_rule": "step 11 window rule for FlaH, tandem and Che (absent = full window; since 2026-11-29 also tandem)",
+      "definition": {
+        "present": "has_<criterion> True",
+        "absent": "False and checked: window_status 'full window' (step 11's window rule, all three criteria; tandem since 2026-11-29)",
+        "not assessable": "otherwise (contig end inside the window = partial context; no genomic location; no CDS in the window)"
+      },
+      "rule_history": "until 2026-11-29 tandem absent when step 05's gene list held >= max_gap+1 genes on each side of the leaf's gene (gene-count rule)",
+      "colour_thresholds": {
+        "contrast_vs_page": 2.0,
+        "oklab_dE_normal": 15.0,
+        "oklab_dE_cvd_protan_deutan": 8.0,
+        "png_one_leaf_sliver_contrast": 1.5
+      },
+      "colour_history": "2026-11-29 first: present #222222, absent page, not assessable #B3B3B3; USER 2026-11-29 green/red/white"
+    },
+    "ring_columns": {
+      "outer": "phylum"
+    },
+    "leaf_table": "results/tables/tree_leaf_annotations.csv",
+    "crosscheck_file": "data/interim/archaellin_records_all.tsv",
+    "font_family_used": "Arial",
+    "font_files": [
+      "C:\\Windows\\Fonts\\arial.ttf",
+      "C:\\Windows\\Fonts\\arialbd.ttf"
+    ],
+    "svg_fonttype": "none",
+    "svg_hashsalt": "14_supp_archaellin_tree_circular",
+    "path_simplify": false,
+    "savefig_bbox": "standard",
+    "matplotlib": "3.11.2",
+    "software": {
+      "pycirclize": "1.10.1",
+      "matplotlib": "3.11.2",
+      "biopython": "1.88",
+      "numpy": "2.4.6",
+      "pandas": "3.0.6",
+      "fonttools": "4.68.0",
+      "pillow": "13.0.0"
+    }
+  },
+  "inputs": [
+    {
+      "path": "results\\tree\\archaellin\\archaellins_full.midpoint.nwk",
+      "sha256": "5ebb0678b6b082c72b57c15154d95bdae95c276d29fd563dee15c88364500970",
+      "bytes": 298830
+    },
+    {
+      "path": "results\\tree\\archaellin\\archaellins_full.nwk",
+      "sha256": "0eebda4e01aa91bdd95ab06c78522486625642f8797eea6c30015cdf4fb7c827",
+      "bytes": 310941
+    },
+    {
+      "path": "results\\tree\\archaellin\\leaf_map.tsv",
+      "sha256": "77e54011661218f19b7a686492e59589d42e09dc6714edaa323f32615db9aad1",
+      "bytes": 651042,
+      "lines": 6944
+    },
+    {
+      "path": "results\\tables\\tree_leaf_annotations.csv",
+      "sha256": "af1f4da0a272859bb727230ec5f1958491a5a060e3bc8b265bffa5ef6e3dc3cb",
+      "bytes": 4482566,
+      "lines": 6944
+    },
+    {
+      "path": "data\\interim\\archaellin_records_all.tsv",
+      "sha256": "28da58378f5493fec087bc838964829aa3e9432d1abdba5cc76066956b3ce154",
+      "bytes": 3737415,
+      "lines": 6944
+    },
+    {
+      "path": "data\\interim\\reference_neighbourhood_proteins.tsv",
+      "sha256": "43db971dd7c792698aa17c944b4821484603c2b9fa7c5bd04dc7dce569b49060",
+      "bytes": 30479,
+      "lines": 138
+    },
+    {
+      "path": "data\\interim\\reference_neighbourhood_proteins.fasta",
+      "sha256": "4f6614bec4863593052009898e05ccdc1e437c9c2d4217bc23b3f3eab40347f1",
+      "bytes": 58216,
+      "n_sequences": 136
+    },
+    {
+      "path": "data\\interim\\reference_structures.tsv",
+      "sha256": "1fc488473d5a732b1a1f11a6da84af94bba27139324ce43efa5c9f420d9803ab",
+      "bytes": 5649,
+      "lines": 13
+    },
+    {
+      "path": "data\\interim\\seeds\\pi_alignment.seed_info.json",
+      "sha256": "c49810eb598ad485334a61e3b62a52406d82c69ad0db1e792f8ee4943fb9fa2f",
+      "bytes": 4504
+    },
+    {
+      "path": "results\\funnel\\funnel_counts.tsv",
+      "sha256": "17e8c45af685cbec33b666fd6263e780127ca0f63c0d6a7747b87d09c160d474",
+      "bytes": 4326,
+      "lines": 21
+    },
+    {
+      "path": "results\\manifests\\07_funnel_filter.json",
+      "sha256": "70a14e0b0421c9a4ef6980b4e0501cc3b6776d9ce0ee6fb6aafbda1968da0b5b",
+      "bytes": 32724
+    },
+    {
+      "path": "results\\manifests\\08_msa_tree_archaellin.json",
+      "sha256": "a07fa7ad320a58f12e8c8e49955fd2ef71be386a1b5132b0393d3a00ff0d1748",
+      "bytes": 10967
+    },
+    {
+      "path": "results\\manifests\\03b_local_psiblast.json",
+      "sha256": "45b5f62f72f773a77dfc75b1fbab973af8ad1155e3fe8c3090537fc0bc2a2e51",
+      "bytes": 15923
+    },
+    {
+      "path": "results\\manifests\\11_archaellin_motility_table.json",
+      "sha256": "8dee0bd593b768555f3534c9ba939c5a369c292aa75d2d887cb965bf55ebc2f5",
+      "bytes": 6037
+    },
+    {
+      "path": "results\\annotation\\neighbourhood_genes.tsv",
+      "sha256": "81f7f7b5844a760062d9c09621bb37b60d11674656b8b71332c6e81b4dcbbae6",
+      "bytes": 42690958,
+      "lines": 190864
+    },
+    {
+      "path": "results\\manifests\\09_tree_annotations_archaellin.json",
+      "sha256": "5f29e472be7cda8eb9540d6aa3ca56b17357f04dbe4caa0de39d0a57b343523b",
+      "bytes": 25431
+    },
+    {
+      "path": "config\\config.yaml",
+      "sha256": "95722793372e6b6130b146f49bcb7353c2f14a2d0a049ad8b1f5aa30040026a6",
+      "bytes": 26185
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results\\figures\\SuppFig_archaellin_tree_circular.svg",
+      "sha256": "97acc4c6096369a50e37218c5711da66414b46fde4f1fe9a3bc2f28a00d2deb5",
+      "bytes": 4340681
+    },
+    {
+      "path": "results\\figures\\SuppFig_archaellin_tree_circular.png",
+      "sha256": "26965f58e297174211c6a5a75d5a47e4671953efcb9572541165e7df3b489879",
+      "bytes": 7022414
+    },
+    {
+      "path": "results\\figures\\SuppFig_archaellin_tree_circular_legend.txt",
+      "sha256": "5eb55289823f96b9e9c6f921d7b2798b526d8ab3e7eedee5de721f31703dd61b",
+      "bytes": 4916,
+      "lines": 17
+    }
+  ],
+  "stats": {
+    "n_leaves": 6943,
+    "total_branch_length": {
+      "unrooted": 1902.2365490599702,
+      "midpoint": 1902.2365546899455
+    },
+    "ring_order_leaves_unique": 6943,
+    "layout_fingerprint": {
+      "leaf_order_sha256": "ae7f64a2b2e11ba2f9e6c11b2ae7838fa5022385e4e2f1ca74201922653fc79d",
+      "branch_geometry_sha256": "99a459e441b93f1d35a42637d63969c35c6a8ddce251a6bbea2892a08f156c0d",
+      "n_branch_lines": 27760,
+      "start_end_deg": [
+        -355.0,
+        0.0
+      ],
+      "tree_r_lim": [
+        3.0,
+        84.0
+      ],
+      "r_outer": 97.0,
+      "page_w_pt": 595.275591,
+      "unit_pt": 2.980761425,
+      "centre_pt": [
+        297.637795,
+        297.637795
+      ],
+      "first_leaves": [
+        "CAD6492277.1",
+        "UPI003B4B1EEC",
+        "UPI003B4DA632"
+      ]
+    },
+    "rings": {
+      "phylum": {
+        "rectangles": 623,
+        "leaves_per_colour": {
+          "#CC6677": 4588,
+          "#332288": 925,
+          "#DDCC77": 339,
+          "#117733": 344,
+          "#BBBBBB": 46,
+          "#999933": 46,
+          "#E0E0E0": 52,
+          "#AA4499": 28,
+          "#88CCEE": 328,
+          "#44AA99": 80,
+          "#882255": 167
+        }
+      }
+    },
+    "runs": {
+      "FlaH": 1357,
+      "tandem": 1139,
+      "Che": 1297,
+      "phylum": 623
+    },
+    "scale_check": {
+      "drawn_r_root": 3.0,
+      "drawn_r_deepest_leaf": 84.0,
+      "tree_depth_subst": 6.10017839,
+      "radius_units_per_subst": 13.278300210495976,
+      "pt_per_radius_unit_measured": 2.980761425440377,
+      "pt_per_radius_unit_layout": 2.980761425440377,
+      "pt_per_subst_measured": 39.57944506286324,
+      "pt_per_subst_scalebar": 39.57944506286324,
+      "scalebar_value": 2,
+      "scalebar_length_pt": 79.15889012572643,
+      "scalebar_length_mm": 27.925497349909044
+    },
+    "tracks": {
+      "FlaH": {
+        "r_lim": [
+          88.7,
+          90.0
+        ],
+        "rectangles": 1357,
+        "leaves_per_state": {
+          "present": 3323,
+          "absent": 874,
+          "not assessable": 2746
+        }
+      },
+      "tandem": {
+        "r_lim": [
+          86.85,
+          88.15
+        ],
+        "rectangles": 1139,
+        "leaves_per_state": {
+          "present": 4096,
+          "absent": 877,
+          "not assessable": 1970
+        }
+      },
+      "Che": {
+        "r_lim": [
+          85.0,
+          86.3
+        ],
+        "rectangles": 1297,
+        "leaves_per_state": {
+          "present": 2062,
+          "absent": 1505,
+          "not assessable": 3376
+        }
+      }
+    },
+    "track_states": {
+      "FlaH": {
+        "present": 3323,
+        "absent": 874,
+        "not assessable": 2746
+      },
+      "tandem": {
+        "present": 4096,
+        "absent": 877,
+        "not assessable": 1970
+      },
+      "Che": {
+        "present": 2062,
+        "absent": 1505,
+        "not assessable": 3376
+      }
+    },
+    "track_labels": [
+      {
+        "track": "FlaH",
+        "text": "FlaH",
+        "size_pt": 5.5,
+        "width_pt": 11.61,
+        "opening_pt_at_inner_edge": 23.07,
+        "rotation_deg": -2.5,
+        "centre_angle_deg_from_north": 2.5
+      },
+      {
+        "track": "tandem",
+        "text": "tandem",
+        "size_pt": 5.5,
+        "width_pt": 18.34,
+        "opening_pt_at_inner_edge": 22.59,
+        "rotation_deg": -2.5,
+        "centre_angle_deg_from_north": 2.5
+      },
+      {
+        "track": "Che",
+        "text": "Che",
+        "size_pt": 5.5,
+        "width_pt": 10.09,
+        "opening_pt_at_inner_edge": 22.11,
+        "rotation_deg": -2.5,
+        "centre_angle_deg_from_north": 2.5
+      }
+    ],
+    "png_track_check": {
+      "FlaH": {
+        "present": {
+          "n": 251,
+          "contrast_min": 2.267,
+          "contrast_median": 2.267,
+          "centre_pixel_luminance_max": 0.4687
+        },
+        "not assessable": {
+          "n": 1110,
+          "contrast_min": 1.0,
+          "contrast_median": 1.0,
+          "centre_pixel_luminance_max": 1.0
+        },
+        "absent": {
+          "n": 149,
+          "contrast_min": 6.174,
+          "contrast_median": 6.174,
+          "centre_pixel_luminance_max": 0.1494
+        }
+      },
+      "tandem": {
+        "present": {
+          "n": 125,
+          "contrast_min": 2.267,
+          "contrast_median": 2.267,
+          "centre_pixel_luminance_max": 0.4566
+        },
+        "not assessable": {
+          "n": 724,
+          "contrast_min": 1.0,
+          "contrast_median": 1.0,
+          "centre_pixel_luminance_max": 1.0
+        },
+        "absent": {
+          "n": 123,
+          "contrast_min": 6.174,
+          "contrast_median": 6.174,
+          "centre_pixel_luminance_max": 0.1412
+        }
+      },
+      "Che": {
+        "present": {
+          "n": 154,
+          "contrast_min": 2.267,
+          "contrast_median": 2.267,
+          "centre_pixel_luminance_max": 0.4821
+        },
+        "not assessable": {
+          "n": 1827,
+          "contrast_min": 1.0,
+          "contrast_median": 1.0,
+          "centre_pixel_luminance_max": 1.0
+        },
+        "absent": {
+          "n": 293,
+          "contrast_min": 6.174,
+          "contrast_median": 6.174,
+          "centre_pixel_luminance_max": 0.1791
+        }
+      }
+    },
+    "track_colours": {
+      "oklch": {
+        "green": [
+          0.722,
+          0.246,
+          142.5
+        ],
+        "red": [
+          0.519,
+          0.213,
+          29.2
+        ]
+      },
+      "contrast_vs_page": {
+        "green": 2.267,
+        "red": 6.174
+      },
+      "red_vs_green": {
+        "normal": 43.4,
+        "protan": 37.4,
+        "deutan": 18.9,
+        "tritan": 38.9
+      },
+      "vs_phylum_ring": {
+        "green": {
+          "Halobacteriota": 16.8,
+          "Nanobdellota": 18.5,
+          "Nitrososphaerota": 22.0,
+          "Thermoproteota": 24.9,
+          "other phyla": 25.5,
+          "Candidatus Bathyarchaeota": 27.3,
+          "no data": 30.8,
+          "Methanobacteriota": 35.6,
+          "Microcaldota": 44.4,
+          "Candidatus Woesearchaeota": 47.5,
+          "Thermoplasmatota": 53.4
+        },
+        "red": {
+          "Methanobacteriota": 15.2,
+          "Candidatus Woesearchaeota": 15.3,
+          "Microcaldota": 18.2,
+          "Halobacteriota": 26.9,
+          "Thermoproteota": 30.4,
+          "Nanobdellota": 34.0,
+          "other phyla": 34.6,
+          "Thermoplasmatota": 34.7,
+          "Nitrososphaerota": 38.0,
+          "Candidatus Bathyarchaeota": 41.4,
+          "no data": 44.2
+        }
+      }
+    },
+    "motility": {
+      "n_any_criterion": 4996,
+      "not_assessable_on_all_tracks": 1499,
+      "no_criterion_no_location": 420,
+      "no_cds_leaves": [
+        "UPI003A51CD0A",
+        "WP_014011589.1"
+      ],
+      "track_rule": "step 11 window rule for FlaH, tandem and Che (absent = full window; since 2026-11-29 also tandem)",
+      "tracks_vs_step11_manifest": {
+        "FlaH": {
+          "step11_status": {
+            "not found (contig ends inside window)": 2324,
+            "yes": 3323,
+            "no (full window examined)": 876,
+            "not assessed (no genomic location)": 420
+          },
+          "no_cds_moved_to_not_assessable": 2
+        },
+        "tandem": {
+          "step11_status": {
+            "not found (contig ends inside window)": 1548,
+            "yes": 4096,
+            "no (full window examined)": 879,
+            "not assessed (no genomic location)": 420
+          },
+          "no_cds_moved_to_not_assessable": 2
+        },
+        "Che": {
+          "step11_status": {
+            "not found (contig ends inside window)": 2954,
+            "yes": 2062,
+            "no (full window examined)": 1507,
+            "not assessed (no genomic location)": 420
+          },
+          "no_cds_moved_to_not_assessable": 2
+        }
+      },
+      "neighbourhood_file": "results/annotation/neighbourhood_genes.tsv",
+      "neighbourhood_sha256": "81f7f7b5844a760062d9c09621bb37b60d11674656b8b71332c6e81b4dcbbae6",
+      "transitions_from_step11_status": {
+        "FlaH": {
+          "no (full window examined) -> absent": 874,
+          "no (full window examined) -> not assessable": 2,
+          "not assessed (no genomic location) -> not assessable": 420,
+          "not found (contig ends inside window) -> not assessable": 2324,
+          "yes -> present": 3323
+        },
+        "tandem": {
+          "no (full window examined) -> absent": 877,
+          "no (full window examined) -> not assessable": 2,
+          "not assessed (no genomic location) -> not assessable": 420,
+          "not found (contig ends inside window) -> not assessable": 1548,
+          "yes -> present": 4096
+        },
+        "Che": {
+          "no (full window examined) -> absent": 1505,
+          "no (full window examined) -> not assessable": 2,
+          "not assessed (no genomic location) -> not assessable": 420,
+          "not found (contig ends inside window) -> not assessable": 2954,
+          "yes -> present": 2062
+        }
+      },
+      "present_vs_step11_manifest": {
+        "FlaH": 3323,
+        "tandem": 4096,
+        "Che": 2062
+      }
+    },
+    "phyla": [
+      {
+        "label": "Methanobacteriota",
+        "colour": "#CC6677",
+        "n": 4588
+      },
+      {
+        "label": "Thermoplasmatota",
+        "colour": "#332288",
+        "n": 925
+      },
+      {
+        "label": "Nitrososphaerota",
+        "colour": "#DDCC77",
+        "n": 339
+      },
+      {
+        "label": "Thermoproteota",
+        "colour": "#117733",
+        "n": 344
+      },
+      {
+        "label": "Candidatus Bathyarchaeota",
+        "colour": "#88CCEE",
+        "n": 328
+      },
+      {
+        "label": "Candidatus Woesearchaeota",
+        "colour": "#882255",
+        "n": 167
+      },
+      {
+        "label": "Nanobdellota",
+        "colour": "#44AA99",
+        "n": 80
+      },
+      {
+        "label": "Halobacteriota",
+        "colour": "#999933",
+        "n": 46
+      },
+      {
+        "label": "Microcaldota",
+        "colour": "#AA4499",
+        "n": 28
+      },
+      {
+        "label": "other phyla",
+        "colour": "#BBBBBB",
+        "n": 46
+      },
+      {
+        "label": "no data",
+        "colour": "#E0E0E0",
+        "n": 52
+      }
+    ],
+    "step11_check": {
+      "leaves_compared": 6943,
+      "columns": [
+        "has_FlaH_locus",
+        "has_tandem_archaellin",
+        "has_chemotaxis_gene",
+        "FlaH_locus_status",
+        "tandem_archaellin_status",
+        "chemotaxis_gene_status",
+        "window_status",
+        "criteria_combination"
+      ],
+      "differences": 0
+    },
+    "reference_set": {
+      "n_fasta": 136,
+      "by_class": {
+        "other": 94,
+        "archaellin": 18,
+        "flaF": 4,
+        "flaG": 5,
+        "T4P_pilin": 15
+      }
+    },
+    "legend_facts": {
+      "n_hits": 7171,
+      "n_pass": 6943,
+      "n_forced": 0,
+      "n_leaves": 6943,
+      "removed_per_filter": {
+        "exclude_incomplete_sequences": 151,
+        "exclude_multi_copy_helix": 1,
+        "exclude_curated_artefacts": 0,
+        "helix_coverage": 2,
+        "reference_class": 74
+      }
+    },
+    "geometry": {
+      "page_w_mm": 210.0,
+      "page_h_mm": 253.78846788194443,
+      "margin_mm": 3.0,
+      "circle_diameter_mm": 204.0,
+      "mm_per_radius_unit": 1.0515463917525774,
+      "key_band_top_mm": 211.99999999999997,
+      "phylum_key_columns": 2,
+      "scalebar_label": "2 substitutions per site",
+      "scalebar_length_mm": 27.925497349909044,
+      "ring_width_mm_per_leaf_outer": 0.0910245891037227
+    },
+    "verification": {
+      "svg_width_pt": 595.275591,
+      "svg_height_pt": 719.400381,
+      "svg_viewbox": [
+        0.0,
+        0.0,
+        595.275591,
+        719.400381
+      ],
+      "svg_font_families": [
+        "Arial"
+      ],
+      "png_width_px": 4961,
+      "png_height_px": 5995,
+      "png_dpi": 600.0,
+      "svg_text_elements": 68,
+      "svg_bytes": 4340681,
+      "png_bytes": 7022414,
+      "expected_page_size_pt": [
+        595.276,
+        719.4
+      ],
+      "expected_png_px": [
+        4961,
+        5995
+      ],
+      "svg_markers_per_colour": {
+        "#CCBB44": 5,
+        "#000000": 10,
+        "#FFFFFF": 12
+      }
+    },
+    "structures": {
+      "7OFQ_A": {
+        "status": "published",
+        "colour": "#000000",
+        "short": "ArlB1 (7OFQ)"
+      },
+      "AAG50068.1": {
+        "status": "this_study",
+        "colour": "#CCBB44",
+        "short": "ArlB1 (this study)"
+      },
+      "ADX84219.1": {
+        "status": "published",
+        "colour": "#000000",
+        "short": "ArlB (8CWM)"
+      },
+      "CAF31222.1": {
+        "status": "published",
+        "colour": "#000000",
+        "short": "ArlB1 (5Z1L)"
+      },
+      "WP_010902680.1": {
+        "status": "published",
+        "colour": "#000000",
+        "short": "ArlB1 (9EQ7)"
+      },
+      "WP_011222137.1": {
+        "status": "both",
+        "colour": "#CCBB44",
+        "short": "ArlA2 (this study; 9V96, 9XTB)"
+      },
+      "WP_011224081.1": {
+        "status": "published",
+        "colour": "#000000",
+        "short": "ArlB (9V95)"
+      },
+      "WP_011278027.1": {
+        "status": "published",
+        "colour": "#000000",
+        "short": "ArlB (8QX4)"
+      },
+      "WP_011450070.1": {
+        "status": "published",
+        "colour": "#000000",
+        "short": "ArlB3 (5TFY)"
+      },
+      "WP_018154256.1": {
+        "status": "this_study",
+        "colour": "#CCBB44",
+        "short": "ArlB3 (this study)"
+      },
+      "WP_149586322.1": {
+        "status": "published",
+        "colour": "#000000",
+        "short": "ArlB (5O4U)"
+      },
+      "WP_393971826.1": {
+        "status": "published",
+        "colour": "#000000",
+        "short": "ArlB (8RH5)"
+      }
+    },
+    "structure_labels_with_leader": 7,
+    "structure_label_crossings": 0
+  },
+  "notes": [
+    "USER 2026-11-24: one tree (all archaellin-class sequences, no redundancy reduction); inner ring = motility context (annotation), replacing the protein-class ring of the former helix_all figure.",
+    "USER 2026-11-29: the motility combination ring (CRITERIA_COLOURS, same hues as the phylum ring) is replaced by three thin binary tracks (FlaH, tandem, Che); the leaves without any CDS in their window are not assessable on all three tracks. Until 2026-11-29 tandem absences were checked by the genes on each side (>= max_gap+1); since then (team-lead brief after USER 'I want a prior step that splits the data to full and partial context') all three tracks use step 11's window rule (absent = full window).",
+    "USER 2026-11-29 (same day): \"the motility box annotation is misleading with the gray. we should have green/red/white or something of that sort\": present green #00C800, absent red #C60000, not assessable white (nothing drawn) inside a #CCCCCC hairline frame (first version: #222222 / page / #B3B3B3).",
+    "Circular figure (pyCirclize) since 2026-11-23; annotations from the step-09 leaf table (no iTOL files since 2026-11-24); SVG + PNG only (no PDF since 2026-11-24); the unrooted layouts are made by step 14b.",
+    "Midpoint rooting is for display only (FastTree trees are unrooted).",
+    "Reference-set counts mirror scripts/03b_local_psiblast.py reference_classes(); update together."
+  ]
+}

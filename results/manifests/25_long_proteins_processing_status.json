@@ -1,0 +1,1301 @@
+{
+  "step": "25_long_proteins_processing_status",
+  "run_utc": "2026-12-02T07:01:48+00:00",
+  "python": "3.11.3",
+  "params": {
+    "min_length_aa": 280,
+    "min_length_source": "config hits.long_length_flag_aa",
+    "trees": [
+      "archaellin"
+    ],
+    "status_order": [
+      "processed: domain cut",
+      "processed: inspected, no domain cut",
+      "covered by a processed near-identical protein",
+      "not processed"
+    ],
+    "filters": {
+      "sequence_qc": "lib.common.all_trees_excluded (stage exclude_incomplete_sequences)",
+      "multi_copy": "data/interim/fused_tandem_archaellins/multi_copy_hits.tsv",
+      "curated": "config/curated_exclusions.tsv"
+    },
+    "match_criteria": {
+      "accession": "NCBI accession (versioned) or UniProt accession = hit protein_acc, ncbi_protein_acc_mapped or a member of the hit's identical-sequence group",
+      "UniParc": "UniParc ID of the record (listed, or of its UniProtKB entry) = hit upi",
+      "identical sequence": "md5 of the UniProtKB sequence = md5 of the hit sequence; cut files: step 15",
+      "accession (other version)": "unversioned accession only; used only when nothing else matches"
+    },
+    "processing_evidence": {
+      "Source_data.xlsx": "every row",
+      "Source_data_niche.xlsx block 1": "every row",
+      "Source_data_niche.xlsx block 2": "rows with a non-empty 'number of extrot'",
+      "cut_domains folder": "every .pdb file (step-15 mapping)"
+    },
+    "near_identical_rule": "direct MMseqs2 pair with a processed hit (domain cut or inspected, any length): >= 90% identity over >= 80% of both sequences (config funnel.redundancy; USER 2026-11-24, no tree clusters any more; until then the same 90%-identity cluster of step 07 in any of the 4 trees)",
+    "column_definitions": {
+      "protein_acc": "Hit record ID (data/interim/hits.tsv): NCBI protein accession, or UniParc ID for sequences only in UniParc. One row per hit of at least 280 aa (all classes; nothing filtered out).",
+      "processing_status": "First-round processing status; see the status definitions below.",
+      "covered_by": "For 'covered by a processed near-identical protein': the processed hit(s) that are >= 90% identical over >= 80% of both sequences (MMseqs2 pair), with their status, length and identity.",
+      "model_candidate": "yes = status 'not processed' AND passes the sequence-QC, multi-copy and curated filters (passes_qc_and_multi_copy_filters). The worklist for new AlphaFold models.",
+      "model_candidate_without_near_identical_rule": "Same, but also counting 'covered by a processed near-identical protein' (ignores the near-identical rule).",
+      "first_round_inspection_outcome": "Summary of the first-round calls on this protein (all lists): 'extra domain(s) reported' (Group (Structure) one/two/three additional domains, beta propeller, DUF7305/7308, or block-2 count >= 1), 'no extra domain (call 0)' (block 2), 'not an archaellin fold', 'model inference failed', or 'conflicting calls: ...'. Empty = no call. Use it to tell apart, within 'processed: inspected, no domain cut', proteins with a reported extra domain but no cut file from proteins found to have none (the closest thing to 'rejected').",
+      "length": "Length in aa (hits.tsv length, checked against the sequence).",
+      "best_ref_class": "Best full-length BLASTP reference class (hits.tsv; archaellin / none).",
+      "organism": "Organism (results/annotation/ecology.tsv, step 06; else hits.tsv).",
+      "taxid": "NCBI taxid (ecology.tsv; else hits.tsv staxid).",
+      "phylum": "Phylum (ecology.tsv; else data/interim/hits_meta.tsv, as step 09).",
+      "kingdom": "Kingdom (ecology.tsv; else hits_meta.tsv, as step 09).",
+      "niche": "Ecological niche, 4 categories (ecology.tsv niche_category_4, as the niche column of step 09).",
+      "passes_sequence_qc": "yes/no: funnel stage exclude_incomplete_sequences (X / truncated N-terminus; lib.common.all_trees_excluded, the same set step 07 removes).",
+      "sequence_qc_rules_failed": "For proteins failing the sequence QC: the failed rules (step 07 table).",
+      "passes_multi_copy_filter": "yes/no: funnel stage exclude_multi_copy_helix (>= 2 copies of the base helix; step 17, data/interim/fused_tandem_archaellins/multi_copy_hits.tsv).",
+      "passes_curated_exclusions": "yes/no: funnel stage exclude_curated_artefacts (config/curated_exclusions.tsv).",
+      "passes_qc_and_multi_copy_filters": "yes = passes all three all-trees filters above (the filters every tree applies).",
+      "funnel_removed_at_stage": "Step-07 funnel stage at which the protein is removed (funnel_filtered_set.tsv removed_at_stage), or 'passes all stages' (since USER 2026-11-24 the stages are the three filters above, helix_coverage and reference_class; archaellum_locus is switched off).",
+      "tree_archaellin": "Membership of the archaellin tree (step 07; all archaellin-class sequences, no redundancy reduction since USER 2026-11-24): leaf / not_in_tree.",
+      "has_FlaH_locus": "Step 11 (only for sequences of the tree; empty otherwise): True = flaH gene within +/-20 kb.",
+      "has_tandem_archaellin": "Step 11: True = another archaellin gene in the same gene cluster (<= 2 genes apart).",
+      "has_chemotaxis_gene": "Step 11: True = a chemotaxis gene (Che protein incl. CheY, or MCP) within +/-20 kb.",
+      "criteria_met": "Step 11: the motility criteria met, ';'-separated.",
+      "genomic_context": "Step 11 window_status (only for sequences of the tree; empty otherwise): full = the +/-20 kb window lies inside the contig (an absent gene is absent); partial = the contig ends inside the window (an absent gene may lie beyond the contig end); no genomic location = no CDS location (not assessed).",
+      "operon_description": "Archaellum gene neighbourhood of the protein's gene (see long_proteins_ge280_motility and docs/RESULT_TABLES.md for the notation); for hits removed by the sequence-quality filter: 'not annotated (removed by the sequence-quality filter)'.",
+      "chemotaxis_nearby": "Chemotaxis genes of the +/-20 kb window, nearest first, with distance and genes between.",
+      "in_first_round_list": "yes = matched to a row of input/Source_data.xlsx (the first-round list).",
+      "first_round_group": "Its 'Group (Structure)' call (the lab's AlphaFold inspection call).",
+      "first_round_rows": "Excel row(s) of Source_data.xlsx and the ID given there.",
+      "first_round_match_basis": "How the row was matched to the hit (accession / UniParc / identical sequence).",
+      "in_niche_list": "yes = matched to a row of block 1 of input/Source_data_niche.xlsx (the protein list at the top of the sheet: the same kind of list, with niche data; see Source_data_niche.xlsx below).",
+      "niche_list_group": "Its 'Group (Structure)' call.",
+      "niche_list_rows": "Excel row(s) and ID.",
+      "niche_list_match_basis": "How the row was matched.",
+      "niche_blast_inspection_call": "Block 2 of Source_data_niche.xlsx (an NCBI BLAST hit table pasted below the list): the lab column 'number of extrot' = number of extra domains found on the AlphaFold model (0, 1, 2, 3, '1 Beta propelor'), or 'not archeallin fold' / 'Model inference failed'. Empty = the row was not inspected (mostly bacterial BLAST hits) and does not count as processing evidence.",
+      "niche_blast_rows": "Excel row(s) of block 2 and the NCBI accession given there.",
+      "niche_blast_operon_col": "Block-2 lab column 'operon' as given (e.g. 'in folder'; meaning not documented).",
+      "niche_blast_in_ds_col": "Block-2 lab column 'IS IT IN THE DS' as given (Y/N; meaning not documented: rows whose accession is in Source_data.xlsx are all 'N').",
+      "niche_blast_match_basis": "How the block-2 row was matched.",
+      "has_cut_domain": "Number of hand-cut domain files (config inputs.cut_domains_dir, since 2026-12-02 input/cut_domains_filtered/cut_domains_filtered/*.pdb) of this protein.",
+      "cut_domain_files": "Their file names.",
+      "cut_domain_match_basis": "How the file was matched (UniParc ID of the file from step 15 = hit upi; step 15's exact-sequence match of the file's own protein, and of its row in 'CUT domains names.xlsx' if listed there).",
+      "structural_cluster": "Foldseek structural cluster ID(s) of the cut domain(s) (config inputs.structure_clusters).",
+      "match_notes": "Remarks from matching (length in the list differs from the hit, several hits, step-15 notes).",
+      "upi": "UniParc ID of the hit sequence.",
+      "ncbi_protein_acc_mapped": "NCBI protein accession used for annotation (hits.tsv).",
+      "id_source": "ncbi_snapshot or uniparc (which part of the search database holds the record).",
+      "n_identical_accessions": "hits.tsv: number of NCBI accessions with this identical sequence in the searched database, the record itself included (0 for sequences only in UniParc).",
+      "identical_accessions": "All other accessions with the identical sequence (full list from data/interim/blastdb_archaea/identical_groups.tsv.gz; hits.tsv truncates it).",
+      "sequence": "Full-length protein sequence (data/interim/hits_full.fasta)."
+    },
+    "status_definitions": {
+      "processed: domain cut": "At least one hand-cut domain file (input/cut_domains) belongs to this protein.",
+      "processed: inspected, no domain cut": "Listed in a first-round list (Source_data.xlsx, or Source_data_niche.xlsx block 1, or block 2 with an inspection call), but no cut-domain file. The lab inspected the AlphaFold model; why no domain was cut is not recorded, so it is NOT called 'rejected'.",
+      "covered by a processed near-identical protein": "Not processed itself, but >= 90% identical over >= 80% of both sequences to a processed protein (any length; direct MMseqs2 pair); covered_by names it.",
+      "not processed": "None of the above.",
+      "model_candidate": "'not processed' and passes the sequence-QC, multi-copy and curated filters."
+    },
+    "motility_columns": {
+      "protein_acc": "Hit record ID (NCBI protein accession, or UniParc ID for sequences only in UniParc).",
+      "length": "Length in aa.",
+      "cut_domain_collected": "yes = at least one hand-cut domain file (input/cut_domains) belongs to this protein (same matching as has_cut_domain of long_proteins_ge280_processing_status.csv); no = none.",
+      "cut_domain_files": "The cut-domain file name(s).",
+      "cut_domain_match_basis": "How each file was matched to the protein (UniParc ID / step-15 identical sequence).",
+      "near_identical_cut_domain": "For proteins without their own file: processed proteins >= 90% identical over >= 80% of both sequences (covered_by of the processing-status table), with their status (domain cut / inspected), length and identity. So 'no, but a near-identical protein's domain is collected' is visible.",
+      "processing_status": "First-round processing status (processed: domain cut / processed: inspected, no domain cut / covered by a processed near-identical protein / not processed).",
+      "first_round_inspection_outcome": "Summary of the first-round inspection calls (empty = no call).",
+      "model_candidate": "yes = 'not processed' and passes the sequence-QC, multi-copy and curated filters.",
+      "has_FlaH_locus": "True = a flaH gene within +/-20 kb (step 11).",
+      "has_tandem_archaellin": "True = another archaellin gene in the same gene cluster, <= 2 genes apart (step 11).",
+      "has_chemotaxis_gene": "True = a chemotaxis gene (Che protein incl. CheY, or MCP) within +/-20 kb (step 11).",
+      "criteria_met": "The criteria met, ';'-separated (step 11).",
+      "genomic_context": "How much of the +/-20 kb window around the gene was available (step 11 window_status): full (the window lies inside the contig: an absent gene is absent) / partial (the contig ends inside the window: an absent gene may lie beyond the contig end) / no genomic location (no CDS location; not assessed).",
+      "locus_HIJ_class": "How many of flaH, flaI, flaJ lie within +/-20 kb (H+I+J / 2 of 3 (..) / 1 of 3 (..) / none (full +/-20 kb) / none (contig ends in window) / not determined; step 11).",
+      "operon_description": "The archaellum gene neighbourhood of the protein's own gene ([THIS]): every archaellin, Fla, type IV filament (T4F/T4P), KaiC/RadA, Che or MCP gene of the +/-20 kb window, in genomic order oriented so that [THIS] reads left to right on its strand; '>' same strand as [THIS], '<' opposite strand; '·' one other gene; '~N~' N >= 3 other genes; '|contig end|' the contig ends inside the window; or 'no archaellum genes within +/-20 kb' / 'not assessable: contig ends inside the window' / 'no genome location' (docs/RESULT_TABLES.md).",
+      "chemotaxis_nearby": "Chemotaxis genes of the +/-20 kb window, nearest first: gene, edge-to-edge distance in kb, genes between; or 'no chemotaxis genes within +/-20 kb' / 'not assessable: contig ends inside the window' / 'no genome location'.",
+      "organism": "Organism (ecology table of step 06, else the hit table).",
+      "taxid": "NCBI Taxonomy ID of the organism.",
+      "phylum": "NCBI Taxonomy phylum.",
+      "kingdom": "NCBI Taxonomy kingdom.",
+      "niche": "Ecological niche (Thermophile / Halophile / Mesophile / Unknown; step 06).",
+      "structural_cluster": "Foldseek structural cluster(s) of the cut domain(s) (config inputs.structure_clusters).",
+      "upi": "UniParc ID of the sequence.",
+      "identical_accessions": "Every NCBI/UniParc identifier with the identical sequence (step 11, from the searched database's identical-sequence groups).",
+      "sequence": "Full-length protein sequence."
+    },
+    "motility_tree": "archaellin",
+    "motility_table": "data/interim/archaellin_records_all.tsv",
+    "uniprot_request": "uniprotkb/<id>.json?fields=accession,sequence (lib.common.uniprot_get, data/raw/uniprot/)",
+    "cut_domains_listing_sha256": "2b7d46bc21b2b5d68ecedda987d14fa913307d6e656aeff0e9f608c4aed84785",
+    "n_cut_domain_files": 430,
+    "niche_sheet_layout": {
+      "block1_rows": "2-227",
+      "block1_n": 226,
+      "empty_rows": "228-250",
+      "block2_header_row": 251,
+      "block2_rows": "252-634",
+      "block2_n": 383,
+      "block2_repeated_header_row": 635,
+      "rows_after_repeated_header": []
+    }
+  },
+  "inputs": [
+    {
+      "path": "data\\interim\\hits.tsv",
+      "sha256": "95726268907b8e379452191d3016390dee9a896c1fe0d098b407fb0551005407",
+      "bytes": 1810059,
+      "lines": 7172
+    },
+    {
+      "path": "data\\interim\\hits_full.fasta",
+      "sha256": "4424cb33274cf0fb4d50f260c833c9c8fb6cfb2775c142209e3b1a07e4aeb5fe",
+      "bytes": 1678145,
+      "n_sequences": 7171
+    },
+    {
+      "path": "data\\interim\\hits_meta.tsv",
+      "sha256": "875e3828d57a5b013fa2a1faf8c8c9aac03de2f5ad2d5a23225be548ee9fbd23",
+      "bytes": 2401254,
+      "lines": 7172
+    },
+    {
+      "path": "data\\interim\\funnel_filtered_set.tsv",
+      "sha256": "9727fb7ec54aed3139db2a88a933feb17ef6ffb0c3a05f77d7f8be2691ad28fd",
+      "bytes": 2656099,
+      "lines": 7172
+    },
+    {
+      "path": "results\\annotation\\ecology.tsv",
+      "sha256": "0873b5ac42de8b9d55f5339f57af0251b909bc320fe1f315a4b099052b5ae8dd",
+      "bytes": 7426481,
+      "lines": 6869
+    },
+    {
+      "path": "results\\annotation\\genomic_context.tsv",
+      "sha256": "851a85319e6f06b2731f14c366dc03946185da7a51072d246a351ca6b9f71079",
+      "bytes": 4920792,
+      "lines": 6869
+    },
+    {
+      "path": "results\\annotation\\neighbourhood_genes.tsv",
+      "sha256": "81f7f7b5844a760062d9c09621bb37b60d11674656b8b71332c6e81b4dcbbae6",
+      "bytes": 42690958,
+      "lines": 190864
+    },
+    {
+      "path": "data\\interim\\blastdb_archaea\\identical_groups.tsv.gz",
+      "sha256": "83eb749336e8b25f398719506133f30bdeb795a987014fb4d338cf04325aec74",
+      "bytes": 243885765
+    },
+    {
+      "path": "results\\psiblast\\psiblast_hits_long.tsv",
+      "sha256": "43ae0c2a7b74946df354a530aac63e5ef4069beae0bc39ce13ccbda82ee6ed8b",
+      "bytes": 24277224,
+      "lines": 138546
+    },
+    {
+      "path": "data\\interim\\fused_tandem_archaellins\\multi_copy_hits.tsv",
+      "sha256": "2b67f9ae4712dce4391473949112fabd048dd45f2af60b79f449e144c2392646",
+      "bytes": 210,
+      "lines": 2
+    },
+    {
+      "path": "config\\curated_exclusions.tsv",
+      "sha256": "7bb3e31151cd5a5d4dec9c4f4377a40e16b1396e8845a35acf4c559403626a07",
+      "bytes": 443,
+      "lines": 2
+    },
+    {
+      "path": "data\\interim\\tree_set_archaellin_clusters.tsv",
+      "sha256": "87034d1d03f3563a2acc2aa4eb9120d4fae08d3fb410379f0fc161d48fa2d975",
+      "bytes": 2888147,
+      "lines": 6944
+    },
+    {
+      "path": "data\\interim\\archaellin_records_all.tsv",
+      "sha256": "28da58378f5493fec087bc838964829aa3e9432d1abdba5cc76066956b3ce154",
+      "bytes": 3737415,
+      "lines": 6944
+    },
+    {
+      "path": "results\\manifests\\11_archaellin_motility_table.json",
+      "sha256": "8dee0bd593b768555f3534c9ba939c5a369c292aa75d2d887cb965bf55ebc2f5",
+      "bytes": 6037
+    },
+    {
+      "path": "input\\Source_data.xlsx",
+      "sha256": "98a8eeeceeb9441ee0e8f81e63036fcb99a84971085582babf645279f8288401",
+      "bytes": 28027
+    },
+    {
+      "path": "input\\Source_data_niche.xlsx",
+      "sha256": "1119e7ff56b6adc08c6400dc0c1ae025f1f09f1dc8aa33f87e040143f16eadc8",
+      "bytes": 77220
+    },
+    {
+      "path": "input\\CUT domains names.xlsx",
+      "sha256": "fdfbdf43c496429a229e7051f091641189f68fecebd86088a017da8d01ff3a83",
+      "bytes": 14837
+    },
+    {
+      "path": "results\\tables\\cut_domains_id_map.csv",
+      "sha256": "470218b247063e1859fc19677c3e035a659788d91d982eb0b2c2b3dff6b0ba20",
+      "bytes": 141971,
+      "lines": 370
+    },
+    {
+      "path": "results\\tables\\cut_domains_folder_files.csv",
+      "sha256": "700bc961a000a6ac667988d547d8f4492ecf50fad5c5e9c194575c5c2481397c",
+      "bytes": 114083,
+      "lines": 431
+    },
+    {
+      "path": "input\\archellins_280plus_table_filtered.xlsx",
+      "sha256": "f5cfe24d5eff885f9c1bac243a5930fe66d246ae3c992eacbbde3d4dcfe50544",
+      "bytes": 49671
+    },
+    {
+      "path": "results\\tables\\structural_cluster_members_on_trees.csv",
+      "sha256": "c1caa9a60c064fcdcdab99bf6c5993b86355a2ff82baaeb669cec072c37cffeb",
+      "bytes": 62017,
+      "lines": 431
+    },
+    {
+      "path": "config\\config.yaml",
+      "sha256": "0004f066bd32fdec5d254c3bf2f341176f5bbe91db32239bd972f1dfd511b1af",
+      "bytes": 27182
+    },
+    {
+      "path": "results\\manifests\\07_funnel_filter.json",
+      "sha256": "70a14e0b0421c9a4ef6980b4e0501cc3b6776d9ce0ee6fb6aafbda1968da0b5b",
+      "bytes": 32724
+    },
+    {
+      "path": "results\\manifests\\15_cut_domains_id_map.json",
+      "sha256": "ebe11381daafc51416f1cdcee3d768b656ac5d83990c8fefec69e8eed3176f0a",
+      "bytes": 34308
+    },
+    {
+      "path": "results\\manifests\\17_fused_tandem_archaellins.json",
+      "sha256": "7ae7fbf8274132f56ae40804cba3fcb030f042f433b46efc1ce5415772de3cb8",
+      "bytes": 25749
+    },
+    {
+      "path": "results\\manifests\\04_hit_sequences.json",
+      "sha256": "fd73ed5f0cc022b18b596020d594fd519dfc914704f4180e060a0335fd2a99c0",
+      "bytes": 3755
+    },
+    {
+      "path": "results\\manifests\\06_ecology.json",
+      "sha256": "3a0211a15427959099cfe45fbe4a90df3e965eaa050fffc9cac0f68615f4508a",
+      "bytes": 3600
+    },
+    {
+      "path": "results\\manifests\\04a_sequence_qc.json",
+      "sha256": "a343963e2f9a5c4c72158a413f0e8f30a1d7c989146dfcac2e0bfb63ff2ff8c2",
+      "bytes": 9339
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results\\tables\\long_proteins_ge280_processing_status.csv",
+      "sha256": "c08e247850ebe42d4b65b39b912a968f9567e1647a39514deb28ab664119ec2d",
+      "bytes": 650830,
+      "lines": 745
+    },
+    {
+      "path": "results\\tables\\long_proteins_ge280_first_round_records.csv",
+      "sha256": "79c52be33c84acf697e89783c34de8eabbf38991667e17fef9916a2d9e68f007",
+      "bytes": 284767,
+      "lines": 1342
+    },
+    {
+      "path": "results\\tables\\long_proteins_ge280_motility.csv",
+      "sha256": "22f40110f5513912b6410dc6b5ebc51586c258a9b7f772c2f60ce929ecea88d8",
+      "bytes": 337638,
+      "lines": 433
+    }
+  ],
+  "stats": {
+    "hits": {
+      "n_hits_total": 7171,
+      "n_ge280": 744,
+      "by_best_ref_class": {
+        "archaellin": 741,
+        "none": 3
+      },
+      "passes_sequence_qc": 723,
+      "passes_multi_copy_filter": 743,
+      "passes_curated_exclusions": 744,
+      "passes_qc_and_multi_copy_filters": 722,
+      "excluded_by_sequence_qc": [
+        "8QX4_A",
+        "ELY70779.1",
+        "EMA34408.1",
+        "RLF86736.1",
+        "UPI000B253F9E",
+        "UPI000C53AC07",
+        "UPI00175EA64D",
+        "UPI0035E848CF",
+        "UPI0043EB3A2C",
+        "UPI0043ED3E2C",
+        "UPI0043EE54E6",
+        "UPI004408AB7B",
+        "UPI0044259C15",
+        "WP_005577755.1",
+        "WP_101932248.1",
+        "WP_256948863.1",
+        "WP_288070943.1",
+        "WP_367184466.1",
+        "WP_424416734.1",
+        "WP_456365569.1",
+        "WP_456444237.1"
+      ],
+      "excluded_by_multi_copy": [
+        "UPI003615F495"
+      ],
+      "excluded_by_curated": [],
+      "funnel_removed_at_stage": {
+        "passes all stages": 719,
+        "exclude_incomplete_sequences": 21,
+        "exclude_multi_copy_helix": 1,
+        "reference_class": 3
+      },
+      "in_tree": {
+        "archaellin": 719
+      },
+      "n_identical_accessions_differs_from_database_group": 0
+    },
+    "status": {
+      "all": {
+        "processed: domain cut": 430,
+        "processed: inspected, no domain cut": 137,
+        "covered by a processed near-identical protein": 93,
+        "not processed": 84
+      },
+      "passing_filters": {
+        "processed: domain cut": 430,
+        "processed: inspected, no domain cut": 129,
+        "covered by a processed near-identical protein": 85,
+        "not processed": 78
+      },
+      "by_class": {
+        "archaellin": {
+          "processed: domain cut": 430,
+          "processed: inspected, no domain cut": 137,
+          "covered by a processed near-identical protein": 93,
+          "not processed": 81
+        },
+        "none": {
+          "not processed": 3
+        }
+      },
+      "processed_hits_any_length": {
+        "processed: domain cut": 430,
+        "processed: inspected, no domain cut": 138
+      },
+      "processed_hits_below_min_length": 1,
+      "inspected_only_because_of_niche_sheet": {
+        "block_1": 9,
+        "block_2_only": 56
+      },
+      "sensitivity_Source_data_xlsx_only_as_first_round_list": {
+        "covered by a processed near-identical protein": 73,
+        "processed: domain cut": 430,
+        "processed: inspected, no domain cut": 72,
+        "not processed (model candidate)": 159,
+        "not processed": 10
+      },
+      "inspection_outcome_by_status": {
+        "processed: domain cut": {
+          "extra domain(s) reported": 170,
+          "(no call)": 236,
+          "no extra domain (call 0)": 24
+        },
+        "processed: inspected, no domain cut": {
+          "extra domain(s) reported": 91,
+          "not an archaellin fold": 3,
+          "conflicting calls: extra domain(s) reported; no extra domain (call 0)": 1,
+          "no extra domain (call 0)": 42
+        },
+        "covered by a processed near-identical protein": {
+          "(no call)": 93
+        },
+        "not processed": {
+          "(no call)": 84
+        }
+      },
+      "inspected_no_cut_with_extra_domain_reported_and_cut_partner_in_cluster": 7,
+      "tree_archaellin": {
+        "processed: domain cut": 430,
+        "processed: inspected, no domain cut": 129,
+        "covered by a processed near-identical protein": 85,
+        "not processed": 75
+      },
+      "tree_archaellin_genomic_context": {
+        "partial": 385,
+        "full": 266,
+        "no genomic location": 68
+      },
+      "tree_archaellin_status_x_genomic_context": {
+        "processed: domain cut": {
+          "partial": 202,
+          "full": 196,
+          "no genomic location": 32
+        },
+        "processed: inspected, no domain cut": {
+          "partial": 83,
+          "full": 38,
+          "no genomic location": 8
+        },
+        "covered by a processed near-identical protein": {
+          "partial": 53,
+          "no genomic location": 17,
+          "full": 15
+        },
+        "not processed": {
+          "no genomic location": 11,
+          "partial": 47,
+          "full": 17
+        }
+      }
+    },
+    "model_candidates": {
+      "with_near_identical_rule": 78,
+      "without_near_identical_rule": 163,
+      "by_class": {
+        "archaellin": 75,
+        "none": 3
+      },
+      "per_tree": {
+        "archaellin": {
+          "candidates": 75,
+          "without_near_identical_rule": 160
+        }
+      },
+      "in_no_tree": 3,
+      "passing_full_funnel": 75
+    },
+    "first_round": {
+      "Source_data.xlsx": {
+        "n_records": 302,
+        "n_processing_evidence": 302,
+        "found_among_hits": 183,
+        "found_hit_ge_min_length": 183,
+        "found_hit_below_min_length": 0,
+        "found_ge_min_length_filter_outcome": {
+          "passes the filters": 178,
+          "fails sequence QC": 5
+        },
+        "found_hits_below_min_length": [],
+        "not_found": 119,
+        "not_found_reasons": {
+          "in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3)": 110,
+          "in the search database; reported by the PSI-BLAST (E <= 1e-3) but never included (E > 1e-4)": 2,
+          "not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03)": 6,
+          "not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03); UniParc UPI000F1A3EDC not among the database's active archaeal entries": 1
+        },
+        "not_found_by_call": {
+          "One additional beta-sandwich domain": 13,
+          "Two additional beta-sandwich domains": 1,
+          "Three additional beta-sandwich domains": 1,
+          "One additional domain (beta-sheet and helices)": 1,
+          "1 Beta propelor": 2,
+          "DUF7305 domain-containing protein": 72,
+          "DUF7308 domain-containing protein": 29
+        },
+        "found_by_call": {
+          "One additional beta-sandwich domain": 137,
+          "One additional domain (beta-sheet and helices)": 1,
+          "Two additional beta-sandwich domains": 40,
+          "Three additional beta-sandwich domains": 4,
+          "1 Beta propelor": 1
+        },
+        "not_found_ids": [
+          "row 8: UPI000F230628 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 9: UPI000F1DC525 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 11: UPI0017DC8597 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 12: UPI0017DBCF39 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 14: UPI0019EEB30F (in the search database; reported by the PSI-BLAST (E <= 1e-3) but never included (E > 1e-4))",
+          "row 15: UPI000FF29990 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 24: UPI000F15B5CB (in the search database; reported by the PSI-BLAST (E <= 1e-3) but never included (E > 1e-4))",
+          "row 37: UPI000F0D9308 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 41: UPI0016ACDDE8 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 44: UPI0002B1AA07 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 58: UPI00018038A1 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 77: MBN2110638.1 (not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03))",
+          "row 91: UPI000F1A3EDC (not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03); UniParc UPI000F1A3EDC not among the database's active archaeal entries)",
+          "row 105: MHZ8169513.1 (not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03))",
+          "row 112: MBN2566454.1 (not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03))",
+          "row 195: MHP6774696.1 (not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03))",
+          "row 199: MIJ0364300.1 (not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03))",
+          "row 200: MIJ0364301.1 (not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03))",
+          "row 203: A0A7T3G055 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 204: A0A897MKK1 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 205: A0A521EET9 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 206: M0CJF8 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 207: A0A495R7Q7 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 208: UPI00124861C1 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 209: M0A9D3 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 210: UPI0008F8369F (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 211: A0A1I3B173 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 212: UPI0013EB1A41 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 213: D8J4U5_HALJB (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 214: UPI001D95C8AC (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 215: A0A285N5G5_NATPI (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 216: UPI000D4C443F (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 217: UPI000D4B4601 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 218: UPI000D4543E5 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 219: UPI000D3FF168 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 220: UPI000D4D202E (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 221: UPI000D4967B4 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 222: UPI000D4BE2F8 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 223: UPI000D4D773B (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 224: UPI000D3F171D (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 225: UPI000F85103D (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 226: A0A1H6TCS5 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 227: A0A1I0JMP8 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 228: A0AAE3KDP1 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 229: A0A554NAE6 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 230: UPI0012EA9E35 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 231: A0ABD5X290 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 232: M1XQH8_NATM8 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 233: A0A1M5S0X0 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 234: A0A343TKM5 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 235: A0A830GBT5 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 236: A0ABD5U7J8 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 237: A0ABD5UIS9 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 238: A0A4U5JGQ6 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 239: A0A1G8ST50 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 240: A0AAW4PJU8 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 241: UPI0013D630FF (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 242: A0AA41FZU2 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 243: A0AA41G1L5 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 244: M0K796 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 245: A0ABD6BEE7 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 246: A0A830GKI7 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 247: A0A1I6KTE9 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 248: A0ABD5ZMI8 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 249: A0ABD5REJ8 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 250: UPI000F3AA5C1 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 251: A0A830F592 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 252: A0ABD6DGS1 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 253: A0A238UQG0_HALVU (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 254: A0A6B0T2L2 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 255: UPI001244E8B0 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 256: L0JI52_NATP1 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 257: A0A8J8C4W5 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 258: UPI00140AC4E4 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 259: A0A8A2VD97 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 260: V4J2I6 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 261: A0A1G9R584 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 262: A0A1U7EY12_NATPD (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 263: A0A1U7EZE4_NATPD (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 264: A0A830F3E5 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 265: A0A151ADE8 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 266: UPI000EF7D49E (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 267: UPI00362035E2 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 268: A0A8J8KCK7 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 269: A0A9E7N9H2 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 270: UPI0010F710A1 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 271: A0ABD5PNY3 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 272: L0IEX7_HALRX (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 273: UPI0002A7CD6B (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 274: UPI00255B1FD4 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 275: A0A1D8S513 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 276: A0A1H8KPA0 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 277: F7XNV1_METZD (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 278: UPI000D487AFC (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 279: UPI000D4C358B (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 280: A0A343TFT7 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 281: A0ABD5U7F0 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 282: A0A0F7P9Y8 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 283: U2YYL5 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 284: M0GL77_HALPT (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 285: A0A7D5QBT2 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 286: A0ABD5NIA4 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 287: UPI0009A1504C (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 288: UPI0012E9BE4B (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 289: UPI0012B4185D (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 290: A0A897NYH4 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 291: A0A3N6MGR3_NATCH (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 292: J3JGM5 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 293: A0A1I4ERE4 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 294: A0A2I8VPS7 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 295: A0A7D5L327 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 296: A0A1H6C2R4 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 297: A0A9E7UBH5 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 298: A0ABD5P878 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 299: A0ABD5Z417 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 300: A0A1H6J757 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 301: A0A6B9FE45 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 302: M0CSV8_HALPD (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 303: A0A1H9YCF0 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))"
+        ],
+        "match_basis": {
+          "UniParc;accession;identical sequence": 16,
+          "UniParc;accession": 149,
+          "UniParc": 12,
+          "UniParc;identical sequence": 5,
+          "accession": 1
+        },
+        "matching_several_hits": [],
+        "distinct_hits": 183
+      },
+      "Source_data_niche.xlsx block 1": {
+        "n_records": 226,
+        "n_processing_evidence": 226,
+        "found_among_hits": 114,
+        "found_hit_ge_min_length": 114,
+        "found_hit_below_min_length": 0,
+        "found_ge_min_length_filter_outcome": {
+          "passes the filters": 114
+        },
+        "found_hits_below_min_length": [],
+        "not_found": 112,
+        "not_found_reasons": {
+          "in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3)": 110,
+          "in the search database; reported by the PSI-BLAST (E <= 1e-3) but never included (E > 1e-4)": 2
+        },
+        "not_found_by_call": {
+          "One additional beta-sandwich domain": 9,
+          "Two additional beta-sandwich domains": 1,
+          "Three additional beta-sandwich domains": 1,
+          "DUF7305 domain-containing protein": 72,
+          "DUF7308 domain-containing protein": 29
+        },
+        "found_by_call": {
+          "One additional beta-sandwich domain": 75,
+          "One additional domain (beta-sheet and helices)": 1,
+          "Two additional beta-sandwich domains": 35,
+          "Three additional beta-sandwich domains": 3
+        },
+        "not_found_ids": [
+          "row 20: UPI000F230628 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 21: UPI000F1DC525 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 25: UPI0017DC8597 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 27: UPI0017DBCF39 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 30: UPI0019EEB30F (in the search database; reported by the PSI-BLAST (E <= 1e-3) but never included (E > 1e-4))",
+          "row 31: UPI000FF29990 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 43: UPI000F15B5CB (in the search database; reported by the PSI-BLAST (E <= 1e-3) but never included (E > 1e-4))",
+          "row 77: UPI000F0D9308 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 81: UPI0016ACDDE8 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 88: UPI0002B1AA07 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 123: UPI00018038A1 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 127: A0A7T3G055 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 128: A0A897MKK1 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 129: A0A521EET9 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 130: M0CJF8 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 131: A0A495R7Q7 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 132: UPI00124861C1 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 133: M0A9D3 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 134: UPI0008F8369F (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 135: A0A1I3B173 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 136: UPI0013EB1A41 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 137: D8J4U5_HALJB (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 138: UPI001D95C8AC (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 139: A0A285N5G5_NATPI (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 140: UPI000D4C443F (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 141: UPI000D4B4601 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 142: UPI000D4543E5 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 143: UPI000D3FF168 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 144: UPI000D4D202E (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 145: UPI000D4967B4 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 146: UPI000D4BE2F8 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 147: UPI000D4D773B (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 148: UPI000D3F171D (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 149: UPI000F85103D (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 150: A0A1H6TCS5 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 151: A0A1I0JMP8 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 152: A0AAE3KDP1 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 153: A0A554NAE6 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 154: UPI0012EA9E35 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 155: A0ABD5X290 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 156: M1XQH8_NATM8 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 157: A0A1M5S0X0 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 158: A0A343TKM5 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 159: A0A830GBT5 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 160: A0ABD5U7J8 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 161: A0ABD5UIS9 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 162: A0A4U5JGQ6 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 163: A0A1G8ST50 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 164: A0AAW4PJU8 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 165: UPI0013D630FF (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 166: A0AA41FZU2 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 167: A0AA41G1L5 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 168: M0K796 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 169: A0ABD6BEE7 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 170: A0A830GKI7 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 171: A0A1I6KTE9 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 172: A0ABD5ZMI8 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 173: A0ABD5REJ8 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 174: UPI000F3AA5C1 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 175: A0A830F592 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 176: A0ABD6DGS1 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 177: A0A238UQG0_HALVU (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 178: A0A6B0T2L2 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 179: UPI001244E8B0 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 180: L0JI52_NATP1 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 181: A0A8J8C4W5 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 182: UPI00140AC4E4 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 183: A0A8A2VD97 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 184: V4J2I6 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 185: A0A1G9R584 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 186: A0A1U7EY12_NATPD (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 187: A0A1U7EZE4_NATPD (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 188: A0A830F3E5 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 189: A0A151ADE8 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 190: UPI000EF7D49E (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 191: UPI00362035E2 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 192: A0A8J8KCK7 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 193: A0A9E7N9H2 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 194: UPI0010F710A1 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 195: A0ABD5PNY3 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 196: L0IEX7_HALRX (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 197: UPI0002A7CD6B (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 198: UPI00255B1FD4 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 199: A0A1D8S513 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 200: A0A1H8KPA0 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 201: F7XNV1_METZD (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 202: UPI000D487AFC (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 203: UPI000D4C358B (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 204: A0A343TFT7 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 205: A0ABD5U7F0 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 206: A0A0F7P9Y8 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 207: U2YYL5 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 208: M0GL77_HALPT (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 209: A0A7D5QBT2 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 210: A0ABD5NIA4 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 211: UPI0009A1504C (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 212: UPI0012E9BE4B (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 213: UPI0012B4185D (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 214: A0A897NYH4 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 215: A0A3N6MGR3_NATCH (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 216: J3JGM5 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 217: A0A1I4ERE4 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 218: A0A2I8VPS7 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 219: A0A7D5L327 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 220: A0A1H6C2R4 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 221: A0A9E7UBH5 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 222: A0ABD5P878 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 223: A0ABD5Z417 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 224: A0A1H6J757 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 225: A0A6B9FE45 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 226: M0CSV8_HALPD (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))",
+          "row 227: A0A1H9YCF0 (in the search database; not found by the new PSI-BLAST (never reported, E > 1e-3))"
+        ],
+        "match_basis": {
+          "UniParc;identical sequence": 59,
+          "UniParc": 52,
+          "UniParc;accession;identical sequence": 3
+        },
+        "matching_several_hits": [],
+        "distinct_hits": 114
+      },
+      "Source_data_niche.xlsx block 2": {
+        "n_records": 383,
+        "n_processing_evidence": 308,
+        "found_among_hits": 285,
+        "found_hit_ge_min_length": 284,
+        "found_hit_below_min_length": 1,
+        "found_ge_min_length_filter_outcome": {
+          "fails sequence QC": 7,
+          "passes the filters": 276,
+          "fails multi-copy filter": 1
+        },
+        "found_hits_below_min_length": [
+          "PSO06057.1 (278 aa)"
+        ],
+        "not_found": 23,
+        "not_found_reasons": {
+          "not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03)": 20,
+          "not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03); non-archaeal BLAST hit (Cluster Ancestor 'cellular organisms'); UniParc UPI000F1CD88A not among the database's active archaeal entries": 1,
+          "not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03); non-archaeal BLAST hit (Cluster Ancestor 'bacteria'); UniParc UPI000F1A3EDC not among the database's active archaeal entries": 1,
+          "not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03); non-archaeal BLAST hit (Cluster Ancestor 'GNS bacteria'); UniParc UPI002773A5AD not among the database's active archaeal entries": 1
+        },
+        "not_found_by_call": {
+          "0": 14,
+          "1": 5,
+          "Model inference failed": 1,
+          "not archeallin fold": 1,
+          "1 Beta propelor": 2
+        },
+        "found_by_call": {
+          "0": 68,
+          "1": 162,
+          "NOt archeallin fold": 1,
+          "2 and don’t has a signal peptide": 1,
+          "2": 49,
+          "not archeallin fold": 1,
+          "0_ not an archeallin fold": 1,
+          "1 Beta propelor": 1,
+          "3": 1
+        },
+        "not_found_ids": [
+          "row 260: MIJ0364304.1 (not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03))",
+          "row 277: MHZ1923410.1 (not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03))",
+          "row 278: UPI000F1CD88A (not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03); non-archaeal BLAST hit (Cluster Ancestor 'cellular organisms'); UniParc UPI000F1CD88A not among the database's active archaeal entries)",
+          "row 301: MBN2110638.1 (not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03))",
+          "row 324: MHY7250969.1 (not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03))",
+          "row 325: MIA0910205.1 (not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03))",
+          "row 332: MHZ4466084.1 (not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03))",
+          "row 337: MHZ5860828.1 (not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03))",
+          "row 339: MHZ4756340.1 (not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03))",
+          "row 342: MHZ4581871.1 (not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03))",
+          "row 345: MHZ4799125.1 (not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03))",
+          "row 346: MHZ9130999.1 (not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03))",
+          "row 347: MHZ9200594.1 (not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03))",
+          "row 351: MIA3070946.1 (not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03))",
+          "row 352: UPI000F1A3EDC (not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03); non-archaeal BLAST hit (Cluster Ancestor 'bacteria'); UniParc UPI000F1A3EDC not among the database's active archaeal entries)",
+          "row 376: UPI002773A5AD (not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03); non-archaeal BLAST hit (Cluster Ancestor 'GNS bacteria'); UniParc UPI002773A5AD not among the database's active archaeal entries)",
+          "row 391: MBN2066563.1 (not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03))",
+          "row 405: MHZ8169513.1 (not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03))",
+          "row 410: MIJ3013827.1 (not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03))",
+          "row 424: MBN2566454.1 (not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03))",
+          "row 609: MHP6774696.1 (not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03))",
+          "row 617: MIJ0364300.1 (not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03))",
+          "row 618: MIJ0364301.1 (not in the search database (NCBI Archaea snapshot + UniParc Archaea 2026_03))"
+        ],
+        "match_basis": {
+          "UniParc;accession": 275,
+          "UniParc": 8,
+          "accession": 2
+        },
+        "matching_several_hits": [],
+        "distinct_hits": 284
+      },
+      "cut_domains folder": {
+        "n_records": 430,
+        "n_processing_evidence": 430,
+        "found_among_hits": 430,
+        "found_hit_ge_min_length": 430,
+        "found_hit_below_min_length": 0,
+        "found_ge_min_length_filter_outcome": {
+          "passes the filters": 430
+        },
+        "found_hits_below_min_length": [],
+        "not_found": 0,
+        "not_found_reasons": {},
+        "not_found_by_call": {},
+        "found_by_call": {
+          "cut domain file": 430
+        },
+        "not_found_ids": [],
+        "match_basis": {
+          "accession;identical sequence (step 15)": 6,
+          "UniParc;identical sequence (step 15)": 424
+        },
+        "matching_several_hits": [],
+        "distinct_hits": 430
+      },
+      "all_lists_distinct_hits": 332,
+      "source_data_rows_without_uniprot_id": [
+        "row 77: MBN2110638.1",
+        "row 105: MHZ8169513.1",
+        "row 112: MBN2566454.1",
+        "row 119: KAF5410658.1",
+        "row 195: MHP6774696.1",
+        "row 199: MIJ0364300.1",
+        "row 200: MIJ0364301.1"
+      ],
+      "uniprot_resolution": {
+        "active": 132,
+        "inactive (deleted)": 23
+      }
+    },
+    "niche_sheet": {
+      "layout": {
+        "block1_rows": "2-227",
+        "block1_n": 226,
+        "empty_rows": "228-250",
+        "block2_header_row": 251,
+        "block2_rows": "252-634",
+        "block2_n": 383,
+        "block2_repeated_header_row": 635,
+        "rows_after_repeated_header": []
+      },
+      "block1_ids_not_in_Source_data": [
+        "A0A0S1XC37",
+        "A0A139CUV7",
+        "A0A1G7L8N0",
+        "A0A1G7N461",
+        "A0A1H1IL53",
+        "A0A1H1ILA3",
+        "A0A1H1ILL0",
+        "A0A1H1ILQ5",
+        "A0A1H1IM99",
+        "A0A1I1LNK1",
+        "A0A1I2ZST6",
+        "A0A1I3JKQ4",
+        "A0A1I6PPI2",
+        "A0A1I6RK66",
+        "A0A1S8ASF5",
+        "A0A202E9N8",
+        "A0A202E9S8",
+        "A0A202E9T0",
+        "A0A202EAK9",
+        "A0A285N881",
+        "A0A346PGX1",
+        "A0A346PGX3",
+        "A0A346PNT9",
+        "A0A495QMK6",
+        "A0A498GIU1",
+        "A0A521C904",
+        "A0A5D5AIN0",
+        "A0A662VUX2",
+        "A0A6B0HRJ5",
+        "A0A6B0VL21",
+        "A0A7D5P8J1",
+        "A0A7T3FWW1",
+        "A0A897MU98",
+        "D8J2R5",
+        "F7XQ54",
+        "L0AJB2",
+        "L9XI91",
+        "L9ZWH1",
+        "M0A2V1",
+        "M0K377",
+        "M0K8N8",
+        "M0LFN7",
+        "M0LIY6",
+        "M0LK61",
+        "M0M106",
+        "N0BK23",
+        "Q5V0B8",
+        "Q5V881",
+        "UPI0002B0C48B",
+        "UPI0008F853A4",
+        "UPI000B998399",
+        "UPI000C66CF0E",
+        "UPI000F161CD7",
+        "UPI000F190401",
+        "UPI0013EB7E7B",
+        "UPI0013EC05A1",
+        "UPI0013ECB25B",
+        "UPI0013EDC6D0",
+        "UPI0017AF3591",
+        "UPI0017ED245D",
+        "UPI0018124DAE",
+        "UPI002029CDE7",
+        "W0JPB3",
+        "W0JSZ9",
+        "W0JTT8"
+      ],
+      "block1_group_differs_from_Source_data": [],
+      "block2_call_values": {
+        "0": 82,
+        "1": 167,
+        "(empty)": 75,
+        "Model inference failed": 1,
+        "not archeallin fold": 2,
+        "NOt archeallin fold": 1,
+        "2 and don’t has a signal peptide": 1,
+        "2": 49,
+        "0_ not an archeallin fold": 1,
+        "1 Beta propelor": 3,
+        "3": 1
+      },
+      "block2_operon_values": {
+        "(empty)": 325,
+        "in folder": 55,
+        "ACCESSION  not avaible": 1,
+        "ACCESSION is not avaible": 1,
+        "anotteted as flagellin in uaniprot": 1
+      },
+      "block2_in_ds_values": {
+        "(empty)": 165,
+        "N": 141,
+        "Y": 76,
+        "Y but not has h.mar. in unuprot -it is marismutui": 1
+      },
+      "block2_rows_whose_accession_is_a_Source_data_NIH_ID": 142,
+      "block2_call_vs_Source_data_group (Source_data group -> block-2 call)": {
+        "One additional beta-sandwich domain -> 1": 109,
+        "One additional domain (beta-sheet and helices) -> 1": 1,
+        "One additional beta-sandwich domain -> 0": 1,
+        "Two additional beta-sandwich domains -> 2 and don’t has a signal peptide": 1,
+        "Two additional beta-sandwich domains -> 2": 26,
+        "1 Beta propelor -> 1 Beta propelor": 3,
+        "Three additional beta-sandwich domains -> 3": 1
+      },
+      "block2_in_ds_vs_in_Source_data": {
+        "in Source_data=False, in_ds=(empty)": 165,
+        "in Source_data=True, in_ds=N": 141,
+        "in Source_data=False, in_ds=Y": 75,
+        "in Source_data=True, in_ds=Y": 1,
+        "in Source_data=False, in_ds=Y but not has h.mar. in unuprot -it is marismutui": 1
+      },
+      "block2_empty_call_by_cluster_ancestor": {
+        "GNS bacteria": 59,
+        "bacteria": 2,
+        "CFB group bacteria": 1,
+        "proteobacteria": 4,
+        "": 1,
+        "g-proteobacteria": 4,
+        "enterobacteria": 3,
+        "tunicates": 1
+      }
+    },
+    "rejected_candidates": {
+      "definition": "niche block-2 rows whose inspection call is 0 extra domains, not an archaellin fold, or model inference failed",
+      "n_rows": 87,
+      "by_call": {
+        "0": 82,
+        "Model inference failed": 1,
+        "not archeallin fold": 2,
+        "NOt archeallin fold": 1,
+        "0_ not an archeallin fold": 1
+      },
+      "matched_to_a_hit": 71,
+      "of_which_in_long_table": 70,
+      "their_status_in_long_table": {
+        "processed: inspected, no domain cut": 46,
+        "processed: domain cut": 24
+      },
+      "with_a_cut_domain_file_anyway": [
+        "row 256: MFW5924221.1 call '0' -> UPI003B499E32",
+        "row 257: WP_396266391.1 call '0' -> WP_396266391.1",
+        "row 258: WP_259517251.1 call '0' -> WP_259517251.1",
+        "row 292: WP_372842725.1 call '0' -> WP_372842725.1",
+        "row 328: WP_011248993.1 call '0' -> WP_011248993.1",
+        "row 353: WP_016731616.1 call '0' -> WP_016731616.1",
+        "row 359: WP_168063813.1 call '0' -> WP_168063813.1",
+        "row 360: WP_012021275.1 call '0' -> WP_012021275.1",
+        "row 363: WP_011278027.1 call '0' -> WP_011278027.1",
+        "row 366: WP_218261387.1 call '0' -> WP_218261387.1",
+        "row 370: WP_069283881.1 call '0' -> WP_069283881.1",
+        "row 371: WP_010980606.1 call '0' -> WP_010980606.1",
+        "row 378: BHU16904.1 call '0' -> BHU16904.1",
+        "row 380: MEM1956954.1 call '0' -> UPI0031701AC7",
+        "row 381: MDI3497515.1 call '0' -> WP_287794283.1",
+        "row 383: WP_092698163.1 call '0' -> WP_092698163.1",
+        "row 388: MCY0859817.1 call '0' -> UPI0022745894",
+        "row 390: WP_338604608.1 call '0' -> WP_338604608.1",
+        "row 407: WP_092698165.1 call '0' -> WP_092698165.1",
+        "row 411: WP_229569316.1 call '0' -> WP_229569316.1",
+        "row 414: MEM1671475.1 call '0' -> UPI003171C6A6",
+        "row 415: WP_092698167.1 call '0' -> WP_092698167.1",
+        "row 467: MDK2875884.1 call '0' -> UPI002A21DDC5",
+        "row 542: MCD6145971.1 call '0' -> UPI00423E93AB"
+      ]
+    },
+    "cut_files": {
+      "n_files": 430,
+      "matched_to_a_hit": 430,
+      "matched_hit_ge_min_length": 430,
+      "matched_hit_below_min_length": [],
+      "not_matched": [],
+      "match_basis": {
+        "accession;identical sequence (step 15)": 6,
+        "UniParc;identical sequence (step 15)": 424
+      },
+      "hits_with_several_files": {},
+      "files_not_in_structural_clusters": [],
+      "structural_cluster_members_without_file": [],
+      "n_structural_clusters": 96,
+      "n_files_per_cluster_equal_cluster_list": true,
+      "vs_step09_structural_cluster_members_on_trees": {
+        "agree": 430
+      },
+      "differs_from_step09": []
+    },
+    "search_database": {
+      "n_groups_scanned": 24206510
+    },
+    "near_identical_rule": {
+      "tool": "MMseqs2 18-8cc5c (commit 8cc5ce367b5638c4306c2d7cfc652dd099a4643f)",
+      "n_sequences": 745,
+      "n_raw_pairs": 1657,
+      "n_pairs_passing": 912,
+      "min_seq_id": 0.9,
+      "coverage_both": 0.8,
+      "sensitivity": 5.7,
+      "max_seqs": 2000,
+      "n_queries_with_partner": 272
+    },
+    "operon_and_chemotaxis_columns": {
+      "tree_sequences_checked": 719,
+      "flaH_string_vs_has_FlaH_locus_differences": 0,
+      "chemotaxis_list_vs_has_chemotaxis_gene_differences": 0,
+      "operon_top10": [
+        {
+          "operon_description": "not assessable: contig ends inside the window",
+          "n": 135
+        },
+        {
+          "operon_description": "no genome location",
+          "n": 68
+        },
+        {
+          "operon_description": "no archaellum genes within ±20 kb",
+          "n": 43
+        },
+        {
+          "operon_description": "[THIS]> FlaX> FlaG> FlaF> FlaH> FlaI> FlaJ>",
+          "n": 25
+        },
+        {
+          "operon_description": "not annotated (removed by the sequence-quality filter)",
+          "n": 21
+        },
+        {
+          "operon_description": "|contig end| · archaellin< [THIS]> · |contig end|",
+          "n": 6
+        },
+        {
+          "operon_description": "KaiC/RadA> ~3~ archaellin> [THIS]> ~3~ CheY> CheC> CheD> FlaCDE> FlaF> FlaG> FlaH> FlaI> FlaJ>",
+          "n": 5
+        },
+        {
+          "operon_description": "CheF< ~3~ CheF< · CheR< CheA< CheB< CheW> KaiC/RadA> ·· [THIS]> archaellin< · CheY> CheC> CheD> FlaCDE> FlaF> FlaG> FlaH> FlaI> FlaJ>",
+          "n": 4
+        },
+        {
+          "operon_description": "archaellin> archaellin> [THIS]> archaellin> · FlaG> · FlaH> FlaI> FlaJ>",
+          "n": 4
+        },
+        {
+          "operon_description": "archaellin> [THIS]> archaellin> archaellin> archaellin> FlaCDE> FlaCDE> FlaF> FlaG> FlaH> FlaI> FlaJ>",
+          "n": 3
+        }
+      ],
+      "chemotaxis_top10": [
+        {
+          "chemotaxis_nearby": "not assessable: contig ends inside the window",
+          "n": 351
+        },
+        {
+          "chemotaxis_nearby": "no chemotaxis genes within ±20 kb",
+          "n": 168
+        },
+        {
+          "chemotaxis_nearby": "no genome location",
+          "n": 68
+        },
+        {
+          "chemotaxis_nearby": "not annotated (removed by the sequence-quality filter)",
+          "n": 21
+        },
+        {
+          "chemotaxis_nearby": "CheY 4.1 kb (3 genes between); CheC 4.5 kb (4); CheD 5.6 kb (5)",
+          "n": 5
+        },
+        {
+          "chemotaxis_nearby": "CheY 4.0 kb (3 genes between); CheC 4.4 kb (4); CheD 5.6 kb (5)",
+          "n": 4
+        },
+        {
+          "chemotaxis_nearby": "CheF 3.8 kb (4 genes between); CheF 4.7 kb (5); CheR 5.6 kb (6); CheD 6.4 kb (7); CheC 6.9 kb (8); CheC 8.0 kb (9); CheA 8.6 kb (10); CheB 10.5 kb (11); CheY 11.6 kb (12); CheW 12.0 kb (13); CheW 17.7 kb (18)",
+          "n": 3
+        },
+        {
+          "chemotaxis_nearby": "CheW 1.9 kb (3 genes between); CheY 2.0 kb (2); CheC 2.3 kb (3); CheB 2.5 kb (4); CheD 3.5 kb (4); CheA 3.6 kb (5); CheR 5.6 kb (6); CheF 7.7 kb (8); CheF 10.9 kb (12)",
+          "n": 2
+        },
+        {
+          "chemotaxis_nearby": "CheF 1.3 kb (3 genes between); MCP 8.0 kb (7); CheY 9.6 kb (8)",
+          "n": 2
+        },
+        {
+          "chemotaxis_nearby": "CheF 2.1 kb (3 genes between); CheF 12.3 kb (10); CheC 13.3 kb (11); CheY 14.5 kb (12); CheR 15.3 kb (13); MCP 17.5 kb (15)",
+          "n": 2
+        }
+      ],
+      "operon_empty_states": {
+        "no archaellum genes within ±20 kb": 43,
+        "not assessable: contig ends inside the window": 135,
+        "no genome location": 68,
+        "query gene not found in its genome record": 0,
+        "not annotated (removed by the sequence-quality filter)": 21
+      }
+    },
+    "motility_ge_min_length": {
+      "n_tree_sequences_ge_min_length": 719,
+      "n_with_criterion": 432,
+      "cut_domain_collected": {
+        "no": 110,
+        "yes": 322
+      },
+      "by_processing_status": {
+        "covered by a processed near-identical protein": 19,
+        "not processed": 60,
+        "processed: inspected, no domain cut": 31,
+        "processed: domain cut": 322
+      },
+      "not_collected_by_processing_status": {
+        "covered by a processed near-identical protein": 19,
+        "not processed": 60,
+        "processed: inspected, no domain cut": 31
+      },
+      "not_collected_with_near_identical_cut_domain": 19,
+      "by_criteria_combination": {
+        "has_FlaH_locus;has_tandem_archaellin": 121,
+        "has_tandem_archaellin": 113,
+        "has_FlaH_locus;has_chemotaxis_gene": 5,
+        "has_FlaH_locus": 63,
+        "has_tandem_archaellin;has_chemotaxis_gene": 10,
+        "has_chemotaxis_gene": 13,
+        "has_FlaH_locus;has_tandem_archaellin;has_chemotaxis_gene": 107
+      },
+      "by_genomic_context": {
+        "full": 207,
+        "partial": 225
+      },
+      "genomic_context_x_criteria_met": {
+        "full": {
+          "has_FlaH_locus;has_tandem_archaellin": 63,
+          "has_FlaH_locus": 36,
+          "has_FlaH_locus;has_tandem_archaellin;has_chemotaxis_gene": 83,
+          "has_FlaH_locus;has_chemotaxis_gene": 2,
+          "has_tandem_archaellin": 10,
+          "has_tandem_archaellin;has_chemotaxis_gene": 7,
+          "has_chemotaxis_gene": 6
+        },
+        "partial": {
+          "has_tandem_archaellin": 103,
+          "has_FlaH_locus;has_chemotaxis_gene": 3,
+          "has_FlaH_locus;has_tandem_archaellin": 58,
+          "has_FlaH_locus": 27,
+          "has_tandem_archaellin;has_chemotaxis_gene": 3,
+          "has_chemotaxis_gene": 7,
+          "has_FlaH_locus;has_tandem_archaellin;has_chemotaxis_gene": 24
+        }
+      },
+      "genomic_context_x_cut_domain_collected": {
+        "full": {
+          "no": 23,
+          "yes": 184
+        },
+        "partial": {
+          "no": 87,
+          "yes": 138
+        }
+      },
+      "model_candidates": 60
+    },
+    "runtime_s": 182.0
+  },
+  "notes": [
+    "The first-round files under input/ are read only to mark processing status; they are not analysis input.",
+    "Ecology comes from results/annotation/ecology.tsv (step 06; the file step 09 reads), not data/interim.",
+    "'processed: inspected, no domain cut' is not called 'rejected': the lab's rejection criteria are not recorded. Candidates for what the user calls 'rejected' are the niche block-2 rows whose call is 0 extra domains, 'not archeallin fold' or 'Model inference failed' (stats.rejected_candidates)."
+  ],
+  "api_requests": {
+    "live_requests": {},
+    "cache_hits": {
+      "uniprot": 155
+    },
+    "cached_responses": {
+      "uniprot": {
+        "n_distinct_cached_responses": 155,
+        "n_with_logged_first_retrieval": 155,
+        "first_retrieval_utc_min": "2026-11-23T11:11:44+00:00",
+        "first_retrieval_utc_max": "2026-11-23T11:21:14+00:00",
+        "first_retrieval_by_date": {
+          "2026-11-23": 155
+        }
+      }
+    },
+    "cached_id_batches": {
+      "replayed": 0,
+      "new": 0
+    }
+  }
+}

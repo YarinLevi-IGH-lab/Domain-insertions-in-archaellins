@@ -1,0 +1,848 @@
+{
+  "step": "19b_cut_domain_nt_aa_by_cluster",
+  "run_utc": "2026-12-10T12:05:57+00:00",
+  "python": "3.11.3",
+  "params": {
+    "clustering": "first_seq",
+    "min_members": 4,
+    "expected": [
+      23,
+      324
+    ],
+    "pairs_plotted": "finite aa_identity and nt_identity_codon (as step 19 Figure 3; low-overlap included)",
+    "trend": {
+      "bin_width": 0.025,
+      "min_pairs": 25,
+      "upper_q": 95.0,
+      "lower_q": 5.0,
+      "interpolation": "np.interp, constant beyond the end points"
+    },
+    "stand_out_points": 5.0,
+    "quantiles": "numpy percentile, linear",
+    "html_bin_pct": 1.0,
+    "figure_width_mm": 210.0
+  },
+  "inputs": [
+    {
+      "path": "results\\tables\\cut_domain_nt_pairs.csv",
+      "sha256": "0b2603bbeb7f462fcb6cabc93a98380ed4dcb3d88d0b871c60c2b0325fbc6ace",
+      "bytes": 28607851,
+      "lines": 92236
+    },
+    {
+      "path": "results\\tables\\cut_domain_nucleotides.csv",
+      "sha256": "66faa0ffd7720cd4c9492c3595888e1eeb4ba601ce1ef3783fc0d33f1edcd29d",
+      "bytes": 290610,
+      "lines": 431
+    },
+    {
+      "path": "results\\tables\\structural_cluster_colours_first_seq_ge4.csv",
+      "sha256": "dfee36896bcf3ae22b143fbbfdd68d6a7454a226c767d4d94c95c7ce25a2b069",
+      "bytes": 6155,
+      "lines": 24
+    },
+    {
+      "path": "input\\first_seq.xlsx",
+      "sha256": "5f58367511cdb89bdf3006ba5977ead38673d347686d4e6afbb8e9a9b596411d",
+      "bytes": 14297
+    },
+    {
+      "path": "input\\archellins_280plus_table_filtered.xlsx",
+      "sha256": "f5cfe24d5eff885f9c1bac243a5930fe66d246ae3c992eacbbde3d4dcfe50544",
+      "bytes": 49671
+    },
+    {
+      "path": "results\\manifests\\19_cut_domain_nt_similarity.json",
+      "sha256": "5f37dac0fc16ad0cda30fe262774601b2ae54021615aa603eeee91ba055d8393",
+      "bytes": 128354
+    },
+    {
+      "path": "config\\config.yaml",
+      "sha256": "1d7b0bb55109633c3c98416e8183fb19432a5c51ae0776d925c7b53052921986",
+      "bytes": 29724
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results\\tables\\cut_domain_nt_aa_by_cluster_first_seq_ge4.csv",
+      "sha256": "0ba160299c09e596b02d67e84bee7e80e02b2d9a1e40f79a1dc226f496ccfe12",
+      "bytes": 3945,
+      "lines": 25
+    },
+    {
+      "path": "results\\figures\\cut_domain_nt\\Fig_nt_vs_aa_by_cluster_first_seq_ge4_legend.txt",
+      "sha256": "6fb989924fb6948ec617914030d4d86988b7341d7d6b5f05d9a62dbc72a61add",
+      "bytes": 4150,
+      "lines": 5
+    },
+    {
+      "path": "results\\figures\\cut_domain_nt\\Fig_nt_vs_aa_by_cluster_first_seq_ge4.html",
+      "sha256": "d69355d6b5eb09e3ad9f96b874890523d0471a0442af82c44c9137459c779418",
+      "bytes": 5659453
+    },
+    {
+      "path": "results\\figures\\cut_domain_nt\\Fig_nt_vs_aa_by_cluster_first_seq_ge4.svg",
+      "sha256": "1fe81bebf1b5923987dfbfc6210c23f29596a179245e5bb33554ec6d1122096a",
+      "bytes": 800061
+    },
+    {
+      "path": "results\\figures\\cut_domain_nt\\Fig_nt_vs_aa_by_cluster_first_seq_ge4.png",
+      "sha256": "2a3b6b2c0a304b8a7b60856d4a24922ab428fd01b1ed9e0ad4094fe71fbe7fc6",
+      "bytes": 1777777
+    },
+    {
+      "path": "results\\figures\\cut_domain_nt\\Fig_nt_vs_aa_by_cluster_first_seq_ge4_panels.svg",
+      "sha256": "4f81abac8c29a9e7509ae58aa4a3038a77abe66c84de3d31e22c70a9f24487a5",
+      "bytes": 1198422
+    },
+    {
+      "path": "results\\figures\\cut_domain_nt\\Fig_nt_vs_aa_by_cluster_first_seq_ge4_panels.png",
+      "sha256": "f3fc7400d0ae9f3ea29df3388353bc26e3bf51a8882d3358edca387aee9097be",
+      "bytes": 2918891
+    }
+  ],
+  "stats": {
+    "clustering": {
+      "key": "first_seq",
+      "label": "MMseqs2 → Foldseek",
+      "file": "input/first_seq.xlsx",
+      "sha256": "5f58367511cdb89bdf3006ba5977ead38673d347686d4e6afbb8e9a9b596411d",
+      "n_clusters": 61,
+      "n_members": 389,
+      "numbered_by_size": true,
+      "n_lab_not_in_clustering": 41,
+      "n_clusters_ge_min": 23,
+      "n_domains_ge_min": 324,
+      "clusters_ge_min": {
+        "1": 52,
+        "2": 38,
+        "3": 31,
+        "4": 29,
+        "5": 21,
+        "6": 21,
+        "7": 15,
+        "8": 12,
+        "9": 12,
+        "10": 11,
+        "11": 9,
+        "12": 9,
+        "13": 8,
+        "14": 8,
+        "15": 7,
+        "16": 6,
+        "17": 6,
+        "18": 6,
+        "19": 5,
+        "20": 5,
+        "21": 5,
+        "22": 4,
+        "23": 4
+      }
+    },
+    "pair_classes": {
+      "within_ge4": {
+        "n_pairs": 3848,
+        "n_no_overlap_not_plotted": 0,
+        "n_plotted": 3848,
+        "n_low_overlap_plotted": 15,
+        "n_same_lab_cluster": 3575,
+        "colour": "by cluster"
+      },
+      "within_small": {
+        "n_pairs": 38,
+        "n_no_overlap_not_plotted": 0,
+        "n_plotted": 38,
+        "n_low_overlap_plotted": 0,
+        "n_same_lab_cluster": 24,
+        "colour": "background (grey)"
+      },
+      "between_clusters": {
+        "n_pairs": 71580,
+        "n_no_overlap_not_plotted": 1,
+        "n_plotted": 71579,
+        "n_low_overlap_plotted": 7744,
+        "n_same_lab_cluster": 497,
+        "colour": "background (grey)"
+      },
+      "not_in_first_seq": {
+        "n_pairs": 16769,
+        "n_no_overlap_not_plotted": 0,
+        "n_plotted": 16769,
+        "n_low_overlap_plotted": 1287,
+        "n_same_lab_cluster": 114,
+        "colour": "background (grey)"
+      }
+    },
+    "n_pairs_total": 92235,
+    "n_pairs_no_overlap": 1,
+    "background": {
+      "n_pairs": 88387,
+      "n_plotted": 88386
+    },
+    "trend_bins": [
+      {
+        "aa_from": 0.0,
+        "aa_to": 0.125,
+        "n_pairs": 28,
+        "x": 0.120469,
+        "median": 0.268193,
+        "p_low": 0.202209,
+        "p_high": 0.334996
+      },
+      {
+        "aa_from": 0.125,
+        "aa_to": 0.15,
+        "n_pairs": 482,
+        "x": 0.144144,
+        "median": 0.268359,
+        "p_low": 0.213277,
+        "p_high": 0.337121
+      },
+      {
+        "aa_from": 0.15,
+        "aa_to": 0.175,
+        "n_pairs": 4131,
+        "x": 0.168,
+        "median": 0.27572,
+        "p_low": 0.225039,
+        "p_high": 0.339683
+      },
+      {
+        "aa_from": 0.175,
+        "aa_to": 0.2,
+        "n_pairs": 15037,
+        "x": 0.190083,
+        "median": 0.288416,
+        "p_low": 0.239186,
+        "p_high": 0.344103
+      },
+      {
+        "aa_from": 0.2,
+        "aa_to": 0.225,
+        "n_pairs": 26731,
+        "x": 0.212329,
+        "median": 0.302222,
+        "p_low": 0.255261,
+        "p_high": 0.355372
+      },
+      {
+        "aa_from": 0.225,
+        "aa_to": 0.25,
+        "n_pairs": 19661,
+        "x": 0.235294,
+        "median": 0.318386,
+        "p_low": 0.271605,
+        "p_high": 0.371158
+      },
+      {
+        "aa_from": 0.25,
+        "aa_to": 0.275,
+        "n_pairs": 9510,
+        "x": 0.258621,
+        "median": 0.333333,
+        "p_low": 0.286866,
+        "p_high": 0.387387
+      },
+      {
+        "aa_from": 0.275,
+        "aa_to": 0.3,
+        "n_pairs": 2646,
+        "x": 0.283784,
+        "median": 0.352217,
+        "p_low": 0.3,
+        "p_high": 0.40904
+      },
+      {
+        "aa_from": 0.3,
+        "aa_to": 0.325,
+        "n_pairs": 634,
+        "x": 0.309091,
+        "median": 0.3693,
+        "p_low": 0.317073,
+        "p_high": 0.428056
+      },
+      {
+        "aa_from": 0.325,
+        "aa_to": 0.35,
+        "n_pairs": 165,
+        "x": 0.333333,
+        "median": 0.395833,
+        "p_low": 0.347197,
+        "p_high": 0.437908
+      },
+      {
+        "aa_from": 0.35,
+        "aa_to": 0.375,
+        "n_pairs": 75,
+        "x": 0.360731,
+        "median": 0.419753,
+        "p_low": 0.365182,
+        "p_high": 0.446859
+      },
+      {
+        "aa_from": 0.375,
+        "aa_to": 0.4,
+        "n_pairs": 45,
+        "x": 0.386364,
+        "median": 0.430657,
+        "p_low": 0.39789,
+        "p_high": 0.502576
+      },
+      {
+        "aa_from": 0.4,
+        "aa_to": 0.425,
+        "n_pairs": 45,
+        "x": 0.412214,
+        "median": 0.465409,
+        "p_low": 0.409909,
+        "p_high": 0.509286
+      },
+      {
+        "aa_from": 0.425,
+        "aa_to": 0.45,
+        "n_pairs": 27,
+        "x": 0.434579,
+        "median": 0.488636,
+        "p_low": 0.458287,
+        "p_high": 0.509639
+      },
+      {
+        "aa_from": 0.45,
+        "aa_to": 0.575,
+        "n_pairs": 28,
+        "x": 0.477006,
+        "median": 0.514578,
+        "p_low": 0.484853,
+        "p_high": 0.605553
+      },
+      {
+        "aa_from": 0.575,
+        "aa_to": 0.675,
+        "n_pairs": 26,
+        "x": 0.608108,
+        "median": 0.640124,
+        "p_low": 0.608575,
+        "p_high": 0.690552
+      },
+      {
+        "aa_from": 0.675,
+        "aa_to": 0.775,
+        "n_pairs": 29,
+        "x": 0.734266,
+        "median": 0.727273,
+        "p_low": 0.684659,
+        "p_high": 0.795554
+      },
+      {
+        "aa_from": 0.775,
+        "aa_to": 0.9,
+        "n_pairs": 26,
+        "x": 0.830703,
+        "median": 0.844696,
+        "p_low": 0.804253,
+        "p_high": 0.918079
+      },
+      {
+        "aa_from": 0.9,
+        "aa_to": 1.0,
+        "n_pairs": 29,
+        "x": 0.960784,
+        "median": 0.963636,
+        "p_low": 0.895437,
+        "p_high": 1.0
+      }
+    ],
+    "trend_fitted_on": {
+      "what": "background pairs with finite identities and low_overlap False",
+      "n_pairs": 79355,
+      "residual_median": -0.000266,
+      "share_above_p95": 0.047206,
+      "share_below_p05": 0.04771
+    },
+    "background_all_plotted": {
+      "residual_median": 0.000355,
+      "share_above_p95": 0.063653,
+      "share_below_p05": 0.055631
+    },
+    "trend_range_aa": [
+      0.120469,
+      0.960784
+    ],
+    "within_ge4_pairs_outside_trend_range": {
+      "n_below": 0,
+      "n_above": 105,
+      "rule": "trend held constant beyond the first / last bin point (np.interp)"
+    },
+    "stand_out": {
+      "threshold_points": 5.0,
+      "above_trend": [
+        12,
+        21
+      ],
+      "below_trend": []
+    },
+    "independent_check": {
+      "1": {
+        "n_pairs": 1326,
+        "n_domains_with_pairs": 52,
+        "aa_identity_median": 0.247934,
+        "nt_identity_codon_median": 0.349872,
+        "nt_minus_aa_median": 0.0956,
+        "share_above_background_p95": 0.15083
+      },
+      "7": {
+        "n_pairs": 105,
+        "n_domains_with_pairs": 15,
+        "aa_identity_median": 0.433962,
+        "nt_identity_codon_median": 0.5,
+        "nt_minus_aa_median": 0.043361,
+        "share_above_background_p95": 0.028571
+      },
+      "12": {
+        "n_pairs": 36,
+        "n_domains_with_pairs": 9,
+        "aa_identity_median": 0.340189,
+        "nt_identity_codon_median": 0.463851,
+        "nt_minus_aa_median": 0.142102,
+        "share_above_background_p95": 0.694444
+      },
+      "17": {
+        "n_pairs": 15,
+        "n_domains_with_pairs": 6,
+        "aa_identity_median": 0.263736,
+        "nt_identity_codon_median": 0.365591,
+        "nt_minus_aa_median": 0.102564,
+        "share_above_background_p95": 0.2
+      },
+      "23": {
+        "n_pairs": 6,
+        "n_domains_with_pairs": 4,
+        "aa_identity_median": 0.275172,
+        "nt_identity_codon_median": 0.364861,
+        "nt_minus_aa_median": 0.085418,
+        "share_above_background_p95": 0.166667
+      },
+      "background": {
+        "n_pairs": 88386
+      }
+    },
+    "colour_table": {
+      "file": "results\\tables\\structural_cluster_colours_first_seq_ge4.csv",
+      "columns": [
+        "clustering",
+        "clustering_label",
+        "min_cluster_size",
+        "cluster",
+        "n_members",
+        "n_domains_on_tree_leaves",
+        "rank",
+        "colour_hex",
+        "palette_index",
+        "oklch_L",
+        "oklch_C",
+        "oklch_h",
+        "n_places",
+        "angular_range_deg",
+        "closest_cluster_normal",
+        "dE_normal_closest",
+        "closest_cluster_cvd",
+        "dE_cvd_closest",
+        "n_pairs_below_requirement",
+        "pairs_below_requirement"
+      ],
+      "n_rows_with_colour": 23,
+      "n_rows_used": 23,
+      "n_rows_ignored_other_clusters": 0,
+      "colours": {
+        "1": "#E0527F",
+        "2": "#3EC7E3",
+        "3": "#63A402",
+        "4": "#10D095",
+        "5": "#8602D7",
+        "6": "#AD41DA",
+        "7": "#B25664",
+        "8": "#B671A6",
+        "9": "#0158B2",
+        "10": "#8C1382",
+        "11": "#D9818C",
+        "12": "#A05001",
+        "13": "#7673FD",
+        "14": "#8D7E22",
+        "15": "#ED32C8",
+        "16": "#2AA1FE",
+        "17": "#DC0D8C",
+        "18": "#5A06FB",
+        "19": "#1D94B7",
+        "20": "#7867AE",
+        "21": "#D173F4",
+        "22": "#FF6557",
+        "23": "#7C8CDB"
+      }
+    },
+    "colour_separation": {
+      "n_pairs": 253,
+      "n_pairs_deltaE_below_15": 44,
+      "n_pairs_deltaE_below_8": 0,
+      "closest_pairs": [
+        {
+          "clusters": [
+            16,
+            23
+          ],
+          "colours": [
+            "#2AA1FE",
+            "#7C8CDB"
+          ],
+          "deltaE": 8.7
+        },
+        {
+          "clusters": [
+            13,
+            23
+          ],
+          "colours": [
+            "#7673FD",
+            "#7C8CDB"
+          ],
+          "deltaE": 8.8
+        },
+        {
+          "clusters": [
+            1,
+            17
+          ],
+          "colours": [
+            "#E0527F",
+            "#DC0D8C"
+          ],
+          "deltaE": 9.0
+        },
+        {
+          "clusters": [
+            11,
+            22
+          ],
+          "colours": [
+            "#D9818C",
+            "#FF6557"
+          ],
+          "deltaE": 9.1
+        },
+        {
+          "clusters": [
+            8,
+            11
+          ],
+          "colours": [
+            "#B671A6",
+            "#D9818C"
+          ],
+          "deltaE": 9.1
+        },
+        {
+          "clusters": [
+            1,
+            7
+          ],
+          "colours": [
+            "#E0527F",
+            "#B25664"
+          ],
+          "deltaE": 9.5
+        },
+        {
+          "clusters": [
+            15,
+            17
+          ],
+          "colours": [
+            "#ED32C8",
+            "#DC0D8C"
+          ],
+          "deltaE": 9.5
+        },
+        {
+          "clusters": [
+            1,
+            11
+          ],
+          "colours": [
+            "#E0527F",
+            "#D9818C"
+          ],
+          "deltaE": 9.5
+        }
+      ],
+      "min_deltaE_to_background_greys": {
+        "11": 11.0,
+        "14": 11.1,
+        "19": 11.4,
+        "8": 11.6,
+        "20": 12.0
+      },
+      "note": "the colours come from the colour table and are not changed here; direct labels (cluster numbers at the medians), the small multiples and the HTML hover carry identity"
+    },
+    "figures": {
+      "Fig_nt_vs_aa_by_cluster_first_seq_ge4": {
+        "files": [
+          "results\\figures\\cut_domain_nt\\Fig_nt_vs_aa_by_cluster_first_seq_ge4.svg",
+          "results\\figures\\cut_domain_nt\\Fig_nt_vs_aa_by_cluster_first_seq_ge4.png"
+        ],
+        "verification": {
+          "svg_width_pt": 595.275591,
+          "svg_height_pt": 413.858268,
+          "svg_viewbox": [
+            0.0,
+            0.0,
+            595.275591,
+            413.858268
+          ],
+          "svg_font_families": [
+            "Arial"
+          ],
+          "png_width_px": 4961,
+          "png_height_px": 3449,
+          "png_dpi": 600.0,
+          "svg_text_elements": 101,
+          "svg_bytes": 800061,
+          "png_bytes": 1777777,
+          "expected_page_size_pt": [
+            595.276,
+            413.858
+          ],
+          "expected_png_px": [
+            4961,
+            3449
+          ],
+          "svg_marker_colours_checked": {
+            "1": 1328,
+            "2": 705,
+            "3": 467,
+            "4": 408,
+            "5": 212,
+            "6": 212,
+            "7": 107,
+            "8": 68,
+            "9": 68,
+            "10": 57,
+            "11": 38,
+            "12": 38,
+            "13": 30,
+            "14": 30,
+            "15": 23,
+            "16": 17,
+            "17": 17,
+            "18": 17,
+            "19": 12,
+            "20": 12,
+            "21": 12,
+            "22": 8,
+            "23": 8
+          }
+        },
+        "labels": [
+          {
+            "cluster": 1,
+            "leader": true,
+            "crossings": 0
+          },
+          {
+            "cluster": 2,
+            "leader": true,
+            "crossings": 0
+          },
+          {
+            "cluster": 3,
+            "leader": true,
+            "crossings": 0
+          },
+          {
+            "cluster": 4,
+            "leader": true,
+            "crossings": 0
+          },
+          {
+            "cluster": 5,
+            "leader": true,
+            "crossings": 0
+          },
+          {
+            "cluster": 6,
+            "leader": true,
+            "crossings": 0
+          },
+          {
+            "cluster": 7,
+            "leader": true,
+            "crossings": 0
+          },
+          {
+            "cluster": 8,
+            "leader": false,
+            "crossings": 0
+          },
+          {
+            "cluster": 9,
+            "leader": true,
+            "crossings": 0
+          },
+          {
+            "cluster": 10,
+            "leader": true,
+            "crossings": 0
+          },
+          {
+            "cluster": 11,
+            "leader": true,
+            "crossings": 0
+          },
+          {
+            "cluster": 12,
+            "leader": true,
+            "crossings": 0
+          },
+          {
+            "cluster": 13,
+            "leader": true,
+            "crossings": 0
+          },
+          {
+            "cluster": 14,
+            "leader": true,
+            "crossings": 0
+          },
+          {
+            "cluster": 15,
+            "leader": true,
+            "crossings": 0
+          },
+          {
+            "cluster": 16,
+            "leader": true,
+            "crossings": 0
+          },
+          {
+            "cluster": 17,
+            "leader": true,
+            "crossings": 0
+          },
+          {
+            "cluster": 18,
+            "leader": true,
+            "crossings": 0
+          },
+          {
+            "cluster": 19,
+            "leader": true,
+            "crossings": 0
+          },
+          {
+            "cluster": 20,
+            "leader": true,
+            "crossings": 0
+          },
+          {
+            "cluster": 21,
+            "leader": true,
+            "crossings": 1
+          },
+          {
+            "cluster": 22,
+            "leader": true,
+            "crossings": 0
+          },
+          {
+            "cluster": 23,
+            "leader": true,
+            "crossings": 0
+          }
+        ]
+      },
+      "Fig_nt_vs_aa_by_cluster_first_seq_ge4_panels": {
+        "files": [
+          "results\\figures\\cut_domain_nt\\Fig_nt_vs_aa_by_cluster_first_seq_ge4_panels.svg",
+          "results\\figures\\cut_domain_nt\\Fig_nt_vs_aa_by_cluster_first_seq_ge4_panels.png"
+        ],
+        "verification": {
+          "svg_width_pt": 595.275591,
+          "svg_height_pt": 685.984252,
+          "svg_viewbox": [
+            0.0,
+            0.0,
+            595.275591,
+            685.984252
+          ],
+          "svg_font_families": [
+            "Arial"
+          ],
+          "png_width_px": 4961,
+          "png_height_px": 5717,
+          "png_dpi": 600.0,
+          "svg_text_elements": 116,
+          "svg_bytes": 1198422,
+          "png_bytes": 2918891,
+          "expected_page_size_pt": [
+            595.276,
+            685.984
+          ],
+          "expected_png_px": [
+            4961,
+            5717
+          ],
+          "svg_marker_colours_checked": {
+            "1": 1327,
+            "2": 704,
+            "3": 466,
+            "4": 407,
+            "5": 211,
+            "6": 211,
+            "7": 106,
+            "8": 67,
+            "9": 67,
+            "10": 56,
+            "11": 37,
+            "12": 37,
+            "13": 29,
+            "14": 29,
+            "15": 22,
+            "16": 16,
+            "17": 16,
+            "18": 16,
+            "19": 11,
+            "20": 11,
+            "21": 11,
+            "22": 7,
+            "23": 7
+          }
+        },
+        "layout": {
+          "ncol": 5,
+          "nrow": 5,
+          "panel_mm": 32.0,
+          "hexbin_gridsize": 40,
+          "density_max_per_hexagon": 7390.0
+        }
+      }
+    },
+    "html": {
+      "bytes": 5659453,
+      "plotly": "7.1.0",
+      "n_cluster_points": 3848,
+      "background_cells_nonempty": 1031,
+      "colours_checked": 23
+    },
+    "matplotlib": {
+      "svg_fonttype": "none",
+      "svg_hashsalt": "19b_cut_domain_nt_aa_by_cluster",
+      "path_simplify": false,
+      "savefig_bbox": "standard",
+      "matplotlib": "3.11.2"
+    },
+    "font": "Arial"
+  },
+  "notes": [
+    "USER 2026-12-10: nt vs aa conservation plot with the clusters annotated on the dots (first_seq clustering, clusters with >= 4 domains).",
+    "Identities from step 19's pairs table; nothing re-aligned; step 19 unchanged.",
+    "Colours from results/tables/structural_cluster_colours_first_seq_ge4.csv only."
+  ]
+}

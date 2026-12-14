@@ -1,0 +1,316 @@
+{
+  "step": "01_reference_structures",
+  "run_utc": "2026-11-16T06:08:20+00:00",
+  "python": "3.11.3",
+  "params": {
+    "mode": "--references-only (USER 2026-11-15: the lab list input/Source_data.xlsx is not read)",
+    "references_published": [
+      [
+        "5TFY",
+        "Methanospirillum hungatei",
+        "Msp.hungatei",
+        "ArlB3",
+        "published",
+        ""
+      ],
+      [
+        "9EQ7",
+        "Halobacterium salinarum",
+        "Hbt.salinarum",
+        "ArlB1",
+        "published",
+        ""
+      ],
+      [
+        "7OFQ",
+        "Methanocaldococcus villosus",
+        "Mcd.villosus",
+        "ArlB1",
+        "published",
+        "A0A8X6EH06"
+      ],
+      [
+        "5Z1L",
+        "Methanococcus maripaludis",
+        "Mcc.maripaludis",
+        "ArlB1",
+        "published",
+        ""
+      ],
+      [
+        "5O4U",
+        "Pyrococcus furiosus",
+        "Pyr.furiosus",
+        "ArlB",
+        "published",
+        ""
+      ],
+      [
+        "8RH5",
+        "Oxyplasma meridianum",
+        "Oxy.meridianum",
+        "ArlB",
+        "published",
+        ""
+      ],
+      [
+        "8QX4",
+        "Sulfolobus acidocaldarius",
+        "Sul.acidocaldarius",
+        "ArlB",
+        "published",
+        ""
+      ],
+      [
+        "8CWM",
+        "Saccharolobus islandicus",
+        "Sac.islandicus",
+        "ArlB",
+        "published",
+        ""
+      ]
+    ],
+    "references_this_study": [
+      [
+        "Q9C4Q2",
+        "Methanothermococcus thermolithotrophicus",
+        "Mtc.thermolithotrophicus",
+        "ArlB1"
+      ],
+      [
+        "Q9C4Q0",
+        "Methanothermococcus thermolithotrophicus",
+        "Mtc.thermolithotrophicus",
+        "ArlB3"
+      ],
+      [
+        "Q5V881",
+        "Haloarcula marismortui",
+        "Har.marismortui",
+        "ArlA2"
+      ]
+    ],
+    "rcsb_search": "full text 'Haloarcula marismortui archaellum' (ArlB filament entries are added)",
+    "mapping": "PDB -> UniProtKB by PDBe SIFTS (RCSB entity annotation as fallback); full-length precursor from UniProtKB"
+  },
+  "inputs": [],
+  "outputs": [
+    {
+      "path": "data\\interim\\reference_structures.tsv",
+      "sha256": "1fc488473d5a732b1a1f11a6da84af94bba27139324ce43efa5c9f420d9803ab",
+      "bytes": 5649,
+      "lines": 13
+    },
+    {
+      "path": "data\\interim\\reference_structures.fasta",
+      "sha256": "3e7e32b46ac896011c38fbe002bd7dc4befbf1eb1b4ce6cf74c16ed30b8aa0c4",
+      "bytes": 3781,
+      "n_sequences": 12
+    }
+  ],
+  "stats": {
+    "n_references": 12,
+    "references": [
+      {
+        "ref_label": "5TFY_Msp.hungatei_ArlB3",
+        "pdb_ids": "5TFY",
+        "uniprot_acc": "Q2FUM4",
+        "uniprot_name": "Q2FUM4_METHJ",
+        "gene_names": "Mhun_3140",
+        "organism": "Methanospirillum hungatei JF-1 (strain ATCC 27890 / DSM 864 / NBRC 100397 / JF-1)",
+        "protein": "ArlB3",
+        "status": "published",
+        "mapping_method": "PDBe SIFTS",
+        "seq_len": 170
+      },
+      {
+        "ref_label": "9EQ7_Hbt.salinarum_ArlB1",
+        "pdb_ids": "9EQ7",
+        "uniprot_acc": "P61116",
+        "uniprot_name": "FLAB1_HALSA",
+        "gene_names": "flaB1 VNG_0960G",
+        "organism": "Halobacterium salinarum (strain ATCC 700922 / JCM 11081 / NRC-1) (Halobacterium halobium)",
+        "protein": "ArlB1",
+        "status": "published",
+        "mapping_method": "PDBe SIFTS",
+        "seq_len": 193
+      },
+      {
+        "ref_label": "7OFQ_Mcd.villosus_ArlB1",
+        "pdb_ids": "7OFQ",
+        "uniprot_acc": "A0A8X6EH06",
+        "uniprot_name": "A0A8X6EH06_9EURY",
+        "gene_names": "",
+        "organism": "Methanocaldococcus villosus",
+        "protein": "ArlB1",
+        "status": "published",
+        "mapping_method": "PDBe SIFTS (2 UniProt entries: A0A8X6EH06;A0A8X6EH07; A0A8X6EH06 chosen, see script REFERENCES)",
+        "seq_len": 209
+      },
+      {
+        "ref_label": "5Z1L_Mcc.maripaludis_ArlB1",
+        "pdb_ids": "5Z1L",
+        "uniprot_acc": "Q6LWP3",
+        "uniprot_name": "Q6LWP3_METMP",
+        "gene_names": "flaB1 MMP1666",
+        "organism": "Methanococcus maripaludis (strain DSM 14266 / JCM 13030 / NBRC 101832 / S2 / LL)",
+        "protein": "ArlB1",
+        "status": "published",
+        "mapping_method": "PDBe SIFTS",
+        "seq_len": 263
+      },
+      {
+        "ref_label": "5O4U_Pyr.furiosus_ArlB",
+        "pdb_ids": "5O4U",
+        "uniprot_acc": "A0A0B4ZYM1",
+        "uniprot_name": "A0A0B4ZYM1_PYRFU",
+        "gene_names": "flaB0",
+        "organism": "Pyrococcus furiosus (strain ATCC 43587 / DSM 3638 / JCM 8422 / Vc1)",
+        "protein": "ArlB",
+        "status": "published",
+        "mapping_method": "PDBe SIFTS",
+        "seq_len": 212
+      },
+      {
+        "ref_label": "8RH5_Oxy.meridianum_ArlB",
+        "pdb_ids": "8RH5",
+        "uniprot_acc": "A0AAX4NFB8",
+        "uniprot_name": "A0AAX4NFB8_9ARCH",
+        "gene_names": "OXIME_000412",
+        "organism": "Oxyplasma meridianum",
+        "protein": "ArlB",
+        "status": "published",
+        "mapping_method": "PDBe SIFTS",
+        "seq_len": 254
+      },
+      {
+        "ref_label": "8QX4_Sul.acidocaldarius_ArlB",
+        "pdb_ids": "8QX4",
+        "uniprot_acc": "M1IUY5",
+        "uniprot_name": "M1IUY5_9CREN",
+        "gene_names": "SacN8_05745",
+        "organism": "Sulfolobus acidocaldarius N8",
+        "protein": "ArlB",
+        "status": "published",
+        "mapping_method": "PDBe SIFTS",
+        "seq_len": 304
+      },
+      {
+        "ref_label": "8CWM_Sac.islandicus_ArlB",
+        "pdb_ids": "8CWM",
+        "uniprot_acc": "F0NG73",
+        "uniprot_name": "F0NG73_SACI5",
+        "gene_names": "SiRe_0124",
+        "organism": "Saccharolobus islandicus (strain REY15A) (Sulfolobus islandicus)",
+        "protein": "ArlB",
+        "status": "published",
+        "mapping_method": "PDBe SIFTS",
+        "seq_len": 306
+      },
+      {
+        "ref_label": "9V95_Har.marismortui_ArlB",
+        "pdb_ids": "9V95",
+        "uniprot_acc": "Q5V0B8",
+        "uniprot_name": "Q5V0B8_HALMA",
+        "gene_names": "flaB rrnAC2198",
+        "organism": "Haloarcula marismortui (strain ATCC 43049 / DSM 3752 / JCM 8966 / VKM B-1809) (Halobacterium marismortui)",
+        "protein": "ArlB",
+        "status": "published",
+        "mapping_method": "PDBe SIFTS",
+        "seq_len": 454
+      },
+      {
+        "ref_label": "Q9C4Q2_Mtc.thermolithotrophicus_ArlB1",
+        "pdb_ids": "",
+        "uniprot_acc": "Q9C4Q2",
+        "uniprot_name": "Q9C4Q2_METTL",
+        "gene_names": "flaB1",
+        "organism": "Methanothermococcus thermolithotrophicus (Methanococcus thermolithotrophicus)",
+        "protein": "ArlB1",
+        "status": "this_study",
+        "mapping_method": "UniProtKB accession supplied by the lab",
+        "seq_len": 329
+      },
+      {
+        "ref_label": "Q9C4Q0_Mtc.thermolithotrophicus_ArlB3",
+        "pdb_ids": "",
+        "uniprot_acc": "Q9C4Q0",
+        "uniprot_name": "Q9C4Q0_METTL",
+        "gene_names": "flaB3",
+        "organism": "Methanothermococcus thermolithotrophicus (Methanococcus thermolithotrophicus)",
+        "protein": "ArlB3",
+        "status": "this_study",
+        "mapping_method": "UniProtKB accession supplied by the lab",
+        "seq_len": 216
+      },
+      {
+        "ref_label": "Q5V881_Har.marismortui_ArlA2",
+        "pdb_ids": "",
+        "uniprot_acc": "Q5V881",
+        "uniprot_name": "Q5V881_HALMA",
+        "gene_names": "flaA2 pNG1026",
+        "organism": "Haloarcula marismortui (strain ATCC 43049 / DSM 3752 / JCM 8966 / VKM B-1809) (Halobacterium marismortui)",
+        "protein": "ArlA2",
+        "status": "this_study",
+        "mapping_method": "UniProtKB accession supplied by the lab",
+        "seq_len": 463
+      }
+    ]
+  },
+  "notes": [
+    "RCSB search found H. marismortui ArlB filament 9V95 ('Cryo-EM structure of the ArlB filament of Haloarcula marismortui'); added as published reference.",
+    "RCSB entry 9V96 ('Cryo-EM structure of the inner core of ArlA2 filament of Haloarcula marismortui') contains ['Q5V881'], which the lab lists as this_study; status left as this_study, check before publication.",
+    "RCSB entry 9XTB ('Cryo-EM structure of ArlA2 filament of Haloarcula marismortui') contains ['Q5V881'], which the lab lists as this_study; status left as this_study, check before publication."
+  ],
+  "api_requests": {
+    "live_requests": {},
+    "cache_hits": {
+      "rcsb_search": 1,
+      "rcsb_data": 7,
+      "pdbe_sifts": 9,
+      "uniprot": 12
+    },
+    "cached_responses": {
+      "rcsb_search": {
+        "n_distinct_cached_responses": 1,
+        "n_with_logged_first_retrieval": 1,
+        "first_retrieval_utc_min": "2026-10-18T15:20:50+00:00",
+        "first_retrieval_utc_max": "2026-10-18T15:20:50+00:00",
+        "first_retrieval_by_date": {
+          "2026-10-18": 1
+        }
+      },
+      "rcsb_data": {
+        "n_distinct_cached_responses": 5,
+        "n_with_logged_first_retrieval": 5,
+        "first_retrieval_utc_min": "2026-10-18T15:16:33+00:00",
+        "first_retrieval_utc_max": "2026-10-18T15:16:33+00:00",
+        "first_retrieval_by_date": {
+          "2026-10-18": 5
+        }
+      },
+      "pdbe_sifts": {
+        "n_distinct_cached_responses": 9,
+        "n_with_logged_first_retrieval": 9,
+        "first_retrieval_utc_min": "2026-10-18T15:15:43+00:00",
+        "first_retrieval_utc_max": "2026-10-18T15:20:50+00:00",
+        "first_retrieval_by_date": {
+          "2026-10-18": 9
+        }
+      },
+      "uniprot": {
+        "n_distinct_cached_responses": 12,
+        "n_with_logged_first_retrieval": 12,
+        "first_retrieval_utc_min": "2026-10-18T15:20:51+00:00",
+        "first_retrieval_utc_max": "2026-10-18T15:20:53+00:00",
+        "first_retrieval_by_date": {
+          "2026-10-18": 12
+        }
+      }
+    },
+    "cached_id_batches": {
+      "replayed": 0,
+      "new": 0
+    }
+  }
+}

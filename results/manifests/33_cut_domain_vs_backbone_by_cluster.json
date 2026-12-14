@@ -1,0 +1,772 @@
+{
+  "step": "33_cut_domain_vs_backbone_by_cluster",
+  "run_utc": "2026-12-10T13:56:24+00:00",
+  "python": "3.11.3",
+  "params": {
+    "clustering": "first_seq",
+    "min_members": 4,
+    "seed": 20261210,
+    "seed_scheme": "numpy SeedSequence(SEED, spawn_key=(33, variant_code, cluster))",
+    "variant_codes": {
+      "primary": 1,
+      "no_nterm": 2,
+      "no_dup": 3,
+      "gaps": 4,
+      "old": 5,
+      "kimura": 6,
+      "no_nterm_no_dup": 7,
+      "mantel": 11,
+      "mantel_no_dup": 12,
+      "check": 99
+    },
+    "n_boot": 2000,
+    "ci_level": 0.95,
+    "min_valid_boot_share": 0.9,
+    "n_perm": 9999,
+    "mantel_exact_max": 10000,
+    "mantel_q": 0.05,
+    "adequate_coverage": 0.5,
+    "floor_quantile": 0.95,
+    "floors": {
+      "matched": 0.38823529411764707,
+      "gaps": 0.272727
+    },
+    "min_backbone_cols": 100,
+    "min_informative_pairs": 3,
+    "min_informative_domains": 3,
+    "background_share": 0.5,
+    "profile_call": "homologous_profile_any_e3",
+    "mostly_connected": 0.8,
+    "nterm_region_aa": 67,
+    "variants": {
+      "primary": {
+        "domain_identity": "dom_id_matched",
+        "backbone_identity": "bb_id_matched",
+        "distance": "poisson",
+        "drop_duplicated_pairs": false
+      },
+      "no_nterm": {
+        "domain_identity": "dom_id_matched",
+        "backbone_identity": "bb_id_matched_no_nterm",
+        "distance": "poisson",
+        "drop_duplicated_pairs": false
+      },
+      "no_dup": {
+        "domain_identity": "dom_id_matched",
+        "backbone_identity": "bb_id_matched",
+        "distance": "poisson",
+        "drop_duplicated_pairs": true
+      },
+      "gaps": {
+        "domain_identity": "dom_id_gaps",
+        "backbone_identity": "bb_id_gaps",
+        "distance": "poisson",
+        "drop_duplicated_pairs": false
+      },
+      "old": {
+        "domain_identity": "dom_id_gaps",
+        "backbone_identity": "bb_id_matched",
+        "distance": "poisson",
+        "drop_duplicated_pairs": false
+      },
+      "kimura": {
+        "domain_identity": "dom_id_matched",
+        "backbone_identity": "bb_id_matched",
+        "distance": "kimura",
+        "drop_duplicated_pairs": false
+      },
+      "no_nterm_no_dup": {
+        "domain_identity": "dom_id_matched",
+        "backbone_identity": "bb_id_matched_no_nterm",
+        "distance": "poisson",
+        "drop_duplicated_pairs": true
+      }
+    },
+    "verdicts_part1": [
+      "faster",
+      "faster; N-terminal check not possible",
+      "faster only with the N-terminal region",
+      "not different from backbone",
+      "slower",
+      "not estimable: domain at background level",
+      "not estimable: too few informative pairs"
+    ],
+    "verdicts_part2": [
+      "supported",
+      "related, no congruence signal",
+      "congruent, domains at background level",
+      "not supported"
+    ],
+    "pre_registration": "(written 2026-12-10 into this text BEFORE any per-cluster result of this step was computed or looked\nat; the same values are the constants below and are written into the manifest; code applies them, nothing by hand)\n-----------------------------------------------------------------------------------------------------------------\nPairs. A within-cluster pair = two domains of the same first_seq cluster with >= 4 domains (one row per unordered\npair). The between-cluster background = two domains in DIFFERENT first_seq clusters (any size; both among the 389\nfirst_seq domains). Every identity of a pair is measured twice:\n  * matched convention (PRIMARY): identical / columns where BOTH sequences have a residue, for domain AND backbone;\n  * gaps-counted convention (sensitivity): identical / (columns with a residue in both + internal gap columns, i.e.\n    columns with a residue in one only, between the first and the last column with residues in both), for both.\n  Domain: step 19's pairwise overlap alignment (Biopython, BLOSUM62, gap -10/-0.5, free end gaps) of the domain spans.\n    Gaps-counted = step 19's aa_identity. Matched = aa_identical / (residues of 1 in the overlap + residues of 2 in the\n    overlap - overlap columns), the residues in the overlap being aa_coverage_k x aa_len_k from step 19's table (checked\n    to be whole numbers); checked against a fresh alignment with step 19's own aligner on a sample of pairs. The spans\n    contain no X (checked), so the matched domain identity has the same column rule as the backbone.\n  Backbone: the MUSCLE alignment of the 6,943 archaellins (step 08), with every domain span placed in its protein\n    masked (step 27's placement and mask, re-built here and checked against step 27's values); X and masked columns\n    never count. Matched = step 27's backbone_identity (1 - p-distance); >= MIN_BACKBONE_COLS (100) comparable columns.\n  Old convention (step 27, reported only to show the bias): domain gaps-counted vs backbone matched.\nFloor (saturation / unrelated level). FLOOR_<convention> = the 95th percentile (numpy, linear) of the domain identity\n  of the between-cluster pairs with adequate overlap (aa_coverage_shorter >= 0.5, step 19's threshold), in that\n  convention. A pair whose domain identity is at or below the floor carries no rate information (unrelated domains\n  reach it); the SAME value is the floor for the backbone identity of that convention (identities at the level of\n  unrelated sequences carry no rate information whatever gene they come from).\nAnalysis set of a variant = pairs with adequate domain overlap (aa_coverage_shorter >= 0.5) and a defined backbone\n  identity (>= 100 columns) [and, for the variant without duplicated models, neither domain in the lab's duplication\n  list]. INFORMATIVE pair = in the analysis set, domain identity > domain floor AND backbone identity > backbone floor,\n  and not both distances 0 (two identical domains on two identical backbones say nothing about rates).\nDistance. Poisson-corrected d = -ln(identity) (PRIMARY: it under-corrects the more diverged of the two sequences, so a\n  domain that diverged more than its backbone is if anything made to look slower: conservative for \"faster\");\n  Kimura (1983) protein distance d = -ln(1 - p - 0.2 p^2), p = 1 - identity, as a sensitivity (undefined, i.e. not\n  informative, when the argument is <= 0).\nRate ratio of a cluster = the median over its informative pairs of d_domain / d_backbone (a robust slope through the\n  origin; d_backbone = 0 < d_domain gives +inf, which the median handles). Estimable only with >= MIN_INF_PAIRS (3)\n  informative pairs involving >= MIN_INF_DOMAINS (3) domains. 95% CI: percentile bootstrap over DOMAINS (n domains of\n  the cluster drawn with replacement; the pairs among the drawn domains, a domain paired with its own copy dropped,\n  repeated pairs kept with their multiplicity; N_BOOT = 2,000; seed SeedSequence(SEED, spawn_key=(33, variant,\n  cluster))). A replicate without an informative pair is undefined; the CI needs >= 90% defined replicates, else the\n  ratio is \"unstable\".\n  \"Faster\" = ratio > 1 and the CI's lower bound > 1; \"slower\" = CI upper bound < 1; otherwise \"not different from 1\".\n  Variants: primary (matched, Poisson, full backbone, all pairs); no_nterm (backbone without the N-terminal region:\n  residues 1..lib.common.nterm_region_length(cfg) = 67 of every protein masked, the class III signal peptide + alpha1\n  helix, the conserved filament core); no_dup (pairs with a duplicated model removed); no_nterm_no_dup (both);\n  gaps (gaps-counted convention for both); old (step 27's convention); kimura.\nPart 1 verdict (\"the domain evolves faster than the backbone\"):\n  faster                        primary faster AND no_nterm faster (the claim holds for this cluster)\n  faster only with N-term       primary faster, no_nterm not faster (the conserved core alone makes it look fast)\n  [AMENDMENT 2026-12-10, after the first run, before any figure; the pre-registered rules above are unchanged in\n  substance: without the N-terminal region the backbone of some clusters keeps < 100 comparable columns (domain and\n  67 aa masked; e.g. clusters 6, 10, 15, 22), so no_nterm is \"not estimable\" there. The first run filed those under\n  \"faster only with N-term\", which says the opposite of what is known. Now: primary faster and no_nterm \"not\n  estimable\" or \"unstable\" -> \"faster; N-terminal check not possible\"; \"faster only with N-term\" only when no_nterm is\n  estimable and not faster. Such clusters do NOT count as meeting part 1 (the pre-registered requirement stays); the\n  column claim_supported_nterm_untested names those that meet everything else. In the part-2 verdict without\n  duplicated models, a cluster left with < 4 domains has no Mantel test: \"..., congruence not tested\".]\n  not different from backbone   primary estimable, CI includes 1\n  slower                        primary CI upper < 1\n  not estimable: domain at background level   primary not estimable / unstable AND >= 50% of the analysis-set pairs\n                                with backbone > floor have domain identity <= floor (the domains diverged to the\n                                unrelated level while the backbones did not: either much faster or not homologous;\n                                these data cannot separate the two)\n  not estimable: too few informative pairs     otherwise\n  Also reported: share of analysis-set pairs below y = x (domain identity < backbone identity) under the matched and\n  the old convention.\nPart 2 verdict (\"the cluster descends from one common ancestor\"):\n  related   = median matched domain identity of the analysis-set pairs > FLOOR_matched, OR the largest component of the\n              profile-link graph (step 21, homologous_profile_any_e3: PSI-BLAST profile hit E <= 1e-3 in either\n              direction; all the cluster's domains) holds >= 80% of its domains (step 27's MOSTLY_CONNECTED).\n  congruent = Mantel test (step 27's function: Spearman, one-sided positive, exact when n! <= 10,000, else 9,999\n              permutations) of domain distance (1 - matched domain identity) against backbone distance (1 - matched\n              backbone identity), all pairs with both defined (step 27's rule drops the domain with most missing\n              values until none is missing; low-overlap pairs included, as step 27), r > 0 and BH q < 0.05 across the\n              clusters tested.\n  supported                                  related AND congruent\n  related, no congruence signal              related, not congruent\n  congruent, domains at background level     congruent, not related\n  not supported                              neither\n  Limits, stated in every legend: a positive Mantel is expected under vertical inheritance, but also if domains move\n  mostly between close relatives; the backbone is the host gene itself, so this is congruence with the carrying gene,\n  not with the species tree. Exact tests of 4 domains cannot reach p < 1/24 = 0.042 (5 domains: 1/120), so small\n  clusters cannot be congruent after BH; the minimum attainable p is reported per cluster.\nPart 3 (duplicated domains; lab list, results/tables/cut_domain_duplicated_models.csv, duplicated_lab == yes; 74 of the\n  324 domains on 2026-12-10). A pair with a duplicated model compares a single domain with two copies (step 19's\n  overlap alignment puts the single domain on one copy, the other copy is an end overhang), while the backbone mask\n  covers both copies. Choice: REMOVE such pairs (variant no_dup; Mantel and relatedness also without the duplicated\n  domains) rather than pick a copy: copy 1 is arbitrary, and the closer copy is the larger of two identities (biased\n  upwards); removal needs no re-alignment. Reported: both verdicts with and without, and whether they change.\nBackground: the between-cluster pairs' domain vs backbone identities (matched) are the grey reference cloud of the\n  figure; their medians and shares below y = x are a row of the cluster table.",
+    "n_realign_check": 300,
+    "colours": {
+      "file": "results\\tables\\structural_cluster_colours_first_seq_ge4.csv",
+      "columns": [
+        "clustering",
+        "clustering_label",
+        "min_cluster_size",
+        "cluster",
+        "n_members",
+        "n_domains_on_tree_leaves",
+        "rank",
+        "colour_hex",
+        "palette_index",
+        "oklch_L",
+        "oklch_C",
+        "oklch_h",
+        "n_places",
+        "angular_range_deg",
+        "closest_cluster_normal",
+        "dE_normal_closest",
+        "closest_cluster_cvd",
+        "dE_cvd_closest",
+        "n_pairs_below_requirement",
+        "pairs_below_requirement"
+      ],
+      "n_rows_with_colour": 23,
+      "n_rows_used": 23,
+      "n_rows_ignored_other_clusters": 0,
+      "colours": {
+        "1": "#E0527F",
+        "2": "#3EC7E3",
+        "3": "#63A402",
+        "4": "#10D095",
+        "5": "#8602D7",
+        "6": "#AD41DA",
+        "7": "#B25664",
+        "8": "#B671A6",
+        "9": "#0158B2",
+        "10": "#8C1382",
+        "11": "#D9818C",
+        "12": "#A05001",
+        "13": "#7673FD",
+        "14": "#8D7E22",
+        "15": "#ED32C8",
+        "16": "#2AA1FE",
+        "17": "#DC0D8C",
+        "18": "#5A06FB",
+        "19": "#1D94B7",
+        "20": "#7867AE",
+        "21": "#D173F4",
+        "22": "#FF6557",
+        "23": "#7C8CDB"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "path": "results\\tables\\cut_domain_nt_pairs.csv",
+      "sha256": "0b2603bbeb7f462fcb6cabc93a98380ed4dcb3d88d0b871c60c2b0325fbc6ace",
+      "bytes": 28607851,
+      "lines": 92236
+    },
+    {
+      "path": "results\\tables\\cut_domain_profile_homology_pairs.csv",
+      "sha256": "e260eecc3801687077b9791a46a47fc42fab20e6a2c840eaf422583e07170a77",
+      "bytes": 15137467,
+      "lines": 92236
+    },
+    {
+      "path": "results\\tables\\cut_domain_nucleotides.csv",
+      "sha256": "66faa0ffd7720cd4c9492c3595888e1eeb4ba601ce1ef3783fc0d33f1edcd29d",
+      "bytes": 290610,
+      "lines": 431
+    },
+    {
+      "path": "results\\cut_domain_nt\\cut_domains_span_aa.fasta",
+      "sha256": "b0616e03672673cf34a7dbd933f1777a6b5da3c9d7c9ed7311934c63f591cece",
+      "bytes": 131206,
+      "n_sequences": 430
+    },
+    {
+      "path": "results\\cut_domain_nt\\cut_domains_full_protein_aa.fasta",
+      "sha256": "b60cb08188c9f47a525bed31b360d0c137171b30030a1fc50dede0acd8a579d8",
+      "bytes": 202917,
+      "n_sequences": 430
+    },
+    {
+      "path": "results\\tables\\cut_domain_duplicated_models.csv",
+      "sha256": "106ecb66f22cfd53bfe4030f3893e50365efe90157f7065038633310182f49e8",
+      "bytes": 55475,
+      "lines": 431
+    },
+    {
+      "path": "results\\tables\\structural_cluster_colours_first_seq_ge4.csv",
+      "sha256": "dfee36896bcf3ae22b143fbbfdd68d6a7454a226c767d4d94c95c7ce25a2b069",
+      "bytes": 6155,
+      "lines": 24
+    },
+    {
+      "path": "results\\tree\\archaellin\\archaellins_full.afa",
+      "sha256": "4277b52973646d6bf85d5f7dfb0d4b76bcdb8c58d90710f76e6284cc01641f12",
+      "bytes": 57863876,
+      "n_sequences": 6943
+    },
+    {
+      "path": "data\\interim\\hits_meta.tsv",
+      "sha256": "875e3828d57a5b013fa2a1faf8c8c9aac03de2f5ad2d5a23225be548ee9fbd23",
+      "bytes": 2401254,
+      "lines": 7172
+    },
+    {
+      "path": "results\\manifests\\19_cut_domain_nt_similarity.json",
+      "sha256": "5f37dac0fc16ad0cda30fe262774601b2ae54021615aa603eeee91ba055d8393",
+      "bytes": 128354
+    },
+    {
+      "path": "results\\manifests\\21_cut_domain_profile_homology.json",
+      "sha256": "001cf7a39e6c9eec35d9930e73a9efa5858ed7c2e3ab53b6f23cb5930d76d24d",
+      "bytes": 197742
+    },
+    {
+      "path": "config\\config.yaml",
+      "sha256": "1d7b0bb55109633c3c98416e8183fb19432a5c51ae0776d925c7b53052921986",
+      "bytes": 29724
+    },
+    {
+      "path": "scripts\\27_cut_domain_origin_synthesis.py",
+      "sha256": "2ca9ca6224cfb8fd88c1770cf0b5caa1e2010d19b2bf2a2fb5c4c7ab82130326",
+      "bytes": 211934
+    },
+    {
+      "path": "scripts\\19_cut_domain_nt_similarity.py",
+      "sha256": "36eb19765234c438c853a1307515b07a5c97432d68615aee7989d449d11693d6",
+      "bytes": 103771
+    },
+    {
+      "path": "scripts\\19b_cut_domain_nt_aa_by_cluster.py",
+      "sha256": "5ad1cdcdc6555909cc4d985ea9cca13e462efac3f7e508bf595b1ce68fea90b8",
+      "bytes": 63438
+    },
+    {
+      "path": "input\\first_seq.xlsx",
+      "sha256": "5f58367511cdb89bdf3006ba5977ead38673d347686d4e6afbb8e9a9b596411d",
+      "bytes": 14297
+    },
+    {
+      "path": "input\\archellins_280plus_table_filtered.xlsx",
+      "sha256": "f5cfe24d5eff885f9c1bac243a5930fe66d246ae3c992eacbbde3d4dcfe50544",
+      "bytes": 49671
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results\\tables\\cut_domain_vs_backbone_pairs_first_seq_ge4.csv",
+      "sha256": "1e7ac2d1f61358c8b7b59113141a22a7bbf67cf388ccbd5f66ac901cdbfac402",
+      "bytes": 1256728,
+      "lines": 3849
+    },
+    {
+      "path": "results\\tables\\cut_domain_vs_backbone_clusters_first_seq_ge4.csv",
+      "sha256": "d5a5281eccc529737d07d9191ea326e4fff42de356b01000c7e6e36ca8741468",
+      "bytes": 21812,
+      "lines": 25
+    },
+    {
+      "path": "results\\figures\\Fig_cut_domain_vs_backbone_first_seq_ge4.svg",
+      "sha256": "8423b75952fc15f0da907db015c07a9aebb5051bc593586c6cc3906bb52f450a",
+      "bytes": 835516
+    },
+    {
+      "path": "results\\figures\\Fig_cut_domain_vs_backbone_first_seq_ge4.png",
+      "sha256": "4057ff7bb72ad1722b6e19460aeaee486d13fddc63021898a0d6d2d06d9a196a",
+      "bytes": 2722533
+    },
+    {
+      "path": "results\\figures\\Fig_cut_domain_vs_backbone_first_seq_ge4_panels.svg",
+      "sha256": "9c862f5371de8dd25a1aa549391e9bc1d854c4a1d43f8c3e2e9df97864ddcc7f",
+      "bytes": 1102522
+    },
+    {
+      "path": "results\\figures\\Fig_cut_domain_vs_backbone_first_seq_ge4_panels.png",
+      "sha256": "84f7eb1d6858dbc0074a7ceae2b5b4e1116d1550ea60251300f0168931f48976",
+      "bytes": 2350969
+    },
+    {
+      "path": "results\\figures\\Fig_cut_domain_vs_backbone_first_seq_ge4_legend.txt",
+      "sha256": "42c06910305949cb770e0baf990b4e1a34dcf06971fd48e0e5936d5f7fa74e59",
+      "bytes": 3810,
+      "lines": 10
+    }
+  ],
+  "stats": {
+    "floors": {
+      "matched": 0.38823529411764707,
+      "gaps": 0.272727,
+      "n_between_pairs": 71580,
+      "n_between_adequate": 63835,
+      "between_median_matched": 0.30337078651685395,
+      "between_median_gaps": 0.218182,
+      "rule": "P95 (numpy linear) of the domain identity of between-cluster pairs (first_seq) with adequate overlap, per convention; the same value is the backbone floor"
+    },
+    "verdict_counts": {
+      "part1": {
+        "faster": 11,
+        "slower": 1,
+        "faster; N-terminal check not possible": 5,
+        "faster only with the N-terminal region": 1,
+        "not different from backbone": 1,
+        "not estimable: domain at background level": 4
+      },
+      "part1_no_dup": {
+        "faster": 7,
+        "not different from backbone": 3,
+        "slower": 1,
+        "not estimable: too few informative pairs": 3,
+        "not estimable: domain at background level": 4,
+        "faster; N-terminal check not possible": 5
+      },
+      "part2": {
+        "supported": 12,
+        "congruent, domains at background level": 4,
+        "related, no congruence signal": 6,
+        "not supported": 1
+      },
+      "part2_no_dup": {
+        "supported": 9,
+        "not supported": 2,
+        "congruent, domains at background level": 4,
+        "not tested (< 2 domains)": 3,
+        "related, no congruence signal": 4,
+        "related, congruence not tested (< 4 domains)": 1
+      },
+      "claim_supported": 6,
+      "claim_supported_clusters": [
+        "1",
+        "2",
+        "3",
+        "6",
+        "8",
+        "16"
+      ],
+      "claim_supported_nterm_untested_clusters": [
+        "10",
+        "15",
+        "18"
+      ],
+      "claim_supported_no_dup_clusters": [
+        "1",
+        "2",
+        "6",
+        "16"
+      ],
+      "claim_supported_no_dup": 4,
+      "rate_calls": {
+        "primary": {
+          "faster": 17,
+          "slower": 1,
+          "not different from 1": 1,
+          "unstable": 3,
+          "not estimable": 1
+        },
+        "no_nterm": {
+          "faster": 11,
+          "slower": 1,
+          "not estimable": 5,
+          "not different from 1": 2,
+          "unstable": 4
+        },
+        "no_dup": {
+          "faster": 12,
+          "not different from 1": 3,
+          "slower": 1,
+          "not estimable": 5,
+          "unstable": 2
+        },
+        "gaps": {
+          "faster": 21,
+          "not different from 1": 1,
+          "unstable": 1
+        },
+        "old": {
+          "faster": 21,
+          "not different from 1": 1,
+          "unstable": 1
+        },
+        "kimura": {
+          "faster": 17,
+          "slower": 1,
+          "not different from 1": 1,
+          "unstable": 3,
+          "not estimable": 1
+        },
+        "no_nterm_no_dup": {
+          "faster": 7,
+          "not different from 1": 3,
+          "slower": 1,
+          "not estimable": 9,
+          "unstable": 3
+        }
+      },
+      "clusters_verdict_changes_without_duplicated": [
+        "3",
+        "5",
+        "8",
+        "9",
+        "12",
+        "13",
+        "19",
+        "20"
+      ]
+    },
+    "pooled_within": {
+      "pairs": 3848,
+      "analysis_set": 3763,
+      "share_below_diagonal_matched": 0.8219505713526442,
+      "share_below_diagonal_old": 0.9375498272654796,
+      "informative_primary": 1441,
+      "median_ratio_primary_pooled": 3.007563406739927,
+      "median_ratio_old_pooled": 3.5970480172270936,
+      "duplicated_domains_in_ge4": 74,
+      "pairs_with_duplicated_model": 1044
+    },
+    "background": {
+      "clustering": "first_seq",
+      "cluster": "between_clusters",
+      "colour_hex": "",
+      "n_pairs": 71580,
+      "n_pairs_adequate_overlap": 63835,
+      "n_pairs_backbone_defined": 68337,
+      "n_pairs_analysis_set": 60884,
+      "median_domain_identity_matched": 0.30337078651685395,
+      "median_backbone_identity_matched": 0.2692307692307692,
+      "median_domain_identity_gaps": 0.218391,
+      "share_below_diagonal_matched": 0.39118651862558307,
+      "share_below_diagonal_old": 0.7447112541882925,
+      "share_below_diagonal_gaps": 0.559030287103344,
+      "share_domain_at_background": 0.914054054054054,
+      "share_pairs_profile_linked": 0.0027242246437552387
+    },
+    "step19_lab_between_cluster_p95_reference": "step 19 / 27: lab clusters, gaps counted, all pairs: ~0.287",
+    "checks": {
+      "step27_self_tests": {
+        "monotone_n5": {
+          "r": 1.0,
+          "p": 0.008333333333333333,
+          "expected_p": 0.008333333333333333
+        },
+        "exact_vs_bruteforce_n6": {
+          "r": -0.425,
+          "p": 0.9611111111111111,
+          "p_bruteforce": 0.9611111111111111
+        },
+        "permutation_related_n9": {
+          "r": 0.9863577863577864,
+          "p": 0.001
+        },
+        "calibration_unrelated_n8": {
+          "cases": 200,
+          "n_perm": 199,
+          "share_p_le_0.05": 0.02
+        },
+        "backbone_identity_toy": {
+          "identity": 0.8571428571428571,
+          "columns": 7
+        },
+        "components_toy": "passed",
+        "host_relation_toy": "passed"
+      },
+      "step33_self_tests": {
+        "backbone_counts_toy": {
+          "both": 7,
+          "identical": 6,
+          "with_gaps": 8,
+          "equals_step27": true
+        },
+        "distances_toy": "passed",
+        "pair_ratio_toy": "passed",
+        "bootstrap_toy": "passed (constant ratios; same seed -> identical replicates)"
+      },
+      "clusters_domains": {
+        "clusters": 23,
+        "domains": 324,
+        "passed": true
+      },
+      "pair_tables": {
+        "pairs": 92235,
+        "steps_19_21_aligned": true,
+        "within_ge4": 3848,
+        "between_first_seq_clusters": 71580,
+        "expected_within": 3848
+      },
+      "domain_matched_identity_vs_realignment": {
+        "pairs": 300,
+        "differences": 0,
+        "passed": true,
+        "x_in_spans": 0
+      },
+      "domain_placement": {
+        "on-tree domain: full protein = leaf, unique exact span match": 430,
+        "unplaced": [],
+        "ge4_domains_not_on_tree": [],
+        "lab_domains_off_tree": [],
+        "passed": true
+      },
+      "backbone_equals_step27": {
+        "pairs_compared": 3575,
+        "differences": 0,
+        "tolerance": 1e-06,
+        "passed": true,
+        "recorded": "result of the 2026-12-10 run (manifest run_utc 2026-12-10T12:35:04+00:00) against results/tables/cut_domain_origin_congruence.csv (step 27, run 2026-12-02); not re-run since that table was removed (cleanup_20261210_superseded)"
+      },
+      "bootstrap_deterministic": {
+        "primary|1": "identical",
+        "no_nterm|1": "identical",
+        "passed": true
+      },
+      "tables_read_back": {
+        "pairs": {
+          "rows": 3848,
+          "columns": 49,
+          "identical": true
+        },
+        "clusters": {
+          "rows": 24,
+          "columns": 100,
+          "identical": true
+        }
+      }
+    },
+    "timings": {
+      "self_tests_s": 0.7,
+      "backbone_s": 3.6,
+      "clusters_s": 10.4,
+      "figures_s": 4.1,
+      "total_s": 20.5
+    },
+    "figures": {
+      "matplotlib": {
+        "svg_fonttype": "none",
+        "svg_hashsalt": "33_cut_domain_vs_backbone_by_cluster",
+        "path_simplify": false,
+        "savefig_bbox": "standard",
+        "matplotlib": "3.11.2"
+      },
+      "Fig_cut_domain_vs_backbone_first_seq_ge4": {
+        "size_mm": [
+          180.0,
+          254.6
+        ],
+        "labels": [
+          {
+            "cluster": 1,
+            "leader": true
+          },
+          {
+            "cluster": 2,
+            "leader": true
+          },
+          {
+            "cluster": 3,
+            "leader": true
+          },
+          {
+            "cluster": 4,
+            "leader": true
+          },
+          {
+            "cluster": 5,
+            "leader": true
+          },
+          {
+            "cluster": 6,
+            "leader": true
+          },
+          {
+            "cluster": 7,
+            "leader": true
+          },
+          {
+            "cluster": 8,
+            "leader": false
+          },
+          {
+            "cluster": 9,
+            "leader": true
+          },
+          {
+            "cluster": 10,
+            "leader": true
+          },
+          {
+            "cluster": 11,
+            "leader": false
+          },
+          {
+            "cluster": 12,
+            "leader": true
+          },
+          {
+            "cluster": 13,
+            "leader": true
+          },
+          {
+            "cluster": 14,
+            "leader": true
+          },
+          {
+            "cluster": 15,
+            "leader": false
+          },
+          {
+            "cluster": 16,
+            "leader": true
+          },
+          {
+            "cluster": 17,
+            "leader": true
+          },
+          {
+            "cluster": 18,
+            "leader": false
+          },
+          {
+            "cluster": 19,
+            "leader": true
+          },
+          {
+            "cluster": 20,
+            "leader": true
+          },
+          {
+            "cluster": 21,
+            "leader": true
+          },
+          {
+            "cluster": 22,
+            "leader": true
+          },
+          {
+            "cluster": 23,
+            "leader": true
+          }
+        ],
+        "verification": {
+          "svg_width_pt": 510.23622,
+          "svg_height_pt": 721.700787,
+          "svg_viewbox": [
+            0.0,
+            0.0,
+            510.23622,
+            721.700787
+          ],
+          "svg_font_families": [
+            "Arial"
+          ],
+          "png_width_px": 4252,
+          "png_height_px": 6014,
+          "png_dpi": 600.0,
+          "svg_text_elements": 189,
+          "svg_bytes": 835516,
+          "png_bytes": 2722533,
+          "expected_page_size_pt": [
+            510.236,
+            721.701
+          ],
+          "expected_png_px": [
+            4252,
+            6014
+          ],
+          "svg_marker_colours_checked": {
+            "1": 1318,
+            "2": 707,
+            "3": 469,
+            "4": 410,
+            "5": 191,
+            "6": 175,
+            "7": 109,
+            "8": 59,
+            "9": 70,
+            "10": 59,
+            "11": 39,
+            "12": 40,
+            "13": 31,
+            "14": 31,
+            "15": 25,
+            "16": 19,
+            "17": 19,
+            "18": 19,
+            "19": 13,
+            "20": 14,
+            "21": 13,
+            "22": 9,
+            "23": 8
+          }
+        }
+      },
+      "Fig_cut_domain_vs_backbone_first_seq_ge4_panels": {
+        "size_mm": [
+          180.0,
+          216.0
+        ],
+        "ncol": 5,
+        "nrow": 5,
+        "density_max_per_hexagon": 1320.0,
+        "verification": {
+          "svg_width_pt": 510.23622,
+          "svg_height_pt": 612.283465,
+          "svg_viewbox": [
+            0.0,
+            0.0,
+            510.23622,
+            612.283465
+          ],
+          "svg_font_families": [
+            "Arial"
+          ],
+          "png_width_px": 4252,
+          "png_height_px": 5102,
+          "png_dpi": 600.0,
+          "svg_text_elements": 117,
+          "svg_bytes": 1102522,
+          "png_bytes": 2350969,
+          "expected_page_size_pt": [
+            510.236,
+            612.283
+          ],
+          "expected_png_px": [
+            4252,
+            5102
+          ],
+          "svg_marker_colours_checked": {
+            "1": 1315,
+            "2": 704,
+            "3": 466,
+            "4": 407,
+            "5": 188,
+            "6": 172,
+            "7": 106,
+            "8": 56,
+            "9": 67,
+            "10": 56,
+            "11": 37,
+            "12": 37,
+            "13": 29,
+            "14": 29,
+            "15": 22,
+            "16": 16,
+            "17": 16,
+            "18": 16,
+            "19": 11,
+            "20": 11,
+            "21": 11,
+            "22": 7,
+            "23": 7
+          }
+        }
+      }
+    },
+    "clustering_facts": {
+      "file": "input/first_seq.xlsx",
+      "sha256": "5f58367511cdb89bdf3006ba5977ead38673d347686d4e6afbb8e9a9b596411d",
+      "n_members": 389,
+      "n_clusters": 61,
+      "label": "MMseqs2 → Foldseek",
+      "method": "MMseqs2 (sequence) clustering first, then Foldseek (structure) clustering (lab; USER 2026-12-08: 'mmseq then foldseq'); parameters [TBD]"
+    }
+  },
+  "notes": [
+    "Steps 19, 21, 27 and their outputs are not changed; their functions are reused by loading the scripts as modules.",
+    "Mantel limitation: a positive Mantel is expected under vertical inheritance but also if transfers happen mostly between close relatives; the backbone is the host gene."
+  ]
+}

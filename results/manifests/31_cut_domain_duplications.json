@@ -1,0 +1,859 @@
+{
+  "step": "31_cut_domain_duplications",
+  "run_utc": "2026-12-08T12:08:33+00:00",
+  "python": "3.11.3",
+  "params": {
+    "tree": "archaellin",
+    "session_clustering": "first_foldseek",
+    "residues": "CA atoms of model 1 of the cut-domain model (step 15's read_pdb)",
+    "comparison_group": "the not-listed OTHER members of the member's first_foldseek cluster; if fewer than 2, of its lab cluster; else none",
+    "length_ratio": "domain_residues / median domain_residues of the comparison group",
+    "check_flag": {
+      "listed_ratio_lt_1.5": "listed and length_ratio < 1.5",
+      "not_listed_ratio_ge_1.7": "not listed and length_ratio >= 1.7",
+      "status": "pre-specified 2026-12-08 before the table was made; pointers for the lab only, the lab's list is the source and is not changed"
+    },
+    "self_alignment": {
+      "mode": "local",
+      "matrix": "BLOSUM62",
+      "gap_existence": 11,
+      "gap_extension": 1,
+      "biopython_scores": {
+        "open_gap_score": -12,
+        "extend_gap_score": -1
+      },
+      "split_range": [
+        0.3,
+        0.7
+      ],
+      "rule": "part 1 = residues 1..k-1, part 2 = k..n for every split with 0.3 <= (k-1)/n <= 0.7; best score kept (ties: first)"
+    },
+    "steps_not_changed": "steps 18-21, 26, 27 are not changed for the duplication (pending the user's decision, 2026-12-08)"
+  },
+  "inputs": [
+    {
+      "path": "config\\config.yaml",
+      "sha256": "1d7b0bb55109633c3c98416e8183fb19432a5c51ae0776d925c7b53052921986",
+      "bytes": 29724
+    },
+    {
+      "path": "input\\archellins_280plus_table_filtered.xlsx",
+      "sha256": "f5cfe24d5eff885f9c1bac243a5930fe66d246ae3c992eacbbde3d4dcfe50544",
+      "bytes": 49671
+    },
+    {
+      "path": "input\\first_foldseek.xlsx",
+      "sha256": "a741e217ea7e88ced5756844e31ac459245acb29703452b5abf42d00c191c7dd",
+      "bytes": 12408
+    },
+    {
+      "path": "input\\first_seq.xlsx",
+      "sha256": "5f58367511cdb89bdf3006ba5977ead38673d347686d4e6afbb8e9a9b596411d",
+      "bytes": 14297
+    },
+    {
+      "path": "input\\duplication_models.csv",
+      "sha256": "a2b485bf908e5acbb0d16e18632a690d5c994dc68c08bb65c528d2815310be4c",
+      "bytes": 2100,
+      "lines": 92
+    },
+    {
+      "path": "results\\tables\\structural_cluster_members_on_trees.csv",
+      "sha256": "c1caa9a60c064fcdcdab99bf6c5993b86355a2ff82baaeb669cec072c37cffeb",
+      "bytes": 62017,
+      "lines": 431
+    },
+    {
+      "path": "results\\tables\\cut_domain_origin_verdicts.csv",
+      "sha256": "211bc635be5dab8973d5284eb1f5c0c4e1f9b1d62a171fff3d7f7763f4be8340",
+      "bytes": 31873,
+      "lines": 97
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results\\tables\\cut_domain_duplicated_models.csv",
+      "sha256": "106ecb66f22cfd53bfe4030f3893e50365efe90157f7065038633310182f49e8",
+      "bytes": 55475,
+      "lines": 431
+    }
+  ],
+  "stats": {
+    "n_members": 430,
+    "duplicated_lab": {
+      "yes": 88,
+      "no": 342
+    },
+    "duplication_list": {
+      "file": "input/duplication_models.csv",
+      "sha256": "a2b485bf908e5acbb0d16e18632a690d5c994dc68c08bb65c528d2815310be4c",
+      "n_rows": 91,
+      "n_models": 88,
+      "n_missing_structure_rows": 3,
+      "missing_structure_rows_per_session": {
+        "g4.cxs": 1,
+        "g8.cxs": 1,
+        "g_singels.cxs": 1
+      },
+      "rows_per_session": {
+        "g1.cxs": 5,
+        "g2.cxs": 27,
+        "g4.cxs": 13,
+        "g6.cxs": 2,
+        "g8.cxs": 13,
+        "g9.cxs": 3,
+        "g11.cxs": 3,
+        "g14.cxs": 1,
+        "g18.cxs": 5,
+        "g20.cxs": 5,
+        "g21.cxs": 1,
+        "g23.cxs": 2,
+        "g27.cxs": 3,
+        "g30.cxs": 1,
+        "g31.cxs": 2,
+        "g_singels.cxs": 5
+      }
+    },
+    "sessions": {
+      "g1.cxs": {
+        "first_foldseek_cluster": 1,
+        "cluster_n_members": 54,
+        "n_models_listed": 5,
+        "n_missing_structure_rows": 0
+      },
+      "g2.cxs": {
+        "first_foldseek_cluster": 2,
+        "cluster_n_members": 45,
+        "n_models_listed": 27,
+        "n_missing_structure_rows": 0
+      },
+      "g4.cxs": {
+        "first_foldseek_cluster": 4,
+        "cluster_n_members": 30,
+        "n_models_listed": 12,
+        "n_missing_structure_rows": 1
+      },
+      "g6.cxs": {
+        "first_foldseek_cluster": 6,
+        "cluster_n_members": 22,
+        "n_models_listed": 2,
+        "n_missing_structure_rows": 0
+      },
+      "g8.cxs": {
+        "first_foldseek_cluster": 8,
+        "cluster_n_members": 12,
+        "n_models_listed": 12,
+        "n_missing_structure_rows": 1
+      },
+      "g9.cxs": {
+        "first_foldseek_cluster": 9,
+        "cluster_n_members": 12,
+        "n_models_listed": 3,
+        "n_missing_structure_rows": 0
+      },
+      "g11.cxs": {
+        "first_foldseek_cluster": 11,
+        "cluster_n_members": 9,
+        "n_models_listed": 3,
+        "n_missing_structure_rows": 0
+      },
+      "g14.cxs": {
+        "first_foldseek_cluster": 14,
+        "cluster_n_members": 6,
+        "n_models_listed": 1,
+        "n_missing_structure_rows": 0
+      },
+      "g18.cxs": {
+        "first_foldseek_cluster": 18,
+        "cluster_n_members": 5,
+        "n_models_listed": 5,
+        "n_missing_structure_rows": 0
+      },
+      "g20.cxs": {
+        "first_foldseek_cluster": 20,
+        "cluster_n_members": 5,
+        "n_models_listed": 5,
+        "n_missing_structure_rows": 0
+      },
+      "g21.cxs": {
+        "first_foldseek_cluster": 21,
+        "cluster_n_members": 4,
+        "n_models_listed": 1,
+        "n_missing_structure_rows": 0
+      },
+      "g23.cxs": {
+        "first_foldseek_cluster": 23,
+        "cluster_n_members": 4,
+        "n_models_listed": 2,
+        "n_missing_structure_rows": 0
+      },
+      "g27.cxs": {
+        "first_foldseek_cluster": 27,
+        "cluster_n_members": 3,
+        "n_models_listed": 3,
+        "n_missing_structure_rows": 0
+      },
+      "g30.cxs": {
+        "first_foldseek_cluster": 30,
+        "cluster_n_members": 3,
+        "n_models_listed": 1,
+        "n_missing_structure_rows": 0
+      },
+      "g31.cxs": {
+        "first_foldseek_cluster": 31,
+        "cluster_n_members": 2,
+        "n_models_listed": 2,
+        "n_missing_structure_rows": 0
+      },
+      "g_singels.cxs": {
+        "first_foldseek_cluster": "singletons",
+        "first_foldseek_singletons": 21,
+        "n_models_listed": 4,
+        "first_foldseek_clusters_of_listed": [
+          9,
+          38,
+          45,
+          49
+        ],
+        "n_missing_structure_rows": 1
+      }
+    },
+    "session_exceptions": [
+      {
+        "member_id": "UPI00404F5818",
+        "session": "g_singels.cxs",
+        "first_foldseek_cluster": 9,
+        "first_foldseek_cluster_n_members": 12,
+        "lab_cluster": 94,
+        "lab_cluster_n_members": 1,
+        "note": "listed in g_singels.cxs, but in first_foldseek cluster 9 (12 members; session g9.cxs lists 3 other models of that cluster); a singleton of the lab list (cluster 94)"
+      }
+    ],
+    "per_clustering": {
+      "lab": {
+        "clusters_with_listed_models": {
+          "1": {
+            "n_members": 53,
+            "n_listed": 5
+          },
+          "2": {
+            "n_members": 39,
+            "n_listed": 26
+          },
+          "4": {
+            "n_members": 30,
+            "n_listed": 5
+          },
+          "5": {
+            "n_members": 22,
+            "n_listed": 11
+          },
+          "8": {
+            "n_members": 12,
+            "n_listed": 12
+          },
+          "11": {
+            "n_members": 9,
+            "n_listed": 3
+          },
+          "19": {
+            "n_members": 5,
+            "n_listed": 5
+          },
+          "22": {
+            "n_members": 5,
+            "n_listed": 5
+          },
+          "23": {
+            "n_members": 4,
+            "n_listed": 3
+          },
+          "25": {
+            "n_members": 4,
+            "n_listed": 2
+          },
+          "26": {
+            "n_members": 3,
+            "n_listed": 1
+          },
+          "28": {
+            "n_members": 3,
+            "n_listed": 3
+          },
+          "45": {
+            "n_members": 1,
+            "n_listed": 1
+          },
+          "68": {
+            "n_members": 1,
+            "n_listed": 1
+          },
+          "77": {
+            "n_members": 1,
+            "n_listed": 1
+          },
+          "80": {
+            "n_members": 1,
+            "n_listed": 1
+          },
+          "81": {
+            "n_members": 1,
+            "n_listed": 1
+          },
+          "85": {
+            "n_members": 1,
+            "n_listed": 1
+          },
+          "94": {
+            "n_members": 1,
+            "n_listed": 1
+          }
+        },
+        "n_clusters_with_listed_models": 19,
+        "n_listed_not_in_clustering": 0,
+        "n_clusters_all_members_listed": 11
+      },
+      "first_foldseek": {
+        "clusters_with_listed_models": {
+          "1": {
+            "n_members": 54,
+            "n_listed": 5
+          },
+          "2": {
+            "n_members": 45,
+            "n_listed": 27
+          },
+          "4": {
+            "n_members": 30,
+            "n_listed": 12
+          },
+          "6": {
+            "n_members": 22,
+            "n_listed": 2
+          },
+          "8": {
+            "n_members": 12,
+            "n_listed": 12
+          },
+          "9": {
+            "n_members": 12,
+            "n_listed": 4
+          },
+          "11": {
+            "n_members": 9,
+            "n_listed": 3
+          },
+          "14": {
+            "n_members": 6,
+            "n_listed": 1
+          },
+          "18": {
+            "n_members": 5,
+            "n_listed": 5
+          },
+          "20": {
+            "n_members": 5,
+            "n_listed": 5
+          },
+          "21": {
+            "n_members": 4,
+            "n_listed": 1
+          },
+          "23": {
+            "n_members": 4,
+            "n_listed": 2
+          },
+          "27": {
+            "n_members": 3,
+            "n_listed": 3
+          },
+          "30": {
+            "n_members": 3,
+            "n_listed": 1
+          },
+          "31": {
+            "n_members": 2,
+            "n_listed": 2
+          },
+          "38": {
+            "n_members": 1,
+            "n_listed": 1
+          },
+          "45": {
+            "n_members": 1,
+            "n_listed": 1
+          },
+          "49": {
+            "n_members": 1,
+            "n_listed": 1
+          }
+        },
+        "n_clusters_with_listed_models": 18,
+        "n_listed_not_in_clustering": 0,
+        "n_clusters_all_members_listed": 8
+      },
+      "first_seq": {
+        "clusters_with_listed_models": {
+          "1": {
+            "n_members": 52,
+            "n_listed": 5
+          },
+          "3": {
+            "n_members": 31,
+            "n_listed": 21
+          },
+          "4": {
+            "n_members": 29,
+            "n_listed": 1
+          },
+          "5": {
+            "n_members": 21,
+            "n_listed": 12
+          },
+          "8": {
+            "n_members": 12,
+            "n_listed": 12
+          },
+          "9": {
+            "n_members": 12,
+            "n_listed": 5
+          },
+          "12": {
+            "n_members": 9,
+            "n_listed": 3
+          },
+          "13": {
+            "n_members": 8,
+            "n_listed": 5
+          },
+          "19": {
+            "n_members": 5,
+            "n_listed": 5
+          },
+          "20": {
+            "n_members": 5,
+            "n_listed": 5
+          },
+          "25": {
+            "n_members": 3,
+            "n_listed": 3
+          },
+          "26": {
+            "n_members": 3,
+            "n_listed": 2
+          },
+          "29": {
+            "n_members": 3,
+            "n_listed": 2
+          },
+          "30": {
+            "n_members": 3,
+            "n_listed": 2
+          },
+          "39": {
+            "n_members": 2,
+            "n_listed": 2
+          },
+          "46": {
+            "n_members": 1,
+            "n_listed": 1
+          },
+          "52": {
+            "n_members": 1,
+            "n_listed": 1
+          },
+          "56": {
+            "n_members": 1,
+            "n_listed": 1
+          }
+        },
+        "n_clusters_with_listed_models": 18,
+        "n_listed_not_in_clustering": 0,
+        "n_clusters_all_members_listed": 8
+      }
+    },
+    "lab_clusters_with_listed_models_steps_26_27": {
+      "1": {
+        "n_members": 53,
+        "n_listed": 5,
+        "step26_analysis_set": "analysed (>= 2 carriers)",
+        "step27_verdict": "Undecided / not informative"
+      },
+      "2": {
+        "n_members": 39,
+        "n_listed": 26,
+        "step26_analysis_set": "analysed (>= 2 carriers)",
+        "step27_verdict": "Single origin, sequence diverged"
+      },
+      "4": {
+        "n_members": 30,
+        "n_listed": 5,
+        "step26_analysis_set": "analysed (>= 2 carriers)",
+        "step27_verdict": "Independent origins (convergent)"
+      },
+      "5": {
+        "n_members": 22,
+        "n_listed": 11,
+        "step26_analysis_set": "analysed (>= 2 carriers)",
+        "step27_verdict": "Independent origins (convergent)"
+      },
+      "8": {
+        "n_members": 12,
+        "n_listed": 12,
+        "step26_analysis_set": "analysed (>= 2 carriers)",
+        "step27_verdict": "Single origin (founder)"
+      },
+      "11": {
+        "n_members": 9,
+        "n_listed": 3,
+        "step26_analysis_set": "analysed (>= 2 carriers)",
+        "step27_verdict": "Single origin (founder)"
+      },
+      "19": {
+        "n_members": 5,
+        "n_listed": 5,
+        "step26_analysis_set": "analysed (>= 2 carriers)",
+        "step27_verdict": "Single origin (founder)"
+      },
+      "22": {
+        "n_members": 5,
+        "n_listed": 5,
+        "step26_analysis_set": "analysed (>= 2 carriers)",
+        "step27_verdict": "Single origin (founder)"
+      },
+      "23": {
+        "n_members": 4,
+        "n_listed": 3,
+        "step26_analysis_set": "analysed (>= 2 carriers)",
+        "step27_verdict": "Independent origins (convergent)"
+      },
+      "25": {
+        "n_members": 4,
+        "n_listed": 2,
+        "step26_analysis_set": "analysed (>= 2 carriers)",
+        "step27_verdict": "One origin, spread by transfer or loss"
+      },
+      "26": {
+        "n_members": 3,
+        "n_listed": 1,
+        "step26_analysis_set": "analysed (>= 2 carriers)",
+        "step27_verdict": "Undecided / not informative"
+      },
+      "28": {
+        "n_members": 3,
+        "n_listed": 3,
+        "step26_analysis_set": "analysed (>= 2 carriers)",
+        "step27_verdict": "Single origin (founder)"
+      },
+      "45": {
+        "n_members": 1,
+        "n_listed": 1,
+        "step26_analysis_set": "singleton (1 carrier)",
+        "step27_verdict": "Not tested: single carrier"
+      },
+      "68": {
+        "n_members": 1,
+        "n_listed": 1,
+        "step26_analysis_set": "singleton (1 carrier)",
+        "step27_verdict": "Not tested: single carrier"
+      },
+      "77": {
+        "n_members": 1,
+        "n_listed": 1,
+        "step26_analysis_set": "singleton (1 carrier)",
+        "step27_verdict": "Not tested: single carrier"
+      },
+      "80": {
+        "n_members": 1,
+        "n_listed": 1,
+        "step26_analysis_set": "singleton (1 carrier)",
+        "step27_verdict": "Not tested: single carrier"
+      },
+      "81": {
+        "n_members": 1,
+        "n_listed": 1,
+        "step26_analysis_set": "singleton (1 carrier)",
+        "step27_verdict": "Not tested: single carrier"
+      },
+      "85": {
+        "n_members": 1,
+        "n_listed": 1,
+        "step26_analysis_set": "singleton (1 carrier)",
+        "step27_verdict": "Not tested: single carrier"
+      },
+      "94": {
+        "n_members": 1,
+        "n_listed": 1,
+        "step26_analysis_set": "singleton (1 carrier)",
+        "step27_verdict": "Not tested: single carrier"
+      }
+    },
+    "n_listed_in_lab_clusters_analysed_by_steps_26_27": 81,
+    "n_listed_in_lab_singleton_clusters": 7,
+    "domain_residues": {
+      "listed": {
+        "n": 88,
+        "min": 146.0,
+        "q25": 216.75,
+        "median": 233.0,
+        "q75": 273.0,
+        "max": 443.0
+      },
+      "not_listed": {
+        "n": 342,
+        "min": 60.0,
+        "q25": 102.0,
+        "median": 114.0,
+        "q75": 128.0,
+        "max": 546.0
+      }
+    },
+    "comparison_groups": {
+      "listed": {
+        "first_foldseek": 58,
+        "none": 29,
+        "lab": 1
+      },
+      "not_listed": {
+        "first_foldseek": 275,
+        "lab": 13,
+        "none": 54
+      }
+    },
+    "length_ratio": {
+      "listed": {
+        "n": 59,
+        "min": 1.591,
+        "q25": 1.756,
+        "median": 1.835,
+        "q75": 2.0374999999999996,
+        "max": 2.453
+      },
+      "not_listed": {
+        "n": 288,
+        "min": 0.517,
+        "q25": 0.9285000000000001,
+        "median": 1.002,
+        "q75": 1.07175,
+        "max": 1.518
+      }
+    },
+    "selfrep_score": {
+      "listed": {
+        "n": 88,
+        "min": 32.0,
+        "q25": 49.75,
+        "median": 76.0,
+        "q75": 95.5,
+        "max": 450.0
+      },
+      "not_listed": {
+        "n": 342,
+        "min": 15.0,
+        "q25": 24.0,
+        "median": 28.0,
+        "q75": 35.0,
+        "max": 102.0
+      }
+    },
+    "selfrep_coverage": {
+      "listed": {
+        "n": 88,
+        "min": 0.1758,
+        "q25": 0.676275,
+        "median": 0.813,
+        "q75": 0.9239,
+        "max": 1.0
+      },
+      "not_listed": {
+        "n": 342,
+        "min": 0.1064,
+        "q25": 0.33535,
+        "median": 0.55515,
+        "q75": 0.7343999999999999,
+        "max": 1.0
+      }
+    },
+    "selfrep_identity": {
+      "listed": {
+        "n": 88,
+        "min": 0.2346,
+        "q25": 0.2978,
+        "median": 0.327,
+        "q75": 0.37155,
+        "max": 0.902
+      },
+      "not_listed": {
+        "n": 342,
+        "min": 0.1613,
+        "q25": 0.306125,
+        "median": 0.3673,
+        "q75": 0.4545,
+        "max": 0.8571
+      }
+    },
+    "check_flags": {
+      "listed_ratio_lt_1.5": {
+        "n": 0,
+        "members": []
+      },
+      "not_listed_ratio_ge_1.7": {
+        "n": 0,
+        "members": []
+      }
+    },
+    "listed_without_comparison_group": [
+      "UPI0019DABE95",
+      "UPI0041EC1748",
+      "UPI001EAC62ED",
+      "UPI001EABEEF4",
+      "UPI001EABE8BA",
+      "UPI002461BD4A",
+      "UPI0045C38FD2",
+      "UPI002CAC6B7E",
+      "UPI0045093D59",
+      "UPI004563D18A",
+      "UPI0002B10D97",
+      "UPI0002631EFA",
+      "UPI000E35B6A9",
+      "UPI0008F853A4",
+      "UPI0002B1C10D",
+      "UPI0035E5B0B5",
+      "UPI0018DB1528",
+      "UPI0002B0C48B",
+      "UPI004052AE42",
+      "UPI00042F2CC1",
+      "UPI0042425FDA",
+      "UPI0024C02A5C",
+      "UPI00004A3075",
+      "UPI001750410A",
+      "UPI000012A85C",
+      "UPI00441AB379",
+      "UPI002B156242",
+      "UPI00356200FF",
+      "UPI00029A2FE8"
+    ],
+    "not_listed_without_comparison_group_as_long_as_shortest_listed": {
+      "min_listed_residues": 146,
+      "members": [
+        {
+          "member_id": "UPI000BCD71A9",
+          "cluster_lab": 62,
+          "cluster_first_foldseek": "",
+          "domain_residues": 546,
+          "selfrep_score": 56.0,
+          "selfrep_coverage": 0.2229
+        },
+        {
+          "member_id": "UPI000E358316",
+          "cluster_lab": 65,
+          "cluster_first_foldseek": "",
+          "domain_residues": 292,
+          "selfrep_score": 62.0,
+          "selfrep_coverage": 0.8878
+        },
+        {
+          "member_id": "UPI003B4763F2",
+          "cluster_lab": 92,
+          "cluster_first_foldseek": 53,
+          "domain_residues": 221,
+          "selfrep_score": 36.0,
+          "selfrep_coverage": 0.5618
+        },
+        {
+          "member_id": "UPI002C56469A",
+          "cluster_lab": 87,
+          "cluster_first_foldseek": "",
+          "domain_residues": 215,
+          "selfrep_score": 102.0,
+          "selfrep_coverage": 0.6835
+        },
+        {
+          "member_id": "UPI00014FC906",
+          "cluster_lab": 41,
+          "cluster_first_foldseek": "",
+          "domain_residues": 192,
+          "selfrep_score": 71.0,
+          "selfrep_coverage": 0.931
+        },
+        {
+          "member_id": "UPI00404D6158",
+          "cluster_lab": 93,
+          "cluster_first_foldseek": 54,
+          "domain_residues": 183,
+          "selfrep_score": 32.0,
+          "selfrep_coverage": 0.2442
+        },
+        {
+          "member_id": "UPI00088CEB1F",
+          "cluster_lab": 56,
+          "cluster_first_foldseek": "",
+          "domain_residues": 158,
+          "selfrep_score": 37.0,
+          "selfrep_coverage": 0.5676
+        },
+        {
+          "member_id": "UPI0001E14933",
+          "cluster_lab": 42,
+          "cluster_first_foldseek": 34,
+          "domain_residues": 154,
+          "selfrep_score": 28.0,
+          "selfrep_coverage": 0.2766
+        }
+      ]
+    },
+    "models": {
+      "files_by_number_of_models": {
+        "1": 430
+      },
+      "files_by_chains_of_model_1": {
+        "A": 430
+      },
+      "n_files": 430,
+      "combined_sha256": "6733a64abcc6777897128c779601352a7e6f12d5ed28f62aa1c4cba03799ba6b",
+      "combined_sha256_rule": "sha256 of the lines '<file name>\\t<sha256>\\n' sorted by member ID"
+    },
+    "clusterings": {
+      "lab": {
+        "label": "Lab list (2026-12-02)",
+        "file": "input/archellins_280plus_table_filtered.xlsx",
+        "sha256": "f5cfe24d5eff885f9c1bac243a5930fe66d246ae3c992eacbbde3d4dcfe50544",
+        "n_clusters": 96,
+        "n_members": 430
+      },
+      "first_foldseek": {
+        "label": "Foldseek → MMseqs2",
+        "file": "input/first_foldseek.xlsx",
+        "sha256": "a741e217ea7e88ced5756844e31ac459245acb29703452b5abf42d00c191c7dd",
+        "n_clusters": 54,
+        "n_members": 389
+      },
+      "first_seq": {
+        "label": "MMseqs2 → Foldseek",
+        "file": "input/first_seq.xlsx",
+        "sha256": "5f58367511cdb89bdf3006ba5977ead38673d347686d4e6afbb8e9a9b596411d",
+        "n_clusters": 61,
+        "n_members": 389
+      }
+    },
+    "checks": {
+      "every_listed_model_is_a_member_listed_once": true,
+      "session_gN_equals_first_foldseek_cluster_N": true,
+      "g_singels_are_first_foldseek_singletons": "yes, except the named KNOWN_SESSION_EXCEPTIONS (stats.session_exceptions)",
+      "missing_structure_rows_recorded_not_mapped": {
+        "g4.cxs": 1,
+        "g8.cxs": 1,
+        "g_singels.cxs": 1
+      },
+      "member_table_equals_list_one_leaf_each": true,
+      "every_member_one_model_file": true,
+      "one_row_per_member_read_back": true
+    },
+    "seconds": 4.4
+  },
+  "notes": [
+    "USER 2026-12-08: \"there are several model that have the same cut domain duplicated\". The lab's list is the source; this step maps it onto the 430 members and adds measurable evidence and pointers.",
+    "The 'missing structure' rows name no model; they are counted per session and cannot be mapped.",
+    "Steps 18-21, 26 and 27 still treat each model as one domain (pending the user's decision); lab_clusters_with_listed_models_steps_26_27 shows how many listed models each of their clusters has."
+  ]
+}

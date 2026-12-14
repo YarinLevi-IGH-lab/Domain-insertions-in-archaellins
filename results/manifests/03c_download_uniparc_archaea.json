@@ -1,0 +1,181 @@
+{
+  "step": "03c_download_uniparc_archaea",
+  "run_utc": "2026-10-19T11:00:11+00:00",
+  "python": "3.11.3",
+  "params": {
+    "query": "taxonomy_id:2157",
+    "endpoint": "https://rest.uniprot.org/uniparc/stream",
+    "format": "fasta (gzip)",
+    "partition": "length ranges, <= 1500000 entries per part"
+  },
+  "inputs": [],
+  "outputs": [
+    {
+      "path": "data\\raw\\uniparc_archaea\\snapshot.json",
+      "sha256": "0d4833000118a03bc97a7bbda805df623d63ebe093da65a2cc53417a4cd69ed2",
+      "bytes": 4447
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\parts\\len_000001_000049.fasta.gz",
+      "sha256": "1cab7e26baa745eb17e546e7da35d559482d9cb481cdc8fbd0f967b3d6f56670",
+      "bytes": 14021269
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\parts\\len_000050_000062.fasta.gz",
+      "sha256": "c1c3832ee094674e29245e67d06ff08755680cd4051002eb37fb8bc83ddc1cce",
+      "bytes": 27493081
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\parts\\len_000063_000074.fasta.gz",
+      "sha256": "1587c1379647911ca39f5e2300375de14dfe52c2482135313d8c68a079047257",
+      "bytes": 39445164
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\parts\\len_000075_000086.fasta.gz",
+      "sha256": "d3c5e276cce958ca44e99d813ca8ff69413698b129deec45c07e59d6b55dd467",
+      "bytes": 46291662
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\parts\\len_000087_000098.fasta.gz",
+      "sha256": "bc778d11848dbcfee5b1f6440707d5343d8eb07004f5f4382fa659edd96f6069",
+      "bytes": 53238816
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\parts\\len_000099_000111.fasta.gz",
+      "sha256": "a49fdcff1548ba8fa033318259794bfd4be54ed1d25346cc39b6cabc8c3c7cda",
+      "bytes": 59578093
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\parts\\len_000112_000123.fasta.gz",
+      "sha256": "356691c2edde8faf2290d106be60ad1d235c6e10704709ae1ebb701ce5d4b951",
+      "bytes": 59209700
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\parts\\len_000124_000135.fasta.gz",
+      "sha256": "f7e3b4ebdb7b99427addb67c00e15e9782a841637579021ee5657979fb574a84",
+      "bytes": 70080709
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\parts\\len_000136_000147.fasta.gz",
+      "sha256": "3f11b39556543496deb1e50ada149d52ab0b6ad0f9d3895b47c68600d67e02a0",
+      "bytes": 76337409
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\parts\\len_000148_000160.fasta.gz",
+      "sha256": "49f7f81166be771d7c539003227ee6965225f15c91c0025a3ddf13a32edca902",
+      "bytes": 84901025
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\parts\\len_000161_000172.fasta.gz",
+      "sha256": "f9f3054ed9d404726f4703d9b3e50db1c58a97b8d096cbe5e39c9ea34d605c7c",
+      "bytes": 76174840
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\parts\\len_000173_000196.fasta.gz",
+      "sha256": "97e55d12026906ffca767f94dad959bbade5a95a98ac7ac34cf8799dd061ac84",
+      "bytes": 166188598
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\parts\\len_000197_000221.fasta.gz",
+      "sha256": "2466f1be68175c043a0327aa5abaa6e2ead3c7fb1bb4f1e4fd7d48f2aa997fde",
+      "bytes": 181148033
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\parts\\len_000222_000245.fasta.gz",
+      "sha256": "25f6c6517bbde0daa4c5e7fba8dbac3b9df2dfa3a1143c02b417a1fd6f49c20e",
+      "bytes": 181435423
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\parts\\len_000246_000270.fasta.gz",
+      "sha256": "9beb1e5a3fe8275a7449f18798aef225c538f5e0f2e748ad9325a25f7f83436a",
+      "bytes": 209111531
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\parts\\len_000271_000294.fasta.gz",
+      "sha256": "fb460b45771b3ae9a977734472592599f0e34850ec9398f0c505fd2633c11cb1",
+      "bytes": 191113524
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\parts\\len_000295_000319.fasta.gz",
+      "sha256": "b98595073b5438f31dbfa27352bce352a462c3f962d0a195c22d7c4f863075bf",
+      "bytes": 206770306
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\parts\\len_000320_000343.fasta.gz",
+      "sha256": "3f4f01310ab102546d3fc04dc850f70d8e7c4cce5d4d618554df41c97d4651ce",
+      "bytes": 202535419
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\parts\\len_000344_000367.fasta.gz",
+      "sha256": "03c35072595de187467d5a1a83c0448a35dda1fabe1e51f32ddc2bd953f4016e",
+      "bytes": 187680006
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\parts\\len_000368_000391.fasta.gz",
+      "sha256": "b0fb5c7ec03dfd94d9dc965f03ecb972a349786084c00de93ca6a79afb8deb8d",
+      "bytes": 184914391
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\parts\\len_000392_000440.fasta.gz",
+      "sha256": "309bb1fe7e628b3b8c55ce15e164d44da7e0c5c371af895c56363535c949211b",
+      "bytes": 355414443
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\parts\\len_000441_000489.fasta.gz",
+      "sha256": "fb9090090eb7560aabcf781787e04389043d347110eb73d4b8729309fa1e2f95",
+      "bytes": 263870611
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\parts\\len_000490_000587.fasta.gz",
+      "sha256": "9a9e9f6244f0d346eb419343473da6d960f8e70b03e7d3a6342d1e9d84759c99",
+      "bytes": 358336356
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\parts\\len_000588_000782.fasta.gz",
+      "sha256": "7f10723d9f2df12a99702477bbbec1576b85cce0e56b6e673f58c712ed15b158",
+      "bytes": 402242029
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\parts\\len_000783_001563.fasta.gz",
+      "sha256": "35b6a01b4b1cf6d8ee6f2a2890f402a7e0f388dadad228ae07b4bd6f945a0686",
+      "bytes": 383402698
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\parts\\len_001564_003125.fasta.gz",
+      "sha256": "fc6a03e0617404982eacc42f669603fe870f019925620fc2342226b94f2bf94b",
+      "bytes": 67376668
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\parts\\len_003126_006250.fasta.gz",
+      "sha256": "a39b145f9688ef95bbb38aa3159bc33e858870babfdafde01947c571fe7008e3",
+      "bytes": 10428163
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\parts\\len_006251_012500.fasta.gz",
+      "sha256": "4e459b7f7b6fba116d73a2ead9cb780e0956fb202bba9e0c9de696e2f4aecdc8",
+      "bytes": 1984027
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\parts\\len_012501_025000.fasta.gz",
+      "sha256": "e4406871f6ccda82cf795c9fb067e21c0e0ed7fa46922e377565be8b16980683",
+      "bytes": 201151
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\parts\\len_025001_050000.fasta.gz",
+      "sha256": "9e9f40928ab202c904e17740bc120f3242ddd521847efff6b2c0211a0cc00776",
+      "bytes": 26117
+    }
+  ],
+  "stats": {
+    "total": 24344185,
+    "n_received": 24344185,
+    "n_active": 23838227,
+    "n_inactive": 505958,
+    "uniprot_releases_seen": [
+      "2026_03"
+    ],
+    "utc_partitioned": "2026-10-19T09:53:14+00:00",
+    "utc_completed": "2026-10-19T11:00:11+00:00"
+  },
+  "notes": []
+}

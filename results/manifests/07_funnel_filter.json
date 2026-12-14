@@ -1,0 +1,842 @@
+{
+  "step": "07_funnel_filter",
+  "run_utc": "2026-11-24T15:22:44+00:00",
+  "python": "3.11.3",
+  "params": {
+    "funnel": {
+      "missing_column": "skip",
+      "stages": [
+        {
+          "name": "exclude_incomplete_sequences",
+          "enabled": true,
+          "all_trees": true,
+          "exclude_from_annotation": true,
+          "column": "sequence_qc_call",
+          "test": "not_in_set",
+          "excluded": [
+            "exclude"
+          ],
+          "qc_file": "data/interim/hits_sequence_qc.tsv",
+          "qc_rules": {
+            "max_nonstandard_in_nterm_region": 0,
+            "x_run_exclude": 5,
+            "x_fraction_exclude": 0.05,
+            "nterm_missing_exclude": 3,
+            "nterm_no_estimate": "exclude",
+            "upstream_max_relative_start": 1,
+            "exempt_reference_structures": true
+          },
+          "on_missing": "fail",
+          "definition": "sequence quality (step 04a, {qc_file}): no X or other non-standard letter in the signal peptide + helix region, no X run >= {qc_rules[x_run_exclude]}, X < {qc_rules[x_fraction_exclude]:.0%}, and, for a protein not starting with Met, an N-terminus truncated by < {qc_rules[nterm_missing_exclude]} aa relative to its closest M-starting relative (no estimate: excluded; an upstream extension is kept only if the relative's start is aligned)"
+        },
+        {
+          "name": "exclude_multi_copy_helix",
+          "enabled": true,
+          "all_trees": true,
+          "exclude_from_annotation": false,
+          "column": "protein_acc",
+          "test": "not_in_set",
+          "excluded": [
+            "UPI003615F495"
+          ],
+          "excluded_file": "data/interim/fused_tandem_archaellins/multi_copy_hits.tsv",
+          "excluded_file_manifest": "results/manifests/17_fused_tandem_archaellins.json",
+          "on_missing": "pass",
+          "definition": "fewer than 2 counted copies of the base helix (step 17, {excluded_file}: a copy = an HSP of the final PI-seed PSSM at E <= 1 on the search scale or a self match of the hit's own first {nterm_len} aa at E <= 0.01, overlapping HSPs merged); hits with >= 2 copies are removed (USER 2026-11-15: the rule that replaces the curated list of the old run)"
+        },
+        {
+          "name": "exclude_curated_artefacts",
+          "enabled": true,
+          "all_trees": true,
+          "exclude_from_annotation": false,
+          "column": "protein_acc",
+          "test": "not_in_set",
+          "excluded": [],
+          "excluded_file": "config/curated_exclusions.tsv",
+          "on_missing": "pass",
+          "definition": "not a curated protein-record artefact (protein_acc is not {excluded}; {excluded_file}): manual exclusions after review of the new run (none so far)"
+        },
+        {
+          "name": "converged_set",
+          "enabled": false,
+          "column": "included_final_iteration",
+          "test": "truthy",
+          "on_missing": "fail",
+          "definition": "included in the final (converged) PSI-BLAST iteration of >= 1 subset"
+        },
+        {
+          "name": "helix_coverage",
+          "enabled": true,
+          "column": "helix_coverage",
+          "test": "min",
+          "min": 0.5,
+          "on_missing": "fail",
+          "definition": "best included HSP covers >= {min:.0%} of the seed's master sequence (signal peptide + alpha1; {nterm_len} aa)"
+        },
+        {
+          "name": "reference_class",
+          "enabled": true,
+          "column": "best_ref_class",
+          "test": "in_set",
+          "allowed": [
+            "archaellin"
+          ],
+          "on_missing": "fail",
+          "definition": "best full-length BLASTP reference hit is {allowed}"
+        },
+        {
+          "name": "length_range",
+          "enabled": false,
+          "column": "length",
+          "test": "range",
+          "min": 0,
+          "max": 100000,
+          "on_missing": "fail",
+          "definition": "full-length protein {min}-{max} aa"
+        },
+        {
+          "name": "archaellum_locus",
+          "enabled": false,
+          "column": "archaellum_locus_call",
+          "test": "in_set",
+          "allowed": [
+            "complete_core",
+            "partial_with_H"
+          ],
+          "on_missing": "fail",
+          "definition": "genomic locus call is {allowed} (FlaH present)"
+        }
+      ],
+      "trees": {
+        "archaellin": {
+          "stages": [
+            "helix_coverage"
+          ],
+          "best_ref_class": [
+            "archaellin"
+          ],
+          "references": true,
+          "redundancy": false,
+          "expected_n_leaves": 6943
+        }
+      },
+      "force_include": {
+        "reference_structures": true
+      },
+      "taxonomy_evidence": {
+        "blastdb": "data/interim/blastdb_archaea_ncbi_only",
+        "window_bp": 20000,
+        "evalue": 1e-05,
+        "max_target_seqs": 5
+      },
+      "redundancy": {
+        "enabled": true,
+        "method": "mmseqs2",
+        "min_seq_id": 0.9,
+        "coverage": 0.8,
+        "mmseqs_sensitivity": 5.7,
+        "mmseqs_max_seqs": 2000,
+        "blast_evalue": 1e-10,
+        "always_own_leaf": [
+          "reference"
+        ]
+      }
+    },
+    "hits": "data/interim/hits.tsv",
+    "blastdb": [
+      "data/interim/blastdb_archaea"
+    ],
+    "threads": 20,
+    "test_dir": null,
+    "mmseqs": "18-8cc5c (commit 8cc5ce367b5638c4306c2d7cfc652dd099a4643f)",
+    "annotation_join": "hits.protein_acc -> annotation_input.tsv (hit_id -> NCBI protein_acc); fallback ncbi_protein_acc_mapped"
+  },
+  "inputs": [
+    {
+      "path": "data\\interim\\hits.tsv",
+      "sha256": "95726268907b8e379452191d3016390dee9a896c1fe0d098b407fb0551005407",
+      "bytes": 1810059,
+      "lines": 7172
+    },
+    {
+      "path": "data\\interim\\reference_structures.tsv",
+      "sha256": "1fc488473d5a732b1a1f11a6da84af94bba27139324ce43efa5c9f420d9803ab",
+      "bytes": 5649,
+      "lines": 13
+    },
+    {
+      "path": "data\\interim\\fused_tandem_archaellins\\multi_copy_hits.tsv",
+      "sha256": "2b67f9ae4712dce4391473949112fabd048dd45f2af60b79f449e144c2392646",
+      "bytes": 210,
+      "lines": 2
+    },
+    {
+      "path": "config\\curated_exclusions.tsv",
+      "sha256": "7bb3e31151cd5a5d4dec9c4f4377a40e16b1396e8845a35acf4c559403626a07",
+      "bytes": 443,
+      "lines": 2
+    },
+    {
+      "path": "results\\manifests\\17_fused_tandem_archaellins.json",
+      "sha256": "7ae7fbf8274132f56ae40804cba3fcb030f042f433b46efc1ce5415772de3cb8",
+      "bytes": 25749
+    },
+    {
+      "path": "data\\interim\\hits_sequence_qc.tsv",
+      "sha256": "7e7715ec08cd6d777bfd4296cfc871add22d8f76ba6c0b1f51eb75a1c1923967",
+      "bytes": 1966049,
+      "lines": 7172
+    },
+    {
+      "path": "results\\manifests\\04a_sequence_qc.json",
+      "sha256": "a343963e2f9a5c4c72158a413f0e8f30a1d7c989146dfcac2e0bfb63ff2ff8c2",
+      "bytes": 9339
+    },
+    {
+      "path": "data\\interim\\annotation_input.tsv",
+      "sha256": "8ef15bbbd7d352a7dd8dbfaf91a8d9e069cf3c1da56fd42f0008383ae959b5a4",
+      "bytes": 286086,
+      "lines": 6869
+    },
+    {
+      "path": "data\\interim\\annotation_input_unmappable.tsv",
+      "sha256": "31588949eda1a46809515759326578bfcbb706b7f4db9c33a170f8de061f0d62",
+      "bytes": 2288,
+      "lines": 153
+    },
+    {
+      "path": "results\\annotation\\genomic_context.tsv",
+      "sha256": "851a85319e6f06b2731f14c366dc03946185da7a51072d246a351ca6b9f71079",
+      "bytes": 4920792,
+      "lines": 6869
+    }
+  ],
+  "outputs": [
+    {
+      "path": "data\\interim\\funnel_exclude_incomplete_sequences.tsv",
+      "sha256": "154feb0a3dac584c1b1ca15008a613021eaa9d42d32a750900bb42b5423b8292",
+      "bytes": 180742,
+      "lines": 7172
+    },
+    {
+      "path": "data\\interim\\funnel_exclude_multi_copy_helix.tsv",
+      "sha256": "dea9e9967ccce5abae0c39ed1c91429a1e1f9c5cdb8977781d1cfbd2f0bf7167",
+      "bytes": 141312,
+      "lines": 7021
+    },
+    {
+      "path": "data\\interim\\funnel_exclude_curated_artefacts.tsv",
+      "sha256": "c8a2626bbaa7073e637ddb8cb6cb4c11dac23c230c5291f68532bddd5554adb7",
+      "bytes": 141291,
+      "lines": 7020
+    },
+    {
+      "path": "data\\interim\\funnel_helix_coverage.tsv",
+      "sha256": "9f13210b1f4aff538a2fa8301f1e85a32fd73f69d6c40804c89b089d09967750",
+      "bytes": 181079,
+      "lines": 7020
+    },
+    {
+      "path": "data\\interim\\funnel_reference_class.tsv",
+      "sha256": "105595c6d98e70041890f16652f7053c07c938c498a2ee0802e808ad88ff733e",
+      "bytes": 218086,
+      "lines": 7018
+    },
+    {
+      "path": "data\\interim\\funnel_force_include.tsv",
+      "sha256": "182cd8a80cf0e40e0c0348f92e45c87733891c2e6a201c018c42c7c04e461803",
+      "bytes": 2663,
+      "lines": 13
+    },
+    {
+      "path": "data\\interim\\funnel_filtered_set.tsv",
+      "sha256": "9727fb7ec54aed3139db2a88a933feb17ef6ffb0c3a05f77d7f8be2691ad28fd",
+      "bytes": 2656099,
+      "lines": 7172
+    },
+    {
+      "path": "data\\interim\\tree_set_archaellin.tsv",
+      "sha256": "a5df93f303ca768815efb2419fa1524a0915327b90db2a5797e5045360ac9e5d",
+      "bytes": 2944157,
+      "lines": 6944
+    },
+    {
+      "path": "data\\interim\\tree_set_archaellin.fasta",
+      "sha256": "2ca83beeef8a57e25bae00ebe6db57f6dd534e906fa22afd18584d9faa46181b",
+      "bytes": 1641363,
+      "n_sequences": 6943
+    },
+    {
+      "path": "data\\interim\\tree_set_archaellin_clusters.tsv",
+      "sha256": "87034d1d03f3563a2acc2aa4eb9120d4fae08d3fb410379f0fc161d48fa2d975",
+      "bytes": 2888147,
+      "lines": 6944
+    },
+    {
+      "path": "results\\funnel\\funnel_counts.tsv",
+      "sha256": "17e8c45af685cbec33b666fd6263e780127ca0f63c0d6a7747b87d09c160d474",
+      "bytes": 4326,
+      "lines": 21
+    }
+  ],
+  "stats": {
+    "n_input": 7171,
+    "hits_without_sequence": [],
+    "length_mismatches": [],
+    "sequence_sources": {
+      "data/interim/hits_full.fasta": 7171
+    },
+    "missing_optional_columns": [],
+    "n_annotation_key": 7015,
+    "n_no_ncbi_record": 152,
+    "stages": {
+      "exclude_incomplete_sequences": {
+        "enabled": true,
+        "order": 1,
+        "column": "sequence_qc_call",
+        "n_in": 7171,
+        "n_out": 7020,
+        "n_removed": 151,
+        "definition": "sequence quality (step 04a, data/interim/hits_sequence_qc.tsv): no X or other non-standard letter in the signal peptide + helix region, no X run >= 5, X < 5%, and, for a protein not starting with Met, an N-terminus truncated by < 3 aa relative to its closest M-starting relative (no estimate: excluded; an upstream extension is kept only if the relative's start is aligned)",
+        "values_removed_top": {
+          "exclude": 151
+        },
+        "removed_accessions": [
+          "5TFY_A",
+          "7OFQ_B",
+          "8QX4_A",
+          "8RH5_A",
+          "9EQ7_A",
+          "AAB32838.1",
+          "CAA28975.1",
+          "ELY70779.1",
+          "EMA34408.1",
+          "ERH00312.1",
+          "ERH01445.1",
+          "ESS02776.1",
+          "KAA0004699.1",
+          "KAA0015237.1",
+          "KUL00951.1",
+          "PBO84724.1",
+          "PKL54918.1",
+          "RLF51632.1",
+          "RLF85343.1",
+          "RLF86736.1",
+          "RLG79850.1",
+          "RLG93666.1",
+          "TFH14854.1",
+          "TKX62690.1",
+          "TKX82482.1",
+          "TKX84050.1",
+          "UPI000AB4629A",
+          "UPI000AB83C85",
+          "UPI000AE7C5AF",
+          "UPI000B253F9E",
+          "UPI000C3818AC",
+          "UPI000C49D58B",
+          "UPI000C4B3407",
+          "UPI000C50A65F",
+          "UPI000C51BB7B",
+          "UPI000C53AC07",
+          "UPI000C551149",
+          "UPI000C573AD9",
+          "UPI000C5BE4DF",
+          "UPI000C5CC412",
+          "UPI000C5E0149",
+          "UPI000C6BD8FD",
+          "UPI001323E6C3",
+          "UPI00175EA64D",
+          "UPI0017BFC00B",
+          "UPI0017D138B1",
+          "UPI0017EAF9C2",
+          "UPI0018059BEA",
+          "UPI00182442A0",
+          "UPI0018453457",
+          "UPI0019DFB1BE",
+          "UPI001B6BBCC3",
+          "UPI001D27EA4D",
+          "UPI001D760E97",
+          "UPI0023889594",
+          "UPI0023A5F01A",
+          "UPI00246DC4D3",
+          "UPI0026545672",
+          "UPI0027604B1B",
+          "UPI0027633B27",
+          "UPI00280784AC",
+          "UPI002A15295C",
+          "UPI002A473662",
+          "UPI002B132463",
+          "UPI002B175404",
+          "UPI002B7B54BF",
+          "UPI002BC647B0",
+          "UPI002BF31F9C",
+          "UPI002C19B1A9",
+          "UPI002C8ADD85",
+          "UPI002CBBC919",
+          "UPI002E9B505F",
+          "UPI002EC37DC0",
+          "UPI002F01A70D",
+          "UPI00312AF0AA",
+          "UPI003170F25A",
+          "UPI0031724D01",
+          "UPI0031774214",
+          "UPI0031798BB7",
+          "UPI0032925616",
+          "UPI003292D3F8",
+          "UPI003479498D",
+          "UPI0034B6CD7F",
+          "UPI0035E848CF",
+          "UPI003619772E",
+          "UPI00375A5514",
+          "UPI00375AF256",
+          "UPI003778B06D",
+          "UPI00378210E3",
+          "UPI00391FEEC8",
+          "UPI003A06F57D",
+          "UPI003C5A808A",
+          "UPI003C5C46CC",
+          "UPI003C913D9F",
+          "UPI003E956F83",
+          "UPI0041D28DE4",
+          "UPI004248CFDE",
+          "UPI00425C6CB4",
+          "UPI00439C1037",
+          "UPI0043EB3A2C",
+          "UPI0043ED3E2C",
+          "UPI0043EE54E6",
+          "UPI0043EEF00D",
+          "UPI0043F13642",
+          "UPI0044042959",
+          "UPI004408AB7B",
+          "UPI00440DDFFA",
+          "UPI0044251FA7",
+          "UPI0044259C15",
+          "UPI00448A2628",
+          "UPI00449F1F53",
+          "UPI004516BCAB",
+          "UPI00451C6821",
+          "UPI004523A499",
+          "UPI004537306B",
+          "UPI004569F5E6",
+          "UPI004574DF97",
+          "UPI0045B1A307",
+          "UPI0045E681C1",
+          "UPI00469EFB16",
+          "UPI0046A84569",
+          "UPI0046BEB9D9",
+          "WP_005577755.1",
+          "WP_082229494.1",
+          "WP_089649823.1",
+          "WP_089650163.1",
+          "WP_089676151.1",
+          "WP_089676152.1",
+          "WP_101477168.1",
+          "WP_101932248.1",
+          "WP_115821745.1",
+          "WP_121571358.1",
+          "WP_121598601.1",
+          "WP_179208111.1",
+          "WP_256948863.1",
+          "WP_268541811.1",
+          "WP_271970541.1",
+          "WP_288070943.1",
+          "WP_290899719.1",
+          "WP_292461140.1",
+          "WP_305309584.1",
+          "WP_342788072.1",
+          "WP_343241276.1",
+          "WP_367184466.1",
+          "WP_382269280.1",
+          "WP_424416734.1",
+          "WP_435070318.1",
+          "WP_456365569.1",
+          "WP_456369931.1",
+          "WP_456444237.1",
+          "WP_496365306.1"
+        ],
+        "removed_by_rule_overlapping": {
+          "nonstandard_in_nterm_region": 18,
+          "x_run": 5,
+          "x_fraction": 4,
+          "nterm_missing": 126,
+          "nterm_no_estimate": 1,
+          "nterm_upstream_unaligned": 3
+        },
+        "removed_by_nterm_group": {
+          "non-Met: missing >= 3 aa": 126,
+          "starts with Met": 21,
+          "non-Met: upstream extension, relative's start not aligned": 3,
+          "non-Met: no estimate": 1
+        },
+        "all_hits": {
+          "qc_table": "data/interim/hits_sequence_qc.tsv",
+          "qc_table_sha256": "7e7715ec08cd6d777bfd4296cfc871add22d8f76ba6c0b1f51eb75a1c1923967",
+          "qc_manifest": "04a_sequence_qc.json",
+          "qc_manifest_run_utc": "2026-11-16T09:03:41+00:00",
+          "hits": "data/interim/hits.tsv",
+          "hits_sha256": "95726268907b8e379452191d3016390dee9a896c1fe0d098b407fb0551005407",
+          "fasta": "data/interim/hits_full.fasta",
+          "fasta_sha256": "4424cb33274cf0fb4d50f260c833c9c8fb6cfb2775c142209e3b1a07e4aeb5fe",
+          "qc_rules": {
+            "max_nonstandard_in_nterm_region": 0,
+            "x_run_exclude": 5,
+            "x_fraction_exclude": 0.05,
+            "nterm_missing_exclude": 3,
+            "nterm_no_estimate": "exclude",
+            "upstream_max_relative_start": 1,
+            "exempt_reference_structures": true
+          },
+          "n_rows": 7171,
+          "n_exclude": 151,
+          "n_hits": 7171,
+          "n_pass": 7020,
+          "by_rule_overlapping": {
+            "nonstandard_in_nterm_region": 18,
+            "x_run": 5,
+            "x_fraction": 4,
+            "nterm_missing": 126,
+            "nterm_no_estimate": 1,
+            "nterm_upstream_unaligned": 3
+          },
+          "by_first_rule": {
+            "nonstandard_in_nterm_region": 18,
+            "x_run": 3,
+            "x_fraction": 0,
+            "nterm_missing": 126,
+            "nterm_no_estimate": 1,
+            "nterm_upstream_unaligned": 3
+          },
+          "exempt_reference_structures": {
+            "7OFQ_A": "nterm_missing"
+          },
+          "edge_groups": {
+            "starts with Met": {
+              "n": 7017,
+              "n_exclude": 21,
+              "n_exclude_by_x_rules_only": 3
+            },
+            "non-Met: missing < 3 aa": {
+              "n": 7,
+              "n_exclude": 0,
+              "n_exclude_by_x_rules_only": 0
+            },
+            "non-Met: missing >= 3 aa": {
+              "n": 127,
+              "n_exclude": 126,
+              "n_exclude_by_x_rules_only": 0
+            },
+            "non-Met: upstream extension, relative's start aligned": {
+              "n": 16,
+              "n_exclude": 0,
+              "n_exclude_by_x_rules_only": 0
+            },
+            "non-Met: upstream extension, relative's start not aligned": {
+              "n": 3,
+              "n_exclude": 3,
+              "n_exclude_by_x_rules_only": 0
+            },
+            "non-Met: no estimate": {
+              "n": 1,
+              "n_exclude": 1,
+              "n_exclude_by_x_rules_only": 0
+            }
+          },
+          "rule": "exclude if a non-standard letter (X etc.) lies in the signal-peptide + helix region (more than 0), OR the longest X run is >= 5, OR X is >= 5% of the sequence, OR the protein does not start with Met and (the N-terminus is truncated by >= 3 aa relative to its closest M-starting relative of the same class, OR no relative gives an estimate [excluded], OR it extends upstream of its relative's start but the relative's alignment starts after its residue 1); hits identical to a published reference structure are exempt"
+        }
+      },
+      "exclude_multi_copy_helix": {
+        "enabled": true,
+        "order": 2,
+        "column": "protein_acc",
+        "n_in": 7020,
+        "n_out": 7019,
+        "n_removed": 1,
+        "definition": "fewer than 2 counted copies of the base helix (step 17, data/interim/fused_tandem_archaellins/multi_copy_hits.tsv: a copy = an HSP of the final PI-seed PSSM at E <= 1 on the search scale or a self match of the hit's own first 67 aa at E <= 0.01, overlapping HSPs merged); hits with >= 2 copies are removed (USER 2026-11-15: the rule that replaces the curated list of the old run)",
+        "values_removed_top": {
+          "UPI003615F495": 1
+        },
+        "removed_accessions": [
+          "UPI003615F495"
+        ]
+      },
+      "exclude_curated_artefacts": {
+        "enabled": true,
+        "order": 3,
+        "column": "protein_acc",
+        "n_in": 7019,
+        "n_out": 7019,
+        "n_removed": 0,
+        "definition": "not a curated protein-record artefact (protein_acc is not ; config/curated_exclusions.tsv): manual exclusions after review of the new run (none so far)",
+        "values_removed_top": {},
+        "removed_accessions": []
+      },
+      "converged_set": {
+        "enabled": false
+      },
+      "helix_coverage": {
+        "enabled": true,
+        "order": 5,
+        "column": "helix_coverage",
+        "n_in": 7019,
+        "n_out": 7017,
+        "n_removed": 2,
+        "definition": "best included HSP covers >= 50% of the seed's master sequence (signal peptide + alpha1; 67 aa)",
+        "values_removed_top": {
+          "0.493": 2
+        }
+      },
+      "reference_class": {
+        "enabled": true,
+        "order": 6,
+        "column": "best_ref_class",
+        "n_in": 7017,
+        "n_out": 6943,
+        "n_removed": 74,
+        "definition": "best full-length BLASTP reference hit is archaellin",
+        "values_removed_top": {
+          "none": 74
+        }
+      },
+      "length_range": {
+        "enabled": false
+      },
+      "archaellum_locus": {
+        "enabled": false
+      }
+    },
+    "n_passing_filters": 6943,
+    "trees": {
+      "archaellin": {
+        "stages": [
+          "exclude_incomplete_sequences",
+          "exclude_multi_copy_helix",
+          "exclude_curated_artefacts",
+          "helix_coverage"
+        ],
+        "best_ref_class": [
+          "archaellin"
+        ],
+        "n_before_locus_filter": null,
+        "n_by_reference_class": 6943,
+        "n_forced": 0,
+        "n_total": 6943,
+        "forced_by_reason": {},
+        "forced_references": [],
+        "n_references_in_tree": 12,
+        "redundancy": false,
+        "n_leaves": 6943
+      }
+    },
+    "reference_structures": {
+      "n_reference_structures": 12,
+      "in_hits": 12,
+      "absent_from_hits": [],
+      "filter_outcome": {
+        "5TFY_Msp.hungatei_ArlB3": "passed_all_filters",
+        "9EQ7_Hbt.salinarum_ArlB1": "passed_all_filters",
+        "7OFQ_Mcd.villosus_ArlB1": "passed_all_filters",
+        "5Z1L_Mcc.maripaludis_ArlB1": "passed_all_filters",
+        "5O4U_Pyr.furiosus_ArlB": "passed_all_filters",
+        "8RH5_Oxy.meridianum_ArlB": "passed_all_filters",
+        "8QX4_Sul.acidocaldarius_ArlB": "passed_all_filters",
+        "8CWM_Sac.islandicus_ArlB": "passed_all_filters",
+        "9V95_Har.marismortui_ArlB": "passed_all_filters",
+        "Q9C4Q2_Mtc.thermolithotrophicus_ArlB1": "passed_all_filters",
+        "Q9C4Q0_Mtc.thermolithotrophicus_ArlB3": "passed_all_filters",
+        "Q5V881_Har.marismortui_ArlA2": "passed_all_filters"
+      },
+      "in_tree": {
+        "archaellin": {
+          "by_class": 12
+        }
+      }
+    },
+    "taxonomy": {
+      "n_checked": 0,
+      "conflicts": []
+    },
+    "redundancy": {
+      "archaellin": {
+        "enabled": false,
+        "n_input": 6943,
+        "n_clusters": 6943,
+        "n_own_leaf": 12,
+        "singletons": 6943,
+        "largest_cluster": 1,
+        "seconds": 1.7,
+        "representative_priority": "force_included (reference structures) > reference structure > complete sequence (starts with M, no non-standard letter; USER 2026-11-15) > RefSeq accession > longer sequence > accession (lexical)",
+        "n_complete": 6896,
+        "n_leaves_not_complete": 47,
+        "always_own_leaf": [
+          "reference"
+        ]
+      }
+    },
+    "sequence_qc": {
+      "exclude_incomplete_sequences": {
+        "qc_table": "data/interim/hits_sequence_qc.tsv",
+        "qc_table_sha256": "7e7715ec08cd6d777bfd4296cfc871add22d8f76ba6c0b1f51eb75a1c1923967",
+        "qc_manifest": "04a_sequence_qc.json",
+        "qc_manifest_run_utc": "2026-11-16T09:03:41+00:00",
+        "hits": "data/interim/hits.tsv",
+        "hits_sha256": "95726268907b8e379452191d3016390dee9a896c1fe0d098b407fb0551005407",
+        "fasta": "data/interim/hits_full.fasta",
+        "fasta_sha256": "4424cb33274cf0fb4d50f260c833c9c8fb6cfb2775c142209e3b1a07e4aeb5fe",
+        "qc_rules": {
+          "max_nonstandard_in_nterm_region": 0,
+          "x_run_exclude": 5,
+          "x_fraction_exclude": 0.05,
+          "nterm_missing_exclude": 3,
+          "nterm_no_estimate": "exclude",
+          "upstream_max_relative_start": 1,
+          "exempt_reference_structures": true
+        },
+        "n_rows": 7171,
+        "n_exclude": 151,
+        "n_hits": 7171,
+        "n_pass": 7020,
+        "by_rule_overlapping": {
+          "nonstandard_in_nterm_region": 18,
+          "x_run": 5,
+          "x_fraction": 4,
+          "nterm_missing": 126,
+          "nterm_no_estimate": 1,
+          "nterm_upstream_unaligned": 3
+        },
+        "by_first_rule": {
+          "nonstandard_in_nterm_region": 18,
+          "x_run": 3,
+          "x_fraction": 0,
+          "nterm_missing": 126,
+          "nterm_no_estimate": 1,
+          "nterm_upstream_unaligned": 3
+        },
+        "exempt_reference_structures": {
+          "7OFQ_A": "nterm_missing"
+        },
+        "edge_groups": {
+          "starts with Met": {
+            "n": 7017,
+            "n_exclude": 21,
+            "n_exclude_by_x_rules_only": 3
+          },
+          "non-Met: missing < 3 aa": {
+            "n": 7,
+            "n_exclude": 0,
+            "n_exclude_by_x_rules_only": 0
+          },
+          "non-Met: missing >= 3 aa": {
+            "n": 127,
+            "n_exclude": 126,
+            "n_exclude_by_x_rules_only": 0
+          },
+          "non-Met: upstream extension, relative's start aligned": {
+            "n": 16,
+            "n_exclude": 0,
+            "n_exclude_by_x_rules_only": 0
+          },
+          "non-Met: upstream extension, relative's start not aligned": {
+            "n": 3,
+            "n_exclude": 3,
+            "n_exclude_by_x_rules_only": 0
+          },
+          "non-Met: no estimate": {
+            "n": 1,
+            "n_exclude": 1,
+            "n_exclude_by_x_rules_only": 0
+          }
+        },
+        "rule": "exclude if a non-standard letter (X etc.) lies in the signal-peptide + helix region (more than 0), OR the longest X run is >= 5, OR X is >= 5% of the sequence, OR the protein does not start with Met and (the N-terminus is truncated by >= 3 aa relative to its closest M-starting relative of the same class, OR no relative gives an estimate [excluded], OR it extends upstream of its relative's start but the relative's alignment starts after its residue 1); hits identical to a published reference structure are exempt"
+      }
+    },
+    "annotation_excluded_hits": 151,
+    "trees_skipped_no_membership_file": [],
+    "funnel_rows_written": [
+      {
+        "stage": "funnel_input",
+        "n_sequences": 7171,
+        "definition": "sequences with a full-length sequence in data/interim/hits.tsv (step-07 input; equals the last step-03b hits.tsv row unless sequences are missing)"
+      },
+      {
+        "stage": "filter_exclude_incomplete_sequences",
+        "n_sequences": 7020,
+        "definition": "sequence quality (step 04a, data/interim/hits_sequence_qc.tsv): no X or other non-standard letter in the signal peptide + helix region, no X run >= 5, X < 5%, and, for a protein not starting with Met, an N-terminus truncated by < 3 aa relative to its closest M-starting relative (no estimate: excluded; an upstream extension is kept only if the relative's start is aligned)"
+      },
+      {
+        "stage": "filter_exclude_incomplete_sequences_removed",
+        "n_sequences": 151,
+        "definition": "of the sequences entering filter exclude_incomplete_sequences: removed (sequence_qc_call = exclude): 5TFY_A, 7OFQ_B, 8QX4_A, 8RH5_A, 9EQ7_A, AAB32838.1, CAA28975.1, ELY70779.1, EMA34408.1, ERH00312.1, ERH01445.1, ESS02776.1, KAA0004699.1, KAA0015237.1, KUL00951.1, PBO84724.1, PKL54918.1, RLF51632.1, RLF85343.1, RLF86736.1 ..."
+      },
+      {
+        "stage": "filter_exclude_incomplete_sequences_removed_by_rule",
+        "n_sequences": 151,
+        "definition": "of the sequences removed by filter exclude_incomplete_sequences, per rule (a sequence can fail several): non-standard letter (X) in the signal-peptide + helix region: 18; X run of >= 5: 5; >= 5% X: 4; non-Met start, >= 3 aa missing at the N-terminus: 126; non-Met start, missing length not estimable (no M-starting relative): 1; non-Met start extending upstream of its relative, relative's start not aligned: 3"
+      },
+      {
+        "stage": "filter_exclude_multi_copy_helix",
+        "n_sequences": 7019,
+        "definition": "fewer than 2 counted copies of the base helix (step 17, data/interim/fused_tandem_archaellins/multi_copy_hits.tsv: a copy = an HSP of the final PI-seed PSSM at E <= 1 on the search scale or a self match of the hit's own first 67 aa at E <= 0.01, overlapping HSPs merged); hits with >= 2 copies are removed (USER 2026-11-15: the rule that replaces the curated list of the old run)"
+      },
+      {
+        "stage": "filter_exclude_multi_copy_helix_removed",
+        "n_sequences": 1,
+        "definition": "of the sequences entering filter exclude_multi_copy_helix: removed (protein_acc = UPI003615F495): UPI003615F495"
+      },
+      {
+        "stage": "filter_exclude_curated_artefacts",
+        "n_sequences": 7019,
+        "definition": "not a curated protein-record artefact (protein_acc is not ; config/curated_exclusions.tsv): manual exclusions after review of the new run (none so far)"
+      },
+      {
+        "stage": "filter_exclude_curated_artefacts_removed",
+        "n_sequences": 0,
+        "definition": "of the sequences entering filter exclude_curated_artefacts: removed (protein_acc = ): "
+      },
+      {
+        "stage": "filter_helix_coverage",
+        "n_sequences": 7017,
+        "definition": "best included HSP covers >= 50% of the seed's master sequence (signal peptide + alpha1; 67 aa)"
+      },
+      {
+        "stage": "filter_reference_class",
+        "n_sequences": 6943,
+        "definition": "best full-length BLASTP reference hit is archaellin"
+      },
+      {
+        "stage": "tree_archaellin_passing_filters",
+        "n_sequences": 6943,
+        "definition": "archaellin tree: passing only the filter(s) exclude_incomplete_sequences, exclude_multi_copy_helix, exclude_curated_artefacts, helix_coverage; best_ref_class archaellin; locus is an annotation only"
+      },
+      {
+        "stage": "tree_archaellin_set",
+        "n_sequences": 6943,
+        "definition": "archaellin tree set before redundancy reduction: 6943 passing the tree's filters + 0 force-included reference structures"
+      },
+      {
+        "stage": "tree_archaellin_leaves",
+        "n_sequences": 6943,
+        "definition": "archaellin tree leaves: every sequence of the tree set is a leaf (no redundancy reduction; config funnel.trees.archaellin.redundancy: false)"
+      }
+    ],
+    "funnel_counts_all_rows": 20,
+    "seconds": 5.3
+  },
+  "notes": [
+    "Funnel settings: user decisions 2026-10-19 (config funnel.*).",
+    "USER 2026-11-15 (standalone rebase on the Alignment.aln seed): no lab supplement stage; stage exclude_multi_copy_helix removes the hits with >= 2 counted base-helix copies (step 17 list, checked against the step-17 manifest); exclude_curated_artefacts has an empty list; reference class archaellin only (no duf tree).",
+    "USER 2026-11-01/2026-11-15: the lab list is not used: no forced inclusion of lab proteins, no taxonomy override, no lab priority in clustering.",
+    "USER 2026-11-15: stage exclude_curated_artefacts removes the protein records listed in config/curated_exclusions.tsv from every tree (empty since the rebase); they would keep their genomic context (exclude_from_annotation: false).",
+    "USER 2026-11-15: stage exclude_incomplete_sequences = the sequence-quality filter on the PSI-BLAST output ('Strict: intact N-terminus'; metrics from step 04a, rules config qc_rules, re-evaluated here; the table was checked against the sha256 of the hits table and sequences read here); removed from every tree and from the annotation side (exclude_from_annotation: true). Representative priority 'Prefer complete': complete sequences (start with M, no non-standard letter) before RefSeq.",
+    "funnel_counts.tsv: rows with script == '07_funnel_filter.py' are replaced on each run.",
+    "USER 2026-11-24: one tree (archaellin: all archaellin-class sequences, no FlaH-locus filter, no redundancy reduction); the archaellum_locus stage is disabled (annotation only)."
+  ],
+  "api_requests": {
+    "live_requests": {},
+    "cache_hits": {},
+    "cached_responses": {},
+    "cached_id_batches": {
+      "replayed": 0,
+      "new": 0
+    }
+  }
+}

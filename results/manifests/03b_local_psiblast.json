@@ -1,0 +1,482 @@
+{
+  "step": "03b_local_psiblast",
+  "run_utc": "2026-11-16T06:38:18+00:00",
+  "python": "3.11.3",
+  "params": {
+    "db": "data\\interim\\blastdb_archaea\\archaea_nr",
+    "seed": "data\\interim\\seeds\\pi_alignment.afa",
+    "seed_alignment": "input/Alignment.aln",
+    "msa_master_idx": 15,
+    "master": "UPI00049A3B6C_TACK/1-67",
+    "master_rule": "fewest gap columns, then highest mean identity to the other entries, then lowest index",
+    "iterations": "until convergence, safety cap 20 iterations",
+    "num_iterations_param": 20,
+    "evalue": 0.001,
+    "inclusion_ethresh": 0.0001,
+    "comp_based_stats": 1,
+    "max_target_seqs": "number of sequences in the database (no cap)",
+    "outfmt": "7 qseqid sacc saccver evalue bitscore pident length qstart qend sstart send slen",
+    "evalue_statistics": "native to the local database",
+    "blast+": "psiblast: 2.17.0+",
+    "inclusion": "best HSP E <= inclusion_ethresh",
+    "hits_tsv_membership": "included in any iteration AND >= 1 active archaeal cross-reference (NCBI taxid lineage / UniParc active xrefs)",
+    "taxid_source": "NCBI Protein esummary (GenPept fallback); UniParc active cross-references",
+    "best_ref_class": "blastp E <= 1e-5 vs the published reference set (data/interim/reference_neighbourhood_proteins.fasta; no lab DUF7305/7308 members, USER 2026-11-15)",
+    "helix_coverage": "(qend - qstart + 1) / 67 (length of the master sequence) of the best included HSP",
+    "lab_list": "not read (USER 2026-11-15): no lab seeds, no lab supplement, no lab class references"
+  },
+  "inputs": [
+    {
+      "path": "input\\Alignment.aln",
+      "sha256": "2db09196eca284cba4b23ed8840162fa67380f733375622b23dbd7f84abba9fc",
+      "bytes": 2427
+    },
+    {
+      "path": "data\\interim\\seeds\\pi_alignment.afa",
+      "sha256": "f22e1f9a6e637f7dc39054b4f4324cd1633b0afd1723b5e5cdfb8459ac6d4b24",
+      "bytes": 1700,
+      "n_sequences": 18
+    },
+    {
+      "path": "data\\interim\\seeds\\pi_alignment.seed_info.json",
+      "sha256": "c49810eb598ad485334a61e3b62a52406d82c69ad0db1e792f8ee4943fb9fa2f",
+      "bytes": 4504
+    },
+    {
+      "path": "data\\interim\\blastdb_archaea\\archaea_nr.fasta",
+      "sha256": "9a4ad68ec754b92cffb8cd0eb4c135717a1a645b1b7c39c21b9fbe099f05cf2b",
+      "bytes": 7998960146,
+      "n_sequences": 24206510
+    },
+    {
+      "path": "data\\interim\\blastdb_archaea\\identical_groups.tsv.gz",
+      "sha256": "83eb749336e8b25f398719506133f30bdeb795a987014fb4d338cf04325aec74",
+      "bytes": 243885765
+    },
+    {
+      "path": "data\\raw\\psiblast_local\\pi_alignment\\pi_alignment.tsv",
+      "sha256": "f42ce8dff6d0962169fbc97522347291f7504613768cae0cee87b6357bd08237",
+      "bytes": 12552573,
+      "lines": 138683
+    },
+    {
+      "path": "data\\raw\\psiblast_local\\pi_alignment\\search.json",
+      "sha256": "beeec3f9ab8d48b5dc91bdbef28d823b598fc6745f52ade84fbd895473649ecf",
+      "bytes": 1367
+    },
+    {
+      "path": "input\\flaH_I_J.xlsx",
+      "sha256": "9da2d408162864403d5900faa6b979f1bad35fec2f319d87e3cfc01c01b0e5f8",
+      "bytes": 9662
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results\\psiblast\\psiblast_hits_long.tsv",
+      "sha256": "43ae0c2a7b74946df354a530aac63e5ef4069beae0bc39ce13ccbda82ee6ed8b",
+      "bytes": 24277224,
+      "lines": 138546
+    },
+    {
+      "path": "data\\interim\\hits.tsv",
+      "sha256": "95726268907b8e379452191d3016390dee9a896c1fe0d098b407fb0551005407",
+      "bytes": 1810059,
+      "lines": 7172
+    },
+    {
+      "path": "results\\funnel\\funnel_counts.tsv",
+      "sha256": "180223f99f1b7e148e8df78f3bf6efcead62c6df4939ed2a040ebc1689c89573",
+      "bytes": 987,
+      "lines": 8
+    },
+    {
+      "path": "data\\interim\\reference_neighbourhood_proteins.tsv",
+      "sha256": "43db971dd7c792698aa17c944b4821484603c2b9fa7c5bd04dc7dce569b49060",
+      "bytes": 30479,
+      "lines": 138
+    },
+    {
+      "path": "data\\interim\\reference_neighbourhood_proteins.fasta",
+      "sha256": "4f6614bec4863593052009898e05ccdc1e437c9c2d4217bc23b3f3eab40347f1",
+      "bytes": 58216,
+      "n_sequences": 136
+    },
+    {
+      "path": "data\\interim\\reference_neighbourhood_uniprot_search.tsv",
+      "sha256": "2b4a36b11a7429c1db9dcf1c2d7f508bdd4b60d95b53efd398170150c70f73c1",
+      "bytes": 179452,
+      "lines": 658
+    }
+  ],
+  "stats": {
+    "database": {
+      "title": "Archaea non-redundant: NCBI Protein txid2157 (2026-10-19T08:52:29+00:00) + UniParc 2026_03 active",
+      "n_unique_sequences": 24206510,
+      "n_sequences_ncbi_only": 368283,
+      "n_sequences_both": 7715761,
+      "n_sequences_uniparc_only": 16122466,
+      "total_residues": 6805557087,
+      "n_unique_accessions": 11634351,
+      "n_uniparc_active": 23838227,
+      "n_uniparc_inactive_dropped": 505958,
+      "fasta_sha256": "9a4ad68ec754b92cffb8cd0eb4c135717a1a645b1b7c39c21b9fbe099f05cf2b",
+      "ncbi_snapshot": {
+        "count_first_search": 11638866,
+        "utc_completed": "2026-10-19T08:26:16+00:00",
+        "reconcile_utc": "2026-10-19T08:52:29+00:00",
+        "count_reconciled": 11634351,
+        "n_still_missing": 0,
+        "n_downloaded_not_listed": 4535
+      },
+      "uniparc_snapshot": {
+        "query": "taxonomy_id:2157",
+        "uniprot_release": "2026_03",
+        "total": 24344185,
+        "utc_partitioned": "2026-10-19T09:53:14+00:00",
+        "utc_completed": "2026-10-19T11:00:11+00:00",
+        "n_received": 24344185,
+        "n_active": 23838227,
+        "n_inactive": 505958
+      },
+      "presence": {
+        "reference_sequences_present": {
+          "5TFY_Msp.hungatei_ArlB3": true,
+          "9EQ7_Hbt.salinarum_ArlB1": true,
+          "7OFQ_Mcd.villosus_ArlB1": true,
+          "5Z1L_Mcc.maripaludis_ArlB1": true,
+          "5O4U_Pyr.furiosus_ArlB": true,
+          "8RH5_Oxy.meridianum_ArlB": true,
+          "8QX4_Sul.acidocaldarius_ArlB": true,
+          "8CWM_Sac.islandicus_ArlB": true,
+          "9V95_Har.marismortui_ArlB": true,
+          "Q9C4Q2_Mtc.thermolithotrophicus_ArlB1": true,
+          "Q9C4Q0_Mtc.thermolithotrophicus_ArlB3": true,
+          "Q5V881_Har.marismortui_ArlA2": true
+        }
+      },
+      "test_build": false,
+      "built_utc": "2026-11-16T06:34:18+00:00"
+    },
+    "search_db": {
+      "db": "E:\\analysis_projects\\grossman_haham\\2026_archeallin_project\\data\\interim\\blastdb_archaea\\archaea_nr",
+      "sizes": {
+        "combined": {
+          "sequences": 24206510,
+          "residues": 6805557087
+        },
+        "archaea_nr": {
+          "sequences": 24206510,
+          "residues": 6805557087
+        },
+        "combined_equals_sum": true
+      }
+    },
+    "seed": {
+      "alignment": "input\\Alignment.aln",
+      "alignment_sha256": "2db09196eca284cba4b23ed8840162fa67380f733375622b23dbd7f84abba9fc",
+      "seed": "data\\interim\\seeds\\pi_alignment.afa",
+      "seed_sha256": "f22e1f9a6e637f7dc39054b4f4324cd1633b0afd1723b5e5cdfb8459ac6d4b24",
+      "n_sequences": 18,
+      "alignment_columns": 68,
+      "all_gap_columns": 1,
+      "master_rule": "fewest gap columns, then highest mean identity to the other entries, then lowest index",
+      "master_idx_1based": 15,
+      "master_name": "UPI00049A3B6C_TACK/1-67",
+      "master_length": 67,
+      "master_gap_columns": 0,
+      "master_mean_identity_to_others": 0.3481,
+      "master_ungapped": "MEVRRTPKNGNRHNNRRGVVGIESAIVLIAFVIVAAALSFVVLNMGFSTTQKAKSTITSGLGEASSA",
+      "default_master_would_be": {
+        "name": "A0A915WSW2_DPANN/1-53",
+        "leading_gaps": 14,
+        "gap_columns": 14
+      },
+      "utc": "2026-11-16T06:27:53+00:00"
+    },
+    "per_subset": {
+      "pi_alignment": {
+        "iterations_run": 19,
+        "converged": true,
+        "num_iterations_param": 20,
+        "final_iteration_hits": 7372,
+        "max_target_seqs": 24206510,
+        "final_iteration_truncated": false,
+        "per_iteration": [
+          {
+            "iteration": 1,
+            "n_hits": 6167,
+            "n_included": 5581,
+            "n_new_included": 5581,
+            "n_lost_included": 0
+          },
+          {
+            "iteration": 2,
+            "n_hits": 7257,
+            "n_included": 6995,
+            "n_new_included": 1415,
+            "n_lost_included": 1
+          },
+          {
+            "iteration": 3,
+            "n_hits": 7297,
+            "n_included": 6936,
+            "n_new_included": 61,
+            "n_lost_included": 120
+          },
+          {
+            "iteration": 4,
+            "n_hits": 7267,
+            "n_included": 6892,
+            "n_new_included": 5,
+            "n_lost_included": 49
+          },
+          {
+            "iteration": 5,
+            "n_hits": 7325,
+            "n_included": 6947,
+            "n_new_included": 55,
+            "n_lost_included": 0
+          },
+          {
+            "iteration": 6,
+            "n_hits": 7348,
+            "n_included": 6967,
+            "n_new_included": 30,
+            "n_lost_included": 10
+          },
+          {
+            "iteration": 7,
+            "n_hits": 7358,
+            "n_included": 6980,
+            "n_new_included": 22,
+            "n_lost_included": 9
+          },
+          {
+            "iteration": 8,
+            "n_hits": 7370,
+            "n_included": 6980,
+            "n_new_included": 9,
+            "n_lost_included": 9
+          },
+          {
+            "iteration": 9,
+            "n_hits": 7349,
+            "n_included": 6977,
+            "n_new_included": 10,
+            "n_lost_included": 13
+          },
+          {
+            "iteration": 10,
+            "n_hits": 7336,
+            "n_included": 6969,
+            "n_new_included": 13,
+            "n_lost_included": 21
+          },
+          {
+            "iteration": 11,
+            "n_hits": 7358,
+            "n_included": 6989,
+            "n_new_included": 25,
+            "n_lost_included": 5
+          },
+          {
+            "iteration": 12,
+            "n_hits": 7361,
+            "n_included": 6989,
+            "n_new_included": 16,
+            "n_lost_included": 16
+          },
+          {
+            "iteration": 13,
+            "n_hits": 7358,
+            "n_included": 6989,
+            "n_new_included": 14,
+            "n_lost_included": 14
+          },
+          {
+            "iteration": 14,
+            "n_hits": 7383,
+            "n_included": 7002,
+            "n_new_included": 20,
+            "n_lost_included": 7
+          },
+          {
+            "iteration": 15,
+            "n_hits": 7396,
+            "n_included": 7022,
+            "n_new_included": 20,
+            "n_lost_included": 0
+          },
+          {
+            "iteration": 16,
+            "n_hits": 7422,
+            "n_included": 7050,
+            "n_new_included": 34,
+            "n_lost_included": 6
+          },
+          {
+            "iteration": 17,
+            "n_hits": 7397,
+            "n_included": 7031,
+            "n_new_included": 6,
+            "n_lost_included": 25
+          },
+          {
+            "iteration": 18,
+            "n_hits": 7424,
+            "n_included": 7064,
+            "n_new_included": 36,
+            "n_lost_included": 3
+          },
+          {
+            "iteration": 19,
+            "n_hits": 7372,
+            "n_included": 7013,
+            "n_new_included": 0,
+            "n_lost_included": 51
+          }
+        ],
+        "wall_seconds": 106.2,
+        "threads": 14,
+        "utc_start": "2026-11-16T06:35:23+00:00",
+        "msa_master_idx": 15,
+        "master_name": "UPI00049A3B6C_TACK/1-67",
+        "master_length": 67
+      }
+    },
+    "class_reference_set": {
+      "n_entries": 137,
+      "n_in_fasta": 136,
+      "by_category": {
+        "archaellin": 18,
+        "T4P_pilin": 15,
+        "flaCDE": 12,
+        "flaH": 9,
+        "flaI": 9,
+        "flaJ": 9,
+        "T4P_ATPase": 5,
+        "flaG": 5,
+        "cheC": 5,
+        "cheF": 5,
+        "cheW": 5,
+        "KaiC_RadA": 5,
+        "flaF": 4,
+        "cheA": 4,
+        "cheB": 4,
+        "cheD": 4,
+        "cheR": 4,
+        "cheY": 4,
+        "mcp": 4,
+        "T4P_platform": 4,
+        "flaX": 2,
+        "excluded": 1
+      },
+      "fasta_sha256": "4f6614bec4863593052009898e05ccdc1e437c9c2d4217bc23b3f3eab40347f1"
+    },
+    "funnel": [
+      {
+        "stage": "database_sequences",
+        "n_sequences": 24206510,
+        "definition": "non-redundant sequences searched (NCBI txid2157 snapshot + UniParc active, identical sequences collapsed)",
+        "script": "03b_local_psiblast.py build"
+      },
+      {
+        "stage": "psiblast_reported_any_iteration",
+        "n_sequences": 7526,
+        "definition": "reported (E <= 0.001) in any iteration of the PSI-BLAST seeded with the PI's alignment (input/Alignment.aln, master #15 UPI00049A3B6C_TACK/1-67)",
+        "script": "03b_local_psiblast.py"
+      },
+      {
+        "stage": "psiblast_included_any_iteration",
+        "n_sequences": 7171,
+        "definition": "included (E <= 0.0001) in any iteration",
+        "script": "03b_local_psiblast.py"
+      },
+      {
+        "stage": "psiblast_included_final_iteration",
+        "n_sequences": 7013,
+        "definition": "included in the final iteration",
+        "script": "03b_local_psiblast.py"
+      },
+      {
+        "stage": "included_any_iteration_with_archaeal_xref",
+        "n_sequences": 7171,
+        "definition": "included in any iteration and >= 1 active archaeal cross-reference (= data/interim/hits.tsv)",
+        "script": "03b_local_psiblast.py"
+      },
+      {
+        "stage": "included_final_iteration_with_archaeal_xref",
+        "n_sequences": 7013,
+        "definition": "subset of hits.tsv included in the final iteration",
+        "script": "03b_local_psiblast.py"
+      },
+      {
+        "stage": "excluded_no_archaeal_xref",
+        "n_sequences": 0,
+        "definition": "included but failing the archaeal definition: none",
+        "script": "03b_local_psiblast.py"
+      }
+    ],
+    "n_hits": 7171,
+    "hits_by_id_source": {
+      "ncbi_snapshot": 3846,
+      "uniparc": 3325
+    },
+    "hits_best_ref_class": {
+      "archaellin": 7094,
+      "none": 77
+    },
+    "hits_annotation_class": {
+      "archaellin": 4514,
+      "hypothetical": 1306,
+      "generic_Nterm": 1190,
+      "none": 156,
+      "other_named": 5
+    },
+    "hits_also_in_non_archaea": 5,
+    "helix_coverage_min_median_max": [
+      0.493,
+      0.896,
+      1.0
+    ],
+    "excluded_no_archaeal_xref": [],
+    "n_long_rows": 138545
+  },
+  "notes": [],
+  "api_requests": {
+    "live_requests": {
+      "ncbi_eutils": 1
+    },
+    "cache_hits": {
+      "ncbi_eutils": 40,
+      "uniprot": 3703
+    },
+    "cached_responses": {
+      "ncbi_eutils": {
+        "n_distinct_cached_responses": 40,
+        "n_with_logged_first_retrieval": 40,
+        "first_retrieval_utc_min": "2026-10-19T12:59:44+00:00",
+        "first_retrieval_utc_max": "2026-11-15T13:46:38+00:00",
+        "first_retrieval_by_date": {
+          "2026-10-19": 9,
+          "2026-11-15": 31
+        }
+      },
+      "uniprot": {
+        "n_distinct_cached_responses": 3703,
+        "n_with_logged_first_retrieval": 3702,
+        "first_retrieval_utc_min": "2026-10-18T15:15:25+00:00",
+        "first_retrieval_utc_max": "2026-11-15T13:35:51+00:00",
+        "first_retrieval_by_date": {
+          "2026-10-18": 153,
+          "2026-10-19": 3548,
+          "2026-11-15": 1
+        }
+      }
+    },
+    "cached_id_batches": {
+      "replayed": 40,
+      "new": 1
+    }
+  }
+}

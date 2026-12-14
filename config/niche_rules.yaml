@@ -1,0 +1,300 @@
+# Ecological-niche rules for step 06 (scripts/06_ecology.py).
+#
+# This file is the single, reviewable definition of how each archaellin's source
+# organism is assigned a niche. Every rule has an id; the ids that fired for a
+# protein are written to ecology.tsv (column niche_rules) together with the exact
+# field/value/keyword that triggered them (niche_evidence).
+#
+# ---------------------------------------------------------------------------
+# Decision procedure (implemented in classify() in 06_ecology.py)
+# ---------------------------------------------------------------------------
+# Two independent axes are scored: TEMPERATURE (thermophile / mesophile signals)
+# and SALINITY (halophile signal). Each signal carries an evidence level:
+#   1 biosample_numeric : a numeric BioSample field (temp, salinity) passes a threshold
+#   2 biosample_text    : a keyword in a BioSample (or GenPept /source) free-text field
+#   3 taxonomy          : the NCBI lineage contains a taxon listed below
+# Temperature axis (thermal call = thermophile / mesophile / none):
+#   a) If the BioSample has a parseable temperature (level 1) it decides
+#      (temperature_policy: numeric_overrides): >= 50 C thermophile (N1);
+#      15-45 C mesophile (N2); < 15 C no thermal call (N2c); 45-50 C undecided
+#      (falls through to b/c). Any lower-level thermal signal it contradicts is
+#      kept in niche_conflict.
+#   b) Otherwise any thermophile signal (keyword K-T, taxonomy TX-T, name TX-N).
+#   c) Otherwise any mesophile signal (K-M habitat keyword, K-MH host, TX-M genus).
+#      Mesophile signals are weak (habitat type, not a temperature) and never
+#      override b); the override is reported in niche_conflict.
+# Salinity axis: any halophile signal (N3, K-H, TX-H, TX-N). There is no negative
+# salinity evidence (marine salinity does not argue against a haloarchaeon).
+# Final category:
+#   halophile AND thermophile -> Halothermophile ; halophile -> Halophile ;
+#   thermophile -> Thermophile ; mesophile -> Mesophile ; nothing -> Unknown.
+# niche_evidence_level = best (lowest-numbered) level among the supporting signals.
+# Mesophile is deliberately conservative: it needs POSITIVE evidence of moderate
+# conditions (measured 15-45 C, a mesophilic habitat keyword, a warm-blooded/insect
+# host, or a genus whose described species are all mesophiles). Marine water or
+# marine sediment alone is NOT mesophile evidence (deep-sea water/sediment is 2-4 C).
+
+version: 1
+
+# numeric_overrides (default; the evidence hierarchy as specified): a measured
+#   sample temperature overrides text keywords and taxonomy.
+# extremophile_priority: a thermophile keyword/taxon is kept even when the
+#   measured sample temperature is < 50 C (rationale: BioSample 'temp' is the
+#   temperature at sampling; vent sediments and chimneys are steep gradients).
+# Affects 4 of 226 lab-labelled proteins (Guaymas Basin vent-sediment MAGs).
+temperature_policy: numeric_overrides
+
+# Values treated as missing in BioSample / GenPept fields (case-insensitive, exact).
+missing_values: [
+  "", "na", "n/a", "n.a.", "nan", "none", "null", "-", "--", "missing", "unknown",
+  "not applicable", "not collected", "not provided", "not available", "not determined",
+  "not recorded", "unspecified", "restricted access", "missing: not provided",
+  "missing: not collected", "missing: control sample", "missing: third party data",
+  "missing: lab stock", "missing: data agreement established pre-2023",
+  "missing: endangered species", "missing: human-identifiable", "not reported",
+  "no data", "undefined"]
+
+# ---------------------------------------------------------------------------
+# Field groups. Names are matched against the BioSample harmonized_name, else the
+# attribute_name lower-cased with spaces/hyphens -> underscores. GenPept /source
+# qualifiers (used when the BioSample lacks the field) are prefixed "gp_".
+# ---------------------------------------------------------------------------
+fields:
+  temperature: [temp, temperature, growth_temp, growth_temperature, optimal_growth_temperature,
+                incubation_temperature, culture_temperature, sample_temperature, water_temp,
+                sediment_temperature]
+  salinity: [salinity, salinity_psu, salt_concentration, nacl_concentration, salt_conc,
+             sodium_chloride, total_salinity]
+  ph: [ph]
+  # Free-text fields scanned for niche and habitat keywords. Deliberately excludes
+  # geo_loc_name / lat_lon / title of the study: place names are not evidence.
+  text: [isolation_source, env_broad_scale, env_local_scale, env_medium, env_biome,
+         env_feature, env_material, sample_type, metagenome_source, biosample_organism,
+         habitat, environment, isolation_site, sample_source,
+         source, ecosystem, ecosystem_type, ecosystem_subtype, specific_ecosystem,
+         ecosystem_category, gp_isolation_source, gp_metagenome_source, gp_organism_note]
+  host: [host, specific_host, host_scientific_name, host_common_name, gp_host]
+  # Raw fields copied to ecology.tsv (first non-missing of the listed names).
+  raw_columns:
+    isolation_source: [isolation_source, gp_isolation_source]
+    env_broad_scale: [env_broad_scale, env_biome]
+    env_local_scale: [env_local_scale, env_feature]
+    env_medium: [env_medium, env_material]
+    geo_loc_name: [geo_loc_name, gp_geo_loc_name, gp_country]
+    lat_lon: [lat_lon, gp_lat_lon]
+    host: [host, specific_host, gp_host]
+    temp: [temp, temperature, growth_temp, growth_temperature, optimal_growth_temperature]
+    salinity: [salinity, salinity_psu, salt_concentration, nacl_concentration]
+    ph: [ph]
+    depth: [depth]
+    metagenome_source: [metagenome_source, gp_metagenome_source]
+    sample_type: [sample_type]
+    collection_date: [collection_date, gp_collection_date]
+
+# ---------------------------------------------------------------------------
+# Level 1: numeric thresholds
+# ---------------------------------------------------------------------------
+numeric:
+  # N1: temperature >= 50 C -> thermophile (classical lower bound of thermophily,
+  # optimum growth >= 50 C; Brock 1986; Stetter 1999 for hyperthermophiles >= 80 C).
+  thermophile_min_temp_c: 50
+  # N2: 15 <= temperature <= 45 C -> mesophile; N2c: < 15 C -> no thermal call
+  # (cold; the lab vocabulary has no psychrophile class and one cold sample does
+  # not establish psychrophily). 45-50 C -> undecided.
+  mesophile_temp_c: [15, 45]
+  # N3: salinity >= 100 g/L (~10 % w/v, ~1.7 M NaCl, ~3x seawater) -> halophile.
+  # Extreme halophiles (Halobacteria) need >= ~1.5 M NaCl (Oren 2008, Saline Systems 4:2).
+  halophile_min_salinity_g_l: 100
+  # Unit conversions to g/L. A bare number without unit is taken as g/L / PSU / ppt
+  # only if >= halophile_min_salinity_g_l (a bare "25" could be 25 % or 25 PSU: not used).
+  salinity_units:
+    - {pattern: '(%|percent|w/v|wt)', factor: 10.0}
+    - {pattern: '(g\s*/\s*l|g\s*l-1|g\s*l\^-1|g/kg|psu|pss|ppt|‰|per\s*mil|parts per thousand|practical salinity)', factor: 1.0}
+    - {pattern: '(\bmm\b|mmol)', factor: 0.05844}
+    - {pattern: '(\bm\b|mol\s*/\s*l|molar)', factor: 58.44}
+
+# ---------------------------------------------------------------------------
+# Level 2: keywords in free-text fields (Python regex, case-insensitive, word-ish)
+# ---------------------------------------------------------------------------
+keywords:
+  thermophile:          # rule K-T
+    - 'hot[\s_-]?spring'
+    - 'thermal[\s_-]?spring'
+    - 'hydrothermal'
+    - 'geotherm'
+    - 'solfatar'
+    - 'fumarol'
+    - 'geyser'
+    - 'black[\s_-]?smoker'
+    - 'hot[\s_-]?(pool|sediment|water|mud|vent)'
+    - 'mud[\s_-]?pot'
+    - '\bthermophil'          # "thermophilic digester", "thermophilic enrichment"
+    - 'hyperthermophil'
+  thermophile_exclude:  # a field matching these is not used for K-T (cold, diluted settings)
+    - 'plume'
+    - 'non[\s_-]?hydrothermal'
+    - 'off[\s_-]?(axis|vent)'
+    - 'inactive'
+    - 'mesophil'
+  halophile:            # rule K-H
+    - 'hypersalin'
+    - 'salt[\s_-]?(lake|pan|flat|crust|mine|pond|evaporation|works|field|well)'
+    - 'saltern'
+    - 'solar[\s_-]?salt'
+    - 'crystalli[sz]er'
+    - 'halite'
+    - 'rock[\s_-]?salt'
+    - '\bbrine'
+    - 'evaporit'
+    - 'sabkha'
+    - '\bsalar\b'
+    - 'soda[\s_-]?(lake|solonchak|soil)'
+    - 'salted'
+    - 'jeotgal'
+    - '(fish|soy)[\s_-]?sauce'
+    - 'dead[\s_-]?sea'
+    - 'great[\s_-]?salt[\s_-]?lake'
+    - '\bhalophil'           # "halophilic enrichment"
+  halophile_exclude: []
+  mesophile_environment:   # rule K-M (only used when no thermophile/halophile signal)
+    - '\brumen'
+    - '\bgut\b'
+    - 'intestin'
+    - 'f(a)?ec(es|al)'
+    - '\bstool'
+    - '\bmanure'
+    - '\bsoil'
+    - 'paddy'
+    - 'rice[\s_-]?field'
+    - 'freshwater'
+    - 'fresh[\s_-]?water'
+    - '\briver'
+    - '\bpond\b'
+    - 'wetland'
+    - '\bpeat'
+    - '\bbog\b'
+    - '\bfen\b'
+    - '\bswamp'
+    - 'salt[\s_-]?marsh'      # marine salinity (~35 g/L), moderate temperature
+    - 'mangrove'
+    - 'estuar'
+    - 'wastewater'
+    - 'waste[\s_-]?water'
+    - 'sewage'
+    - 'sludge'
+    - 'mesophilic'
+    - 'anaerobic[\s_-]?digest'
+    - 'biogas'
+    - 'landfill'
+    - 'termite'
+  host_mesophile:          # rule K-MH: host field (warm-blooded animals, insects)
+    - 'homo[\s_-]?sapiens'
+    - '\bhuman'
+    - 'bos[\s_-]?taurus'
+    - '\b(cow|cattle|bovine|sheep|ovis|goat|capra|pig|sus[\s_-]?scrofa|swine|horse|equus|mouse|mus[\s_-]?musculus|rat|rattus|chicken|gallus|camel)\b'
+    - 'termite'
+    - 'cockroach'
+    - 'insect'
+
+# ---------------------------------------------------------------------------
+# Level 3: taxonomy (NCBI lineage names; matched against the rank given, or any
+# rank if rank: any). These are taxa whose CULTURED members are uniformly
+# halophilic / thermophilic, so membership is a reasonable but INDIRECT inference
+# (niche_evidence_level = taxonomy). Do not add whole classes/phyla named
+# "Thermo..." (Thermoplasmata, Thermoproteota): they contain mesophilic lineages
+# (e.g. Marine Group II Poseidoniales, Methanomassiliicoccales, Nitrososphaeria).
+# ---------------------------------------------------------------------------
+taxonomy:
+  halophile:              # rule TX-H
+    - {rank: class,  name: Halobacteria, note: "Haloarchaea; extreme halophiles (>=1.5-2 M NaCl)"}
+    - {rank: class,  name: Methanonatronarchaeia, note: "extremely halo(alkali)philic methanogens"}
+    - {rank: any,    name_regex: '^(Candidatus )?Nanohal(o)?archae', note: "Nanohaloarchaea; hypersaline habitats"}
+    - {rank: genus,  name: Methanohalobium, note: "extreme halophile (M. evestigatum, 4.3 M NaCl)"}
+    - {rank: genus,  name: Methanohalophilus, note: "moderate-to-extreme halophilic methylotrophic methanogens"}
+    - {rank: genus,  name: Methanosalsum, note: "haloalkaliphilic methanogens (soda lakes)"}
+  thermophile:            # rule TX-T
+    - {rank: order,  name: Thermococcales, note: "Thermococcus, Pyrococcus, Palaeococcus: hyperthermophiles"}
+    - {rank: order,  name: Methanopyrales, note: "Methanopyrus: hyperthermophile"}
+    - {rank: order,  name: Archaeoglobales, note: "Archaeoglobus, Geoglobus, Ferroglobus: (hyper)thermophiles"}
+    - {rank: order,  name: Thermoproteales, note: "hyperthermophiles"}
+    - {rank: order,  name: Sulfolobales, note: "thermoacidophiles"}
+    - {rank: order,  name: Desulfurococcales, note: "hyperthermophiles"}
+    - {rank: order,  name: Acidilobales, note: "thermoacidophiles"}
+    - {rank: order,  name: Fervidicoccales, note: "hyperthermophiles"}
+    - {rank: family, name: Methanocaldococcaceae, note: "Methanocaldococcus, Methanotorris: hyperthermophiles"}
+    - {rank: family, name: Methanothermaceae, note: "Methanothermus: hyperthermophile"}
+    - {rank: family, name: Thermoplasmataceae, note: "Thermoplasma: thermoacidophile"}
+    - {rank: family, name: Picrophilaceae, note: "Picrophilus: thermoacidophile"}
+    - {rank: genus,  name: Methanothermococcus, note: "thermophilic methanococci (opt. 60-65 C)"}
+    - {rank: genus,  name: Methanothermobacter, note: "thermophilic methanogens (opt. 55-70 C)"}
+    - {rank: genus,  name: Aciduliprofundum, note: "thermoacidophile from vents (opt. 70 C)"}
+  mesophile:              # rule TX-M (genera whose described species all grow optimally < 45 C)
+    - {rank: genus,  name: Methanococcus, note: "M. maripaludis, M. vannielii, M. voltae (opt. 35-40 C); M. aeolicus described as mesophilic, opt. ~46 C (Kendall et al. 2006 IJSEM 56:1525)"}
+    - {rank: genus,  name: Methanolobus, note: "mesophilic methylotrophic methanogens"}
+    - {rank: genus,  name: Methanococcoides, note: "psychrotolerant/mesophilic methylotrophs"}
+    - {rank: genus,  name: Methanobrevibacter, note: "gut/rumen methanogens"}
+    - {rank: genus,  name: Methanosphaera, note: "gut methanogens"}
+  # Optional genus-name heuristic (rule TX-N, level taxonomy): applied to the GENUS
+  # name only (never to "X archaeon" placeholders or higher ranks).
+  genus_name_patterns:
+    thermophile: ['^(Thermo|Pyro|Caldi|Igni|Fervidi|Methanothermo|Methanocaldo|Geotherm|Acidiprofund)']
+    halophile:   ['^(Halo|Haloalkali|Natrono|Natri|Natro|Methanohalo)']
+
+# ---------------------------------------------------------------------------
+# Habitat (environment type) from BioSample/GenPept text fields. First matching
+# class in this order wins. Taxonomy is NOT used for habitat.
+# ---------------------------------------------------------------------------
+habitat:
+  - name: hydrothermal/hot spring
+    patterns: ['hot[\s_-]?spring', 'thermal[\s_-]?spring', 'hydrothermal', 'geotherm', 'solfatar', 'fumarol', 'geyser', 'black[\s_-]?smoker', 'mud[\s_-]?pot']
+    exclude: ['plume']
+  - name: hypersaline     # includes saline / soda / alkaline lakes and their sediments
+    patterns: ['hypersalin', 'saline[\s_-]?(lake|pond|spring|water|sediment)', 'alkaline[\s_-]?lake', 'salt[\s_-]?(lake|pan|flat|crust|mine|pond|evaporation|works|field|well)', 'saltern', 'solar[\s_-]?salt', 'crystalli[sz]er', 'halite', 'rock[\s_-]?salt', '\bbrine', 'evaporit', 'sabkha', '\bsalar\b', 'soda[\s_-]?(lake|solonchak|soil)', 'salted', 'jeotgal', '(fish|soy)[\s_-]?sauce', 'dead[\s_-]?sea', 'great[\s_-]?salt[\s_-]?lake']
+  - name: host-associated
+    patterns: ['\brumen', '\bgut\b', 'intestin', 'f(a)?ec(es|al)', '\bstool', 'host[\s_-]?associated', '\boral\b', 'dental', 'termite', 'sponge', 'coral', '\bhuman', 'bovine', '\bcow\b', 'cattle', 'manure']
+    host_field: true      # a non-missing host attribute also assigns this habitat
+  - name: wastewater/bioreactor
+    patterns: ['wastewater', 'waste[\s_-]?water', 'sewage', 'sludge', 'digest(er|or|ate)', 'bioreactor', 'reactor', 'biogas', 'landfill', 'enrichment[\s_-]?culture', 'industrial']
+  - name: subsurface
+    patterns: ['subsurface', 'aquifer', 'groundwater', 'ground[\s_-]?water', 'borehole', '\bmine\b', '\bwell\b', 'oil[\s_-]?(reservoir|field|well)', 'petroleum', 'deep[\s_-]?biosphere', 'coal[\s_-]?bed', 'fracking', 'fractur']
+  - name: marine sediment
+    patterns: ['marine[\s_-]?sediment', '\bseep', 'coastal[\s_-]?sediment','sea[\s_-]?(floor|bed)', 'seafloor', 'deep[\s_-]?sea[\s_-]?sediment', 'ocean[\s_-]?sediment', 'coastal[\s_-]?sediment', 'continental[\s_-]?margin', 'cold[\s_-]?seep', 'methane[\s_-]?seep', 'mud[\s_-]?volcano', 'estuar', 'tidal[\s_-]?flat', 'salt[\s_-]?marsh', 'mangrove']
+  - name: marine
+    patterns: ['marine', 'seawater', 'sea[\s_-]?water', '\bocean', '\bsea\b', 'pelagic', 'coastal']
+  - name: freshwater
+    patterns: ['freshwater', 'fresh[\s_-]?water', '\blake\b', '\briver', '\bpond\b', '\bstream\b', 'reservoir', 'wetland', '\bpeat', '\bbog\b', '\bfen\b', '\bswamp', 'spring[\s_-]?water']
+    exclude: ['salin', 'salt', 'soda', 'alkaline', 'brackish', 'brine']
+  - name: soil
+    patterns: ['\bsoil', 'paddy', 'rice[\s_-]?field', 'rhizosphere', 'permafrost', 'compost']
+default_habitat: other/unknown
+
+# ---------------------------------------------------------------------------
+# Mapping of niche_category to the lab's 4-level vocabulary (niche_category_4).
+# Halothermophile -> Halophile: in the lab's vocabulary salt adaptation is the
+# defining trait of the haloarchaeal clade; the extended category is kept in
+# niche_category so the choice is visible.
+# ---------------------------------------------------------------------------
+category_map_4:
+  Halophile: Halophile
+  Thermophile: Thermophile
+  Halothermophile: Halophile
+  Mesophile: Mesophile
+  Unknown: Unknown
+
+# ---------------------------------------------------------------------------
+# Genome source: is the genome metagenome-derived (MAG), single-cell (SAG), or an
+# isolate? (column genome_source, is_metagenome_derived)
+# ---------------------------------------------------------------------------
+genome_source:
+  mag_assembly_excl_from_refseq: ['derived from metagenome']
+  mag_biosample_packages: ['^MIMAG', '^Metagenome', 'metagenome']
+  sag_biosample_packages: ['^MISAG', 'single[\s_.-]?cell']
+  mag_attribute_patterns:          # (field, regex) pairs on BioSample / GenPept
+    - [metagenome_source, '.+']
+    - [metagenomic, '^(1|yes|true)$']
+    - [sample_type, 'metagenom']
+    - [biosample_organism, 'metagenome']
+    - [gp_keywords, '\b(MAG|Metagenome Assembled Genome)\b']
+  sag_attribute_patterns:
+    - [sample_type, 'single[\s_-]?cell']
+    - [gp_keywords, '\bSAG\b']

@@ -1,0 +1,122 @@
+{
+  "step": "04_hit_sequences",
+  "run_utc": "2026-11-16T06:40:18+00:00",
+  "python": "3.11.3",
+  "params": {
+    "efetch_batch": 200,
+    "long_length_flag_aa": 280,
+    "near_reference_identity": 0.95,
+    "near_reference_method": "blastp (E <= 1e-10); identities / max(len hit, len reference)",
+    "taxid_source": "hits.tsv staxid (03b) when present; else NCBI esummary/GenPept",
+    "sequence_source": "local BLAST DB of 03b (NCBI efetch for missing entries)",
+    "hits_input": "E:\\analysis_projects\\grossman_haham\\2026_archeallin_project\\data\\interim\\hits.tsv"
+  },
+  "inputs": [
+    {
+      "path": "data\\interim\\hits.tsv",
+      "sha256": "95726268907b8e379452191d3016390dee9a896c1fe0d098b407fb0551005407",
+      "bytes": 1810059,
+      "lines": 7172
+    },
+    {
+      "path": "data\\raw\\psiblast_local\\search_db.json",
+      "sha256": "4b45f9f55cd7e3f0b6c1c5159000cea336197e0e86a74131b2a904c770829323",
+      "bytes": 351
+    },
+    {
+      "path": "data\\interim\\reference_structures.tsv",
+      "sha256": "1fc488473d5a732b1a1f11a6da84af94bba27139324ce43efa5c9f420d9803ab",
+      "bytes": 5649,
+      "lines": 13
+    },
+    {
+      "path": "data\\interim\\reference_structures.fasta",
+      "sha256": "3e7e32b46ac896011c38fbe002bd7dc4befbf1eb1b4ce6cf74c16ed30b8aa0c4",
+      "bytes": 3781,
+      "n_sequences": 12
+    }
+  ],
+  "outputs": [
+    {
+      "path": "data\\interim\\hits_full.fasta",
+      "sha256": "4424cb33274cf0fb4d50f260c833c9c8fb6cfb2775c142209e3b1a07e4aeb5fe",
+      "bytes": 1678145,
+      "n_sequences": 7171
+    },
+    {
+      "path": "data\\interim\\hits_meta.tsv",
+      "sha256": "875e3828d57a5b013fa2a1faf8c8c9aac03de2f5ad2d5a23225be548ee9fbd23",
+      "bytes": 2401254,
+      "lines": 7172
+    },
+    {
+      "path": "data\\interim\\hits_vs_references.tsv",
+      "sha256": "51d973e85f614bcfb5935b0e57ed43f76b2875f450caecb71222a29a6425c163",
+      "bytes": 2482882,
+      "lines": 45794
+    }
+  ],
+  "stats": {
+    "n_hits": 7171,
+    "n_sequences": 7171,
+    "missing_sequences": [],
+    "n_no_taxid": 0,
+    "n_taxid_differs_from_blast": 0,
+    "ncbi_top_rank_name": "domain",
+    "n_is_archaea": 7171,
+    "n_len_ge_280": 744,
+    "length_min_median_max": [
+      37,
+      208.0,
+      742
+    ],
+    "n_matches_reference": 12,
+    "n_near_reference": 37,
+    "phylum_counts": {
+      "Methanobacteriota": 4713,
+      "Thermoplasmatota": 989,
+      "Thermoproteota": 353,
+      "Nitrososphaerota": 353,
+      "Candidatus Bathyarchaeota": 338,
+      "Candidatus Woesearchaeota": 168,
+      "Nanobdellota": 80,
+      "(none)": 54,
+      "Halobacteriota": 47,
+      "Microcaldota": 28,
+      "Candidatus Altarchaeota": 13,
+      "Candidatus Hydrothermarchaeota": 12,
+      "Candidatus Heimdallarchaeota": 4,
+      "Candidatus Iainarchaeota": 4,
+      "Promethearchaeota": 3,
+      "Candidatus Nezhaarchaeota": 3,
+      "Candidatus Culexarchaeota": 3,
+      "Candidatus Hodarchaeota": 2,
+      "Candidatus Brockarchaeota": 1,
+      "Candidatus Parvarchaeota": 1,
+      "Candidatus Aenigmatarchaeota": 1,
+      "Candidatus Freyarchaeota": 1
+    }
+  },
+  "notes": [],
+  "api_requests": {
+    "live_requests": {},
+    "cache_hits": {
+      "ncbi_eutils": 8
+    },
+    "cached_responses": {
+      "ncbi_eutils": {
+        "n_distinct_cached_responses": 8,
+        "n_with_logged_first_retrieval": 8,
+        "first_retrieval_utc_min": "2026-11-15T13:45:29+00:00",
+        "first_retrieval_utc_max": "2026-11-15T13:46:40+00:00",
+        "first_retrieval_by_date": {
+          "2026-11-15": 8
+        }
+      }
+    },
+    "cached_id_batches": {
+      "replayed": 8,
+      "new": 0
+    }
+  }
+}

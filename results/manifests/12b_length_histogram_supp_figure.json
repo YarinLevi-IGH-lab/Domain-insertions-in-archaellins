@@ -1,0 +1,271 @@
+{
+  "step": "12b_length_histogram_supp_figure",
+  "run_utc": "2026-12-06T11:05:18+00:00",
+  "python": "3.11.3",
+  "params": {
+    "width_mm": 210.0,
+    "height_mm": 100.0,
+    "dpi": 600,
+    "margins_mm": {
+      "left": 18.0,
+      "right": 6.0,
+      "top": 4.0,
+      "bottom": 15.0
+    },
+    "font_family_used": "Arial",
+    "font_file": "C:\\Windows\\Fonts\\arial.ttf",
+    "font_preference": [
+      "Arial",
+      "Liberation Sans",
+      "DejaVu Sans"
+    ],
+    "font_sizes_pt": {
+      "tick_labels": 8,
+      "axis_labels": 9,
+      "annotations": 8
+    },
+    "svg_fonttype": "none",
+    "matplotlib_version": "3.11.2",
+    "bin_aa": 10,
+    "cutoff_aa": 280,
+    "seed_alignment": "input\\Alignment.aln",
+    "tree": "archaellin",
+    "expected_n_leaves": 6943,
+    "series_bottom_first": [
+      {
+        "key": "motility",
+        "label": "≥ 1 motility criterion",
+        "colour": "#E2A520"
+      },
+      {
+        "key": "no_feature",
+        "label": "no motility feature (full window examined)",
+        "colour": "#691432"
+      },
+      {
+        "key": "not_assessable",
+        "label": "not assessable (contig end in window or no location)",
+        "colour": "#D0D0D0"
+      }
+    ],
+    "colour_source": "lib.tree_helpers.MOTILITY_CLASS_COLOURS (shared with step 14f's overlay dots)",
+    "absence_needs_full_window": true,
+    "series_definitions": {
+      "motility": "archaellins_FlaH_tandem_chemotaxis.csv (n_criteria_met > 0 in archaellin_records_all.tsv, checked identical)",
+      "no_feature": "archaellin_records_all.tsv: n_criteria_met = 0 and window_status in ['full window']",
+      "not_assessable": "archaellin_records_all.tsv: n_criteria_met = 0 and window_status in ['contig ends inside window', 'no genomic location']",
+      "rule": "step 11's categories as they are (the circular figure's tandem gene-count rule is not used: undecided)"
+    },
+    "median_line": "median of the motility series (>= 1 criterion)",
+    "colors": {
+      "bars_motility": "#E2A520",
+      "bars_no_feature": "#691432",
+      "bars_not_assessable": "#D0D0D0",
+      "ink_primary": "#0b0b0b",
+      "ink_secondary": "#52514e",
+      "grid": "#e1e0d9"
+    },
+    "palette_validation": {
+      "command": "validate_palette.js \"#E2A520,#691432,#D0D0D0\" --mode light --pairs all",
+      "lightness_band": "FAIL for #691432 (L 0.35 < 0.43; a dark wine, separated by lightness) and #D0D0D0 (L 0.86)",
+      "chroma_floor": "FAIL for #D0D0D0 only (chroma 0): by intent, a neutral grey for missing data (not assessable)",
+      "cvd_worst_all_pairs": {
+        "deltaE": 17.3,
+        "type": "deutan",
+        "pair": "#D0D0D0-#E2A520"
+      },
+      "tritan_worst_deltaE": 15.1,
+      "normal_vision_worst_all_pairs": {
+        "deltaE": 17.9,
+        "pair": "#D0D0D0-#E2A520"
+      },
+      "with_tree_colours": "step 14f (main unrooted tree, kingdom and niche branch versions) records the checks with the branch colours, black and the branch grey; see lib.tree_helpers.MOTILITY_CLASS_COLOURS",
+      "contrast_vs_white": "WARN #E2A520 2.12:1, #D0D0D0 1.50:1 (< 3:1); relief: in-figure legend with counts, source tables in the legend text; #691432 passes",
+      "exit_code": "1 (lightness band and the chroma floor of the neutral grey)",
+      "until_2026_12_06": {
+        "colours": [
+          "#2a78d6",
+          "#f47230",
+          "#b3b3b3"
+        ],
+        "why_changed": "blue = Methanobacteriati on the trees; orange close to Thermoproteati; the series colours are now shared with the main unrooted tree (step 14f)"
+      }
+    },
+    "line_widths_pt": {
+      "bar_gap_and_stack_gap": 0.4,
+      "axes_and_ticks": 0.6,
+      "grid": 0.5,
+      "cutoff_line": 0.8,
+      "median_line": 0.8
+    },
+    "swatch_pt": 6.0,
+    "legend_indent_pt": 5.0,
+    "line_clearance_pt": 1.5,
+    "spine_offset_pt": 4,
+    "bbox_inches_tight": false
+  },
+  "inputs": [
+    {
+      "path": "results\\tables\\archaellins_FlaH_tandem_chemotaxis.csv",
+      "sha256": "bceb964cc3d29dea3627dc2eb6f992a7b20fb9147a3ed10d21cd1444802115f4",
+      "bytes": 2809417,
+      "lines": 4997
+    },
+    {
+      "path": "data\\interim\\archaellin_records_all.tsv",
+      "sha256": "28da58378f5493fec087bc838964829aa3e9432d1abdba5cc76066956b3ce154",
+      "bytes": 3737415,
+      "lines": 6944
+    },
+    {
+      "path": "results\\manifests\\11_archaellin_motility_table.json",
+      "sha256": "8dee0bd593b768555f3534c9ba939c5a369c292aa75d2d887cb965bf55ebc2f5",
+      "bytes": 6037
+    },
+    {
+      "path": "data\\interim\\seeds\\pi_alignment.seed_info.json",
+      "sha256": "c49810eb598ad485334a61e3b62a52406d82c69ad0db1e792f8ee4943fb9fa2f",
+      "bytes": 4504
+    },
+    {
+      "path": "results\\tables\\tree_leaf_annotations.csv",
+      "sha256": "5e9a19c834ea4a29e3fc815a8350fef357ba5b7fa5d2d58bf5f1d48c4c0390cf",
+      "bytes": 4482495,
+      "lines": 6944
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results\\figures\\SuppFig_archaellin_length_histogram.svg",
+      "sha256": "2d348cb882de40aac6cff14331c89ac4f119b405fe12ff33d2a75a2d05ce0b8e",
+      "bytes": 43338
+    },
+    {
+      "path": "results\\figures\\SuppFig_archaellin_length_histogram.png",
+      "sha256": "bf8820c5e0fc8c881ade88ecbe7d56897f0624f3712b1c0860edc644810b2920",
+      "bytes": 236098
+    },
+    {
+      "path": "results\\figures\\SuppFig_archaellin_length_histogram_legend.txt",
+      "sha256": "b146933e4d7103dd8dcab13726dcbc429fb6d51b84981847de5125bf22ec6ee3",
+      "bytes": 3131,
+      "lines": 17
+    }
+  ],
+  "stats": {
+    "cut": 280,
+    "motility": {
+      "n": 4996,
+      "median": 209.0,
+      "min": 37,
+      "max": 742,
+      "q25": 195.0,
+      "q75": 229.0,
+      "n_long": 432,
+      "pct_long": 8.646917534027223
+    },
+    "no_feature": {
+      "n": 450,
+      "median": 207.0,
+      "min": 56,
+      "max": 517,
+      "q25": 198.25,
+      "q75": 231.0,
+      "n_long": 59,
+      "pct_long": 13.11111111111111
+    },
+    "not_assessable": {
+      "n": 1497,
+      "median": 207.0,
+      "min": 37,
+      "max": 678,
+      "q25": 192.0,
+      "q75": 234.0,
+      "n_long": 228,
+      "pct_long": 15.230460921843687
+    },
+    "all": {
+      "n": 6943,
+      "median": 208.0,
+      "min": 37,
+      "max": 742,
+      "q25": 195.0,
+      "q75": 230.0,
+      "n_long": 719,
+      "pct_long": 10.355753996831341
+    },
+    "no_criterion_by_window_status": {
+      "contig ends inside window": 1077,
+      "no genomic location": 420,
+      "full window": 450
+    },
+    "leaf_table_class_counts": {
+      "motility": {
+        "n": 4996,
+        "n_long": 432
+      },
+      "no_feature": {
+        "n": 450,
+        "n_long": 59
+      },
+      "not_assessable": {
+        "n": 1497,
+        "n_long": 228
+      }
+    },
+    "step11_manifest_series_totals": {
+      "motility": 4996,
+      "no_feature": 450,
+      "not_assessable": 1497
+    },
+    "no_annotated_gene_in_window": {
+      "n": 2,
+      "record_ids": [
+        "UPI003A51CD0A",
+        "WP_014011589.1"
+      ],
+      "note": "genomic location found but no annotated gene within the window: 'full window examined' is nominal (in no_feature)"
+    },
+    "bins": {
+      "edges_aa": [
+        30,
+        750
+      ],
+      "n_bins": 72,
+      "max_column_total": 1442
+    },
+    "stack_gap": {
+      "gap_counts_equivalent": 3.48,
+      "bins_with_2plus_series": 46,
+      "boundaries": 78,
+      "boundaries_touching_no_gap": 14,
+      "gaps_cut_from_upper_segment": 33,
+      "gaps_cut_from_lower_segment": 31
+    },
+    "layout_boxes_checked": 16,
+    "checks_passed": [
+      "records == expected_n_leaves",
+      "motility subset == motility CSV (IDs, lengths)",
+      "no-criterion records split into exactly two series (window_status and criteria_combination agree)",
+      "series totals == step-11 manifest",
+      "per-bin sum of the three series == all",
+      "n >= 280 from bins == from lengths",
+      "n >= 280: three series add up to all",
+      "series (n, n >= cut) == lib.tree_helpers.motility_class on the step-09 leaf table",
+      "no text/bar/reference-line/gridline overlap"
+    ],
+    "svg_width_pt": 595.275591,
+    "svg_height_pt": 283.464567,
+    "png_width_px": 4961,
+    "png_height_px": 2362,
+    "svg_text_elements": 29,
+    "expected_width_pt": 595.3,
+    "expected_height_pt": 283.5,
+    "expected_png_width_px": 4961
+  },
+  "notes": [
+    "USER 2026-11-29: 'in the length histogram plot, I want to add the non filter passing as stacked bar (different color for the stacked)'",
+    "USER 2026-11-29: 'I want the stacked bar to differentiae 3 conditions, at least one motility filter, positive no motility feature and not assesable' -> three series: >= 1 criterion / no motility feature (full window examined) / not assessable.",
+    "USER 2026-12-06 (main unrooted tree): '... length >=280aa colored by criteria (this will require changing the colors also in the length histogram)' -> series colours from lib.tree_helpers.MOTILITY_CLASS_COLOURS, shared with step 14f."
+  ]
+}

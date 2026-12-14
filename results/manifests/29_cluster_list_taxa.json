@@ -1,0 +1,1497 @@
+{
+  "step": "29_cluster_list_taxa",
+  "run_utc": "2026-12-06T10:36:02+00:00",
+  "python": "3.11.3",
+  "params": {
+    "input": "input/archellins_280plus_table_filtered.xlsx",
+    "sheet": "Sheet1",
+    "sha256_of_bytes_read": {
+      "input/archellins_280plus_table_filtered.xlsx": "f5cfe24d5eff885f9c1bac243a5930fe66d246ae3c992eacbbde3d4dcfe50544",
+      "results/tables/tree_leaf_annotations.csv": "5e9a19c834ea4a29e3fc815a8350fef357ba5b7fa5d2d58bf5f1d48c4c0390cf",
+      "results/tables/structural_cluster_members_on_trees.csv": "c1caa9a60c064fcdcdab99bf6c5993b86355a2ff82baaeb669cec072c37cffeb",
+      "results/tree/archaellin/leaf_map.tsv": "77e54011661218f19b7a686492e59589d42e09dc6714edaa323f32615db9aad1",
+      "results/tree/archaellin/dedup_map.tsv": "67e65d9f89ca634bf7e74340c227fd73e524b0204883be7fdbb6e5b45a8729cb",
+      "data/interim/hits.tsv": "95726268907b8e379452191d3016390dee9a896c1fe0d098b407fb0551005407",
+      "data/raw/uniparc_archaea/snapshot.json": "0d4833000118a03bc97a7bbda805df623d63ebe093da65a2cc53417a4cd69ed2",
+      "results/tables/archaellins_FlaH_tandem_chemotaxis.csv": "bceb964cc3d29dea3627dc2eb6f992a7b20fb9147a3ed10d21cd1444802115f4",
+      "data/interim/archaellin_records_all.tsv": "28da58378f5493fec087bc838964829aa3e9432d1abdba5cc76066956b3ce154",
+      "results/annotation/genomic_context.tsv": "851a85319e6f06b2731f14c366dc03946185da7a51072d246a351ca6b9f71079",
+      "data/interim/tree_set_archaellin.fasta": "2ca83beeef8a57e25bae00ebe6db57f6dd534e906fa22afd18584d9faa46181b",
+      "results/tables/cut_domains_id_map.csv": "470218b247063e1859fc19677c3e035a659788d91d982eb0b2c2b3dff6b0ba20",
+      "data/raw/uniparc_archaea/parts/len_000271_000294.fasta.gz": "fb460b45771b3ae9a977734472592599f0e34850ec9398f0c505fd2633c11cb1",
+      "data/raw/uniparc_archaea/parts/len_000295_000319.fasta.gz": "b98595073b5438f31dbfa27352bce352a462c3f962d0a195c22d7c4f863075bf",
+      "data/raw/uniparc_archaea/parts/len_000320_000343.fasta.gz": "3f4f01310ab102546d3fc04dc850f70d8e7c4cce5d4d618554df41c97d4651ce"
+    },
+    "taxid_priority": [
+      "lab_table",
+      "pipeline_leaf_ncbi_protein",
+      "pipeline_leaf_ncbi_protein_via_identical_accession",
+      "uniparc_xrefs",
+      "uniparc_xrefs_lca",
+      "genome_provenance"
+    ],
+    "taxid_sources": {
+      "lab_table": "the input's taxid column",
+      "pipeline_leaf_ncbi_protein": "tree_leaf_annotations.csv taxid of a leaf with id_source ncbi_snapshot (step 03b: NCBI esummary, GenPept fallback); _via_identical_accession when the row's ID is another ID of the same sequence",
+      "uniparc_xrefs": "organism taxids of the active cross-references of the UniParc entry (leaf id_source uniparc); several taxids -> lowest common ancestor (uniparc_xrefs_lca)",
+      "genome_provenance": "guard: the step stops if a row has no taxid from the sources above"
+    },
+    "uniparc_xref_request": {
+      "url": "https://rest.uniprot.org/uniparc/<UPI>/databases",
+      "params": {
+        "format": "json",
+        "size": 500
+      },
+      "cache_order": [
+        "data/raw/uniprot (step 03b)",
+        "data/raw/uniprot_cut_domains (step 15)",
+        "live via lib.common.uniprot_get"
+      ],
+      "not_used": "data/raw/uniparc_archaea (FASTA headers: ID and status only)"
+    },
+    "ncbi_taxonomy": {
+      "service": "NCBI Taxonomy, E-utilities efetch db=taxonomy retmode=xml (lib.common.eutils)",
+      "version": "NCBI Taxonomy has no release number; the records are dated by their first retrieval (logs/api_calls.jsonl) and their own UpdateDate",
+      "records_used": 190,
+      "first_retrieval_utc_of_batches_used": {
+        "min": "2026-11-30T11:43:46+00:00",
+        "max": "2026-12-02T06:48:53+00:00",
+        "dates": [
+          "2026-11-30",
+          "2026-12-02"
+        ]
+      },
+      "record_update_date_max": "2026/07/23 10:30:42",
+      "record_update_date_min": "2005/01/19 15:15:00"
+    },
+    "rank_columns": {
+      "ncbi_superkingdom": "NCBI 'domain' (2025 name) or 'superkingdom'",
+      "others": "NCBI ranked nodes of LineageEx plus the taxon itself; no rank / clade / cellular root skipped"
+    },
+    "species_placeholder_rule": "ncbi_species empty when NCBI's species-rank name has no genus in the lineage or matches /\\bsp\\.(\\s|$)|\\barchaeon\\b|\\bbacterium\\b|^uncultured\\b/i",
+    "row_to_leaf": "row ID unversioned, case-insensitive = leaf_id / protein_acc / upi / ncbi_protein_acc_mapped of tree_leaf_annotations.csv; fallbacks: member table, dedup_map",
+    "output_format": "CSV, UTF-8 with BOM, CRLF (lib.common.write_csv)",
+    "completed_table": {
+      "output": "results/tables/archaellins_280plus_filtered_completed.csv",
+      "request": "USER 2026-12-06, option A: the lab's table with its empty cells filled from the pipeline",
+      "fill_columns": [
+        "length_aa",
+        "organism",
+        "taxid",
+        "kingdom",
+        "phylum",
+        "niche",
+        "nuc_acc",
+        "criteria_met",
+        "flaI_walkerA_exact",
+        "accessory_operon_genes",
+        "tandem_cluster_size",
+        "che_closest_gene"
+      ],
+      "not_filled": [
+        "isoelectric_Point",
+        "acidic_AA_Percent"
+      ],
+      "sources": {
+        "length_aa": "length of the tree-leaf sequence (data/interim/tree_set_archaellin.fasta)",
+        "organism, taxid, niche": "tree_leaf_annotations.csv of the row's tree leaf",
+        "kingdom, phylum": "this step's NCBI lineage of taxid_used",
+        "nuc_acc": "results/annotation/genomic_context.tsv (step 05), row of the step-11 annotation accession",
+        "criteria_met and motility columns": "step 11: results/tables/archaellins_FlaH_tandem_chemotaxis.csv if the record is listed, else data/interim/archaellin_records_all.tsv (every record); criteria_met 'none' when no criterion is met"
+      },
+      "row_to_step11_record": "tree leaf of the row = step-11 record_id / archaellin_tree_leaf, version-insensitive",
+      "criteria_note": {
+        "full window": "full window examined, none found",
+        "contig ends inside window": "contig ends inside window",
+        "no genomic location": "no genomic location (not assessable)"
+      },
+      "lab_cells": "kept unchanged (text exactly; decimals written as Python repr, as in the taxa table)",
+      "offline": true,
+      "uniparc_lookup": false
+    },
+    "taxonomy_batch_log_cutoff_utc": "2026-12-02T07:11:33+00:00",
+    "taxonomy_batch_log_cutoff_reason": "replay the NCBI Taxonomy batches of this step's 2026-12-02 run; later steps logged overlapping batches that cached_id_batches would prefer (same lineages, later retrieval date)"
+  },
+  "inputs": [
+    {
+      "path": "input\\archellins_280plus_table_filtered.xlsx",
+      "sha256": "f5cfe24d5eff885f9c1bac243a5930fe66d246ae3c992eacbbde3d4dcfe50544",
+      "bytes": 49671
+    },
+    {
+      "path": "results\\tables\\tree_leaf_annotations.csv",
+      "sha256": "5e9a19c834ea4a29e3fc815a8350fef357ba5b7fa5d2d58bf5f1d48c4c0390cf",
+      "bytes": 4482495,
+      "lines": 6944
+    },
+    {
+      "path": "results\\tables\\structural_cluster_members_on_trees.csv",
+      "sha256": "c1caa9a60c064fcdcdab99bf6c5993b86355a2ff82baaeb669cec072c37cffeb",
+      "bytes": 62017,
+      "lines": 431
+    },
+    {
+      "path": "results\\tree\\archaellin\\leaf_map.tsv",
+      "sha256": "77e54011661218f19b7a686492e59589d42e09dc6714edaa323f32615db9aad1",
+      "bytes": 651042,
+      "lines": 6944
+    },
+    {
+      "path": "results\\tree\\archaellin\\dedup_map.tsv",
+      "sha256": "67e65d9f89ca634bf7e74340c227fd73e524b0204883be7fdbb6e5b45a8729cb",
+      "bytes": 50,
+      "lines": 1
+    },
+    {
+      "path": "data\\interim\\hits.tsv",
+      "sha256": "95726268907b8e379452191d3016390dee9a896c1fe0d098b407fb0551005407",
+      "bytes": 1810059,
+      "lines": 7172
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\snapshot.json",
+      "sha256": "0d4833000118a03bc97a7bbda805df623d63ebe093da65a2cc53417a4cd69ed2",
+      "bytes": 4447
+    },
+    {
+      "path": "results\\tables\\archaellins_FlaH_tandem_chemotaxis.csv",
+      "sha256": "bceb964cc3d29dea3627dc2eb6f992a7b20fb9147a3ed10d21cd1444802115f4",
+      "bytes": 2809417,
+      "lines": 4997
+    },
+    {
+      "path": "data\\interim\\archaellin_records_all.tsv",
+      "sha256": "28da58378f5493fec087bc838964829aa3e9432d1abdba5cc76066956b3ce154",
+      "bytes": 3737415,
+      "lines": 6944
+    },
+    {
+      "path": "results\\annotation\\genomic_context.tsv",
+      "sha256": "851a85319e6f06b2731f14c366dc03946185da7a51072d246a351ca6b9f71079",
+      "bytes": 4920792,
+      "lines": 6869
+    },
+    {
+      "path": "data\\interim\\tree_set_archaellin.fasta",
+      "sha256": "2ca83beeef8a57e25bae00ebe6db57f6dd534e906fa22afd18584d9faa46181b",
+      "bytes": 1641363,
+      "n_sequences": 6943
+    },
+    {
+      "path": "results\\tables\\cut_domains_id_map.csv",
+      "sha256": "470218b247063e1859fc19677c3e035a659788d91d982eb0b2c2b3dff6b0ba20",
+      "bytes": 141971,
+      "lines": 370
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results\\tables\\archaellins_280plus_filtered_taxa.csv",
+      "sha256": "6e7e77da7ee03087f864dddaf2d6dc80480374490fd375c4dc86cbb14689d142",
+      "bytes": 322704,
+      "lines": 431
+    },
+    {
+      "path": "results\\tables\\archaellins_280plus_filtered_completed.csv",
+      "sha256": "24a29e5f9a4bb3c40f1d6f59dd012f12e81eaf43d4d717759814c1590ceb88d1",
+      "bytes": 258354,
+      "lines": 431
+    }
+  ],
+  "stats": {
+    "rows": 430,
+    "rows_lab_taxa_missing": 110,
+    "rows_lab_taxa_missing_with_lab_taxid": 1,
+    "taxid_source": {
+      "lab_table": 321,
+      "pipeline_leaf_ncbi_protein": 5,
+      "pipeline_leaf_ncbi_protein_via_identical_accession": 21,
+      "uniparc_xrefs": 82,
+      "uniparc_xrefs_lca": 1,
+      "genome_provenance": 0
+    },
+    "taxid_source_lab_taxa_missing": {
+      "lab_table": 1,
+      "pipeline_leaf_ncbi_protein": 5,
+      "pipeline_leaf_ncbi_protein_via_identical_accession": 21,
+      "uniparc_xrefs": 82,
+      "uniparc_xrefs_lca": 1,
+      "genome_provenance": 0
+    },
+    "filled_by_rank_lab_taxa_missing": {
+      "superkingdom": 110,
+      "kingdom": 108,
+      "phylum": 108,
+      "class": 65,
+      "order": 54,
+      "family": 44,
+      "genus": 38,
+      "species": 20
+    },
+    "filled_by_rank_all_rows": {
+      "superkingdom": 430,
+      "kingdom": 428,
+      "phylum": 428,
+      "class": 334,
+      "order": 314,
+      "family": 281,
+      "genus": 254,
+      "species": 177
+    },
+    "lowest_rank_resolved_lab_taxa_missing": {
+      "superkingdom": 2,
+      "class": 11,
+      "phylum": 40,
+      "genus": 18,
+      "species": 20,
+      "order": 10,
+      "family": 9
+    },
+    "lowest_rank_resolved_all_rows": {
+      "species": 177,
+      "family": 35,
+      "genus": 77,
+      "phylum": 89,
+      "class": 20,
+      "order": 30,
+      "superkingdom": 2
+    },
+    "kingdom_lab_taxa_missing": {
+      "(none)": 2,
+      "Methanobacteriati": 70,
+      "Nanobdellati": 35,
+      "Thermoproteati": 3
+    },
+    "phylum_lab_taxa_missing": {
+      "(none)": 2,
+      "Thermoplasmatota": 21,
+      "Methanobacteriota": 49,
+      "Candidatus Woesearchaeota": 15,
+      "Nanobdellota": 20,
+      "Thermoproteota": 3
+    },
+    "species_placeholder_rows": 252,
+    "rows_without_kingdom": [
+      {
+        "excel_row": 257,
+        "upi": "UPI003B499E32",
+        "tree_leaf": "UPI003B499E32",
+        "taxid_used": "1906665",
+        "taxid_source": "lab_table",
+        "ncbi_organism": "archaeon",
+        "ncbi_lineage": "cellular organisms; Archaea; unclassified Archaea; archaeon",
+        "lowest_rank_resolved": "superkingdom",
+        "why": "NCBI Taxonomy classifies taxid 1906665 (archaeon) only to superkingdom Archaea (lineage: cellular organisms; Archaea; unclassified Archaea); the other sources give the same taxon or none deeper",
+        "lab_taxa_missing": "yes"
+      },
+      {
+        "excel_row": 408,
+        "upi": "UPI0003C5030B",
+        "tree_leaf": "ESS09754.1",
+        "taxid_used": "1412873",
+        "taxid_source": "pipeline_leaf_ncbi_protein_via_identical_accession",
+        "ncbi_organism": "uncultured archaeon A07HN63",
+        "ncbi_lineage": "cellular organisms; Archaea; environmental samples; uncultured archaeon A07HN63",
+        "lowest_rank_resolved": "superkingdom",
+        "why": "NCBI Taxonomy classifies taxid 1412873 (uncultured archaeon A07HN63) only to superkingdom Archaea (lineage: cellular organisms; Archaea; environmental samples); the other sources give the same taxon or none deeper",
+        "lab_taxa_missing": "yes"
+      }
+    ],
+    "rows_without_phylum": [
+      "UPI003B499E32",
+      "UPI0003C5030B"
+    ],
+    "lca_rows": [
+      {
+        "upi": "UPI003A2D60AE",
+        "xref_taxids": [
+          "2163009",
+          "2670411"
+        ],
+        "lca": "133814",
+        "lca_name": "Candidatus Poseidoniales",
+        "lca_rank": "order",
+        "tree_leaf_taxid": "2670411"
+      }
+    ],
+    "checks": {
+      "row_to_leaf": {
+        "passed": true,
+        "rows": 430,
+        "basis": {
+          "tree_leaf_annotations upi": 230,
+          "tree_leaf_annotations leaf_id/protein_acc/upi": 194,
+          "tree_leaf_annotations leaf_id/ncbi_protein_acc_mapped/protein_acc": 6
+        },
+        "also_in_member_table_same_leaf": 430,
+        "distinct_leaves": 430
+      },
+      "original_cells_unchanged": {
+        "passed": true,
+        "rows": 430,
+        "columns": 17,
+        "cells_compared": 7310,
+        "rule": "text exactly; integers as text and value; decimals by value (Python shortest repr); empty = empty"
+      },
+      "each_filled_rank_has_source": {
+        "passed": true,
+        "filled_rank_cells": 2646,
+        "rule": "every rank value = the rank re-derived from the NCBI Taxonomy record of taxid_used; taxid_used, taxid_source and taxonomy_source non-empty for every row with a rank"
+      },
+      "lab_kingdom_phylum_vs_ncbi": {
+        "rows_compared": 320,
+        "kingdom_compared": 320,
+        "phylum_compared": 320,
+        "agree": 320,
+        "disagree": 0,
+        "disagreements": []
+      },
+      "cross_checks": {
+        "lab_taxid_vs_tree_leaf_taxid": {
+          "same": 321,
+          "no lab taxid": 109
+        },
+        "lab_organism_vs_ncbi_name_of_lab_taxid": {
+          "compared": 321,
+          "differ": 0,
+          "rows": []
+        },
+        "ncbi_kingdom_phylum_vs_tree_leaf_table": {
+          "same": 430,
+          "rows": []
+        },
+        "taxid_used_vs_tree_leaf_taxid": {
+          "same": 429,
+          "differs": 1
+        },
+        "uniparc_archaeal_xref_taxids_vs_hits_tsv": {
+          "equal": 194
+        },
+        "uniparc_rows_with_non_archaeal_xrefs": [],
+        "uniparc_xref_lists_maybe_truncated": [],
+        "taxonomy_batch_lineage_conflicts": []
+      }
+    },
+    "completed_table": {
+      "output": "results/tables/archaellins_280plus_filtered_completed.csv",
+      "rows": 430,
+      "lab_rows_filled_by_lab": 321,
+      "lab_cells_kept_unchanged": 4762,
+      "cells_filled": 928,
+      "fills_per_column": {
+        "length_aa": 109,
+        "organism": 109,
+        "taxid": 109,
+        "kingdom": 108,
+        "phylum": 108,
+        "niche": 109,
+        "nuc_acc": 77,
+        "criteria_met": 109,
+        "flaI_walkerA_exact": 1,
+        "accessory_operon_genes": 11,
+        "tandem_cluster_size": 77,
+        "che_closest_gene": 1
+      },
+      "rows_with_fills": 109,
+      "criteria_note": {
+        "(meets >= 1 criterion)": 322,
+        "contig ends inside window": 64,
+        "no genomic location (not assessable)": 32,
+        "full window examined, none found": 12
+      },
+      "rows_meeting_no_criterion_by_window_status": {
+        "contig ends inside window": 64,
+        "no genomic location": 32,
+        "full window": 12
+      },
+      "rows_lab_empty_by_reason": {
+        "meets no criterion (not in the step-11 table)": 108,
+        "in the step-11 table but the lab's upi join missed it": 1,
+        "lab_filled": 321
+      },
+      "lab_join_issues": [
+        {
+          "excel_row": 394,
+          "upi": "WP_518340066",
+          "issue": "no UniParc ID; step-11 row keyed WP_518340066.1"
+        }
+      ],
+      "lab_filled_rows_whose_step11_row_has_no_matching_upi": [
+        {
+          "excel_row": 7,
+          "upi": "BHU16904",
+          "step11_record": "BHU16904.1",
+          "step11_upi": ""
+        }
+      ],
+      "id_fix": {
+        "(unchanged)": 424,
+        "no UniParc ID; accession kept in protein_accession": 6
+      },
+      "id_lookup": [
+        {
+          "excel_row": 7,
+          "original_id": "BHU16904",
+          "tree_leaf": "BHU16904.1",
+          "upi": "",
+          "trail": [
+            "tree leaf BHU16904.1 has no UniParc ID (tree_leaf_annotations.csv)",
+            "step 15 ID map (results/tables/cut_domains_id_map.csv): status no_uniparc_entry (UniParc search dbid:BHU16904 found no entry with this cross-reference)"
+          ]
+        },
+        {
+          "excel_row": 364,
+          "original_id": "WP_496641157",
+          "tree_leaf": "WP_496641157.1",
+          "upi": "",
+          "trail": [
+            "tree leaf WP_496641157.1 has no UniParc ID (tree_leaf_annotations.csv)",
+            "no identical sequence in the UniParc snapshot (Archaea, release 2026_03)",
+            "UniParc search dbid:WP_496641157 not run (no network in this run; run with --uniparc-lookup)"
+          ],
+          "live_search_run": false
+        },
+        {
+          "excel_row": 394,
+          "original_id": "WP_518340066",
+          "tree_leaf": "WP_518340066.1",
+          "upi": "",
+          "trail": [
+            "tree leaf WP_518340066.1 has no UniParc ID (tree_leaf_annotations.csv)",
+            "no identical sequence in the UniParc snapshot (Archaea, release 2026_03)",
+            "UniParc search dbid:WP_518340066 not run (no network in this run; run with --uniparc-lookup)"
+          ],
+          "live_search_run": false
+        },
+        {
+          "excel_row": 396,
+          "original_id": "WP_505377257",
+          "tree_leaf": "WP_505377257.1",
+          "upi": "",
+          "trail": [
+            "tree leaf WP_505377257.1 has no UniParc ID (tree_leaf_annotations.csv)",
+            "no identical sequence in the UniParc snapshot (Archaea, release 2026_03)",
+            "UniParc search dbid:WP_505377257 not run (no network in this run; run with --uniparc-lookup)"
+          ],
+          "live_search_run": false
+        },
+        {
+          "excel_row": 427,
+          "original_id": "WP_498174025",
+          "tree_leaf": "WP_498174025.1",
+          "upi": "",
+          "trail": [
+            "tree leaf WP_498174025.1 has no UniParc ID (tree_leaf_annotations.csv)",
+            "no identical sequence in the UniParc snapshot (Archaea, release 2026_03)",
+            "UniParc search dbid:WP_498174025 not run (no network in this run; run with --uniparc-lookup)"
+          ],
+          "live_search_run": false
+        },
+        {
+          "excel_row": 429,
+          "original_id": "WP_510979341",
+          "tree_leaf": "WP_510979341.1",
+          "upi": "",
+          "trail": [
+            "tree leaf WP_510979341.1 has no UniParc ID (tree_leaf_annotations.csv)",
+            "no identical sequence in the UniParc snapshot (Archaea, release 2026_03)",
+            "UniParc search dbid:WP_510979341 not run (no network in this run; run with --uniparc-lookup)"
+          ],
+          "live_search_run": false
+        }
+      ],
+      "live_requests_allowed_urls": [],
+      "still_empty_cells": {
+        "kingdom": 2,
+        "phylum": 2,
+        "isoelectric_Point": 109,
+        "acidic_AA_Percent": 109,
+        "nuc_acc": 32
+      },
+      "still_empty_rows": [
+        {
+          "excel_row": 257,
+          "upi": "UPI003B499E32",
+          "note": "kingdom: NCBI Taxonomy classifies taxid 1906665 (archaeon) only to Archaea (lineage: cellular organisms; Archaea; unclassified Archaea; archaeon); phylum: NCBI Taxonomy classifies taxid 1906665 (archaeon) only to Archaea (lineage: cellular organisms; Archaea; unclassified Archaea; archaeon)"
+        },
+        {
+          "excel_row": 325,
+          "upi": "UPI0026CC1AD7",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no row'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 326,
+          "upi": "UPI0026CDE69E",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no row'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 329,
+          "upi": "UPI003524459B",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no_cds_location'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 330,
+          "upi": "UPI0020CFD583",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no row'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 331,
+          "upi": "UPI0027DF5CDF",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no_cds_location'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 332,
+          "upi": "UPI0026A0D6DC",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no row'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 334,
+          "upi": "UPI0031833795",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no_cds_location'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 335,
+          "upi": "UPI00269F8E55",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no row'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 336,
+          "upi": "UPI00037C6FD9",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no row'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 337,
+          "upi": "UPI00111BE59A",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no row'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 338,
+          "upi": "UPI0026862547",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no row'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 339,
+          "upi": "UPI00356200FF",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no_cds_location'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 340,
+          "upi": "UPI0021014BF2",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no row'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 342,
+          "upi": "UPI0026992217",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no row'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 346,
+          "upi": "UPI00029A2FE8",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no row'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 347,
+          "upi": "UPI0009F84009",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no row'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 348,
+          "upi": "UPI000AC2E603",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no row'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 349,
+          "upi": "UPI0009EE641E",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no row'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 355,
+          "upi": "UPI00300EBE55",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no_cds_location'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 356,
+          "upi": "UPI0026C12609",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no row'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 358,
+          "upi": "UPI00268BDDE5",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no row'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 359,
+          "upi": "UPI0026CE19F0",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no row'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 360,
+          "upi": "UPI002101674C",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no row'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 363,
+          "upi": "UPI003EB817D9",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no_cds_location'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 364,
+          "upi": "WP_496641157",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no_cds_location'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 378,
+          "upi": "UPI002814AE4D",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no_cds_location'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 379,
+          "upi": "UPI0026D95024",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no row'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 385,
+          "upi": "UPI0017ABCE21",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no_cds_location'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 396,
+          "upi": "WP_505377257",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no_cds_location'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 397,
+          "upi": "UPI0025A42AF4",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no_cds_location'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 408,
+          "upi": "UPI0003C5030B",
+          "note": "kingdom: NCBI Taxonomy classifies taxid 1412873 (uncultured archaeon A07HN63) only to Archaea (lineage: cellular organisms; Archaea; environmental samples; uncultured archaeon A07HN63); phylum: NCBI Taxonomy classifies taxid 1412873 (uncultured archaeon A07HN63) only to Archaea (lineage: cellular organisms; Archaea; environmental samples; uncultured archaeon A07HN63); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 427,
+          "upi": "WP_498174025",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no_cds_location'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        },
+        {
+          "excel_row": 429,
+          "upi": "WP_510979341",
+          "note": "nuc_acc: no genomic location (step 05 ipg_status 'no_cds_location'); isoelectric_Point: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest); acidic_AA_Percent: not filled (the lab computed it on a CUT-domain segment; this protein has no CUT-domain range in the pipeline, and the lab's values are not reproduced exactly for every row that has one; see the step-29 manifest)"
+        }
+      ],
+      "cross_check_lab_filled_rows": {
+        "rule": "for the rows the lab filled (criteria_met not empty), every non-empty lab cell of the fill columns vs the pipeline value from the same source as the fills (numbers by value, flaI_walkerA_exact True/False = 1/0, text exactly)",
+        "per_column": {
+          "length_aa": {
+            "agree": 321
+          },
+          "organism": {
+            "agree": 321
+          },
+          "taxid": {
+            "agree": 321
+          },
+          "kingdom": {
+            "agree": 320
+          },
+          "phylum": {
+            "agree": 320
+          },
+          "niche": {
+            "agree": 321
+          },
+          "nuc_acc": {
+            "agree": 321
+          },
+          "criteria_met": {
+            "agree": 321
+          },
+          "flaI_walkerA_exact": {
+            "agree": 223
+          },
+          "accessory_operon_genes": {
+            "agree": 242
+          },
+          "tandem_cluster_size": {
+            "agree": 319,
+            "differ": 2
+          },
+          "che_closest_gene": {
+            "agree": 128
+          }
+        },
+        "mismatches": {
+          "tandem_cluster_size": [
+            {
+              "excel_row": 54,
+              "upi": "UPI0013EC05A1",
+              "lab": 5,
+              "pipeline": "4"
+            },
+            {
+              "excel_row": 261,
+              "upi": "UPI0013ED2EAD",
+              "lab": 5,
+              "pipeline": "4"
+            }
+          ]
+        },
+        "lab_empty_but_pipeline_value_filled": {}
+      },
+      "step11_csv_vs_records_all": {
+        "rows_compared": 4996,
+        "differ": 0
+      },
+      "step11_csv_vs_fill_sources_kingdom_phylum_niche": {
+        "kingdom": {
+          "same": 322,
+          "rows": []
+        },
+        "phylum": {
+          "same": 322,
+          "rows": []
+        },
+        "niche": {
+          "same": 322,
+          "rows": []
+        }
+      },
+      "isoelectric_point_acidic_percent": {
+        "filled": false,
+        "finding": "the lab's values follow Biopython IsoelectricPoint(seq).pi() (equal as float32) and 100*(D+E)/length of a protein segment: for most rows the CUT-domain range of step 15's cut_domains_id_map.csv (domain_start..domain_end); full-length values do not match in general",
+        "full_length_check": {
+          "full_length_pI_differs": 187,
+          "full_length_pI_equal": 134
+        },
+        "cut_domain_reproduction_lab_filled_rows": {
+          "reproduced": 244,
+          "no single CUT-domain range in step 15's map": 8,
+          "differs": 69
+        },
+        "cut_domain_not_reproduced": [
+          {
+            "excel_row": 91,
+            "upi": "UPI002B011195",
+            "domain": "132-335",
+            "lab_pI": 4.680372810363769,
+            "pI": 4.578119,
+            "lab_acidic": 8.333333333333332,
+            "acidic": 11.764706
+          },
+          {
+            "excel_row": 92,
+            "upi": "UPI00442009AE",
+            "domain": "124-339",
+            "lab_pI": 4.372817039489747,
+            "pI": 4.347524,
+            "lab_acidic": 10.64814814814815,
+            "acidic": 13.425926
+          },
+          {
+            "excel_row": 93,
+            "upi": "UPI002B021BF8",
+            "domain": "128-336",
+            "lab_pI": 4.236176109313964,
+            "pI": 4.264198,
+            "lab_acidic": 10.04784688995215,
+            "acidic": 13.397129
+          },
+          {
+            "excel_row": 94,
+            "upi": "UPI001E10E890",
+            "domain": "121-334",
+            "lab_pI": 4.308191108703614,
+            "pI": 4.253,
+            "lab_acidic": 9.345794392523365,
+            "acidic": 12.616822
+          },
+          {
+            "excel_row": 95,
+            "upi": "UPI0012113CF8",
+            "domain": "158-329",
+            "lab_pI": 4.343601799011232,
+            "pI": 4.474559,
+            "lab_acidic": 8.720930232558139,
+            "acidic": 12.209302
+          },
+          {
+            "excel_row": 96,
+            "upi": "UPI00423E93AB",
+            "domain": "74-357",
+            "lab_pI": 4.050028419494629,
+            "pI": 4.144495,
+            "lab_acidic": 8.80281690140845,
+            "acidic": 13.732394
+          },
+          {
+            "excel_row": 97,
+            "upi": "UPI0012238BBF",
+            "domain": "125-298",
+            "lab_pI": 4.050028419494629,
+            "pI": 4.050028,
+            "lab_acidic": 14.36781609195402,
+            "acidic": 17.816092
+          },
+          {
+            "excel_row": 98,
+            "upi": "UPI002B0086A1",
+            "domain": "124-298",
+            "lab_pI": 4.050028419494629,
+            "pI": 4.056281,
+            "lab_acidic": 13.71428571428572,
+            "acidic": 17.142857
+          },
+          {
+            "excel_row": 99,
+            "upi": "UPI002B038BCF",
+            "domain": "124-302",
+            "lab_pI": 4.067193794250489,
+            "pI": 4.118349,
+            "lab_acidic": 12.84916201117318,
+            "acidic": 16.759777
+          },
+          {
+            "excel_row": 100,
+            "upi": "UPI0043EF4BF8",
+            "domain": "74-298",
+            "lab_pI": 4.050028419494629,
+            "pI": 4.050028,
+            "lab_acidic": 10.66666666666667,
+            "acidic": 16.888889
+          },
+          {
+            "excel_row": 101,
+            "upi": "UPI00440603B5",
+            "domain": "71-320",
+            "lab_pI": 4.311771965026856,
+            "pI": 4.379069,
+            "lab_acidic": 9.2,
+            "acidic": 13.2
+          },
+          {
+            "excel_row": 102,
+            "upi": "UPI00121AB4D8",
+            "domain": "125-271",
+            "lab_pI": 4.203095817565917,
+            "pI": 4.174563,
+            "lab_acidic": 13.60544217687075,
+            "acidic": 18.367347
+          },
+          {
+            "excel_row": 103,
+            "upi": "UPI002B03D5C7",
+            "domain": "71-269",
+            "lab_pI": 4.186441993713379,
+            "pI": 4.259821,
+            "lab_acidic": 10.55276381909548,
+            "acidic": 16.080402
+          },
+          {
+            "excel_row": 104,
+            "upi": "UPI0044218211",
+            "domain": "126-268",
+            "lab_pI": 4.394643211364747,
+            "pI": 4.353719,
+            "lab_acidic": 10.48951048951049,
+            "acidic": 14.685315
+          },
+          {
+            "excel_row": 106,
+            "upi": "UPI00423E8833",
+            "domain": "71-269",
+            "lab_pI": 4.234357261657714,
+            "pI": 4.149099,
+            "lab_acidic": 9.045226130653267,
+            "acidic": 16.080402
+          },
+          {
+            "excel_row": 133,
+            "upi": "UPI0002B0E257",
+            "domain": "72-453",
+            "lab_pI": 4.050028419494629,
+            "pI": 4.050028,
+            "lab_acidic": 11.51832460732984,
+            "acidic": 15.968586
+          },
+          {
+            "excel_row": 137,
+            "upi": "UPI00143202B3",
+            "domain": "118-307",
+            "lab_pI": 4.275338172912599,
+            "pI": 4.216567,
+            "lab_acidic": 5.263157894736842,
+            "acidic": 8.421053
+          },
+          {
+            "excel_row": 138,
+            "upi": "UPI003563B5AB",
+            "domain": "113-308",
+            "lab_pI": 4.848388862609862,
+            "pI": 4.547938,
+            "lab_acidic": 5.612244897959184,
+            "acidic": 8.673469
+          },
+          {
+            "excel_row": 139,
+            "upi": "UPI0011E6AEB5",
+            "domain": "119-304",
+            "lab_pI": 4.541230964660645,
+            "pI": 4.092487,
+            "lab_acidic": 3.763440860215054,
+            "acidic": 8.064516
+          },
+          {
+            "excel_row": 140,
+            "upi": "UPI00351AB1ED",
+            "domain": "111-299",
+            "lab_pI": 4.079016304016113,
+            "pI": 4.050028,
+            "lab_acidic": 4.761904761904762,
+            "acidic": 8.994709
+          },
+          {
+            "excel_row": 141,
+            "upi": "UPI001438C4D0",
+            "domain": "117-294",
+            "lab_pI": 5.036810111999511,
+            "pI": 4.327289,
+            "lab_acidic": 4.49438202247191,
+            "acidic": 8.426966
+          },
+          {
+            "excel_row": 142,
+            "upi": "UPI0017D0185D",
+            "domain": "112-292",
+            "lab_pI": 4.173880577087401,
+            "pI": 4.098569,
+            "lab_acidic": 6.629834254143646,
+            "acidic": 11.60221
+          },
+          {
+            "excel_row": 143,
+            "upi": "UPI000012A869",
+            "domain": "115-292",
+            "lab_pI": 4.173880577087401,
+            "pI": 4.098569,
+            "lab_acidic": 6.741573033707865,
+            "acidic": 11.797753
+          },
+          {
+            "excel_row": 144,
+            "upi": "UPI0035697814",
+            "domain": "114-286",
+            "lab_pI": 4.236119270324706,
+            "pI": 4.132331,
+            "lab_acidic": 5.780346820809249,
+            "acidic": 9.82659
+          },
+          {
+            "excel_row": 145,
+            "upi": "UPI00356AA176",
+            "domain": "113-286",
+            "lab_pI": 4.236232948303221,
+            "pI": 4.132388,
+            "lab_acidic": 5.747126436781609,
+            "acidic": 9.770115
+          },
+          {
+            "excel_row": 164,
+            "upi": "UPI002A21DDC5",
+            "domain": "127-288",
+            "lab_pI": 4.050028419494629,
+            "pI": 4.050028,
+            "lab_acidic": 11.11111111111111,
+            "acidic": 14.197531
+          },
+          {
+            "excel_row": 166,
+            "upi": "UPI00316E82BD",
+            "domain": "125-277",
+            "lab_pI": 5.224492454528807,
+            "pI": 4.952575,
+            "lab_acidic": 9.15032679738562,
+            "acidic": 12.418301
+          },
+          {
+            "excel_row": 167,
+            "upi": "UPI00317DDE3A",
+            "domain": "125-276",
+            "lab_pI": 6.088160896301268,
+            "pI": 5.317765,
+            "lab_acidic": 7.894736842105263,
+            "acidic": 11.184211
+          },
+          {
+            "excel_row": 168,
+            "upi": "UPI00316B0E94",
+            "domain": "124-274",
+            "lab_pI": 4.363950157165529,
+            "pI": 4.38913,
+            "lab_acidic": 11.25827814569536,
+            "acidic": 14.569536
+          },
+          {
+            "excel_row": 169,
+            "upi": "UPI003171C6A6",
+            "domain": "122-273",
+            "lab_pI": 4.674404716491699,
+            "pI": 4.621942,
+            "lab_acidic": 10.52631578947368,
+            "acidic": 13.815789
+          },
+          {
+            "excel_row": 170,
+            "upi": "UPI00460A798A",
+            "domain": "128-267",
+            "lab_pI": 5.091148185729979,
+            "pI": 4.792459,
+            "lab_acidic": 5.714285714285714,
+            "acidic": 9.285714
+          },
+          {
+            "excel_row": 171,
+            "upi": "UPI0024ABAF15",
+            "domain": "125-266",
+            "lab_pI": 4.570787239074707,
+            "pI": 4.409194,
+            "lab_acidic": 7.042253521126761,
+            "acidic": 10.56338
+          },
+          {
+            "excel_row": 190,
+            "upi": "UPI001D3BAE09",
+            "domain": "166-327",
+            "lab_pI": 4.050028419494629,
+            "pI": 4.050028,
+            "lab_acidic": 14.81481481481481,
+            "acidic": 18.518519
+          },
+          {
+            "excel_row": 191,
+            "upi": "UPI00120827BF",
+            "domain": "129-330",
+            "lab_pI": 4.050028419494629,
+            "pI": 4.050028,
+            "lab_acidic": 15.34653465346535,
+            "acidic": 18.316832
+          },
+          {
+            "excel_row": 192,
+            "upi": "UPI002B017616",
+            "domain": "129-329",
+            "lab_pI": 4.050028419494629,
+            "pI": 4.050028,
+            "lab_acidic": 13.93034825870647,
+            "acidic": 16.915423
+          },
+          {
+            "excel_row": 193,
+            "upi": "UPI00441F9998",
+            "domain": "74-333",
+            "lab_pI": 4.050028419494629,
+            "pI": 4.050028,
+            "lab_acidic": 10.38461538461539,
+            "acidic": 14.615385
+          },
+          {
+            "excel_row": 194,
+            "upi": "UPI0043F0E227",
+            "domain": "74-331",
+            "lab_pI": 4.050028419494629,
+            "pI": 4.050028,
+            "lab_acidic": 11.62790697674419,
+            "acidic": 15.891473
+          },
+          {
+            "excel_row": 195,
+            "upi": "UPI0017901353",
+            "domain": "127-320",
+            "lab_pI": 4.143471717834472,
+            "pI": 4.21776,
+            "lab_acidic": 8.24742268041237,
+            "acidic": 12.371134
+          },
+          {
+            "excel_row": 196,
+            "upi": "UPI001DECC130",
+            "domain": "162-292",
+            "lab_pI": 4.050028419494629,
+            "pI": 4.050028,
+            "lab_acidic": 10.68702290076336,
+            "acidic": 16.793893
+          },
+          {
+            "excel_row": 203,
+            "upi": "UPI002A1B8A58",
+            "domain": "118-288",
+            "lab_pI": 4.42806453704834,
+            "pI": 4.436875,
+            "lab_acidic": 9.941520467836257,
+            "acidic": 12.865497
+          },
+          {
+            "excel_row": 204,
+            "upi": "UPI0031779DAD",
+            "domain": "115-272",
+            "lab_pI": 4.050028419494629,
+            "pI": 4.161262,
+            "lab_acidic": 14.55696202531646,
+            "acidic": 15.822785
+          },
+          {
+            "excel_row": 205,
+            "upi": "UPI00317EB27F",
+            "domain": "114-271",
+            "lab_pI": 4.548051643371582,
+            "pI": 4.780409,
+            "lab_acidic": 10.75949367088608,
+            "acidic": 12.658228
+          },
+          {
+            "excel_row": 206,
+            "upi": "UPI0031810355",
+            "domain": "115-271",
+            "lab_pI": 4.331040382385255,
+            "pI": 4.544243,
+            "lab_acidic": 11.46496815286624,
+            "acidic": 13.375796
+          },
+          {
+            "excel_row": 207,
+            "upi": "UPI004601DCCA",
+            "domain": "115-268",
+            "lab_pI": 4.294265556335449,
+            "pI": 4.518325,
+            "lab_acidic": 11.03896103896104,
+            "acidic": 12.987013
+          },
+          {
+            "excel_row": 208,
+            "upi": "UPI0046171137",
+            "domain": "115-253",
+            "lab_pI": 4.050028419494629,
+            "pI": 4.088963,
+            "lab_acidic": 10.79136690647482,
+            "acidic": 12.230216
+          },
+          {
+            "excel_row": 214,
+            "upi": "UPI001A141B1C",
+            "domain": "71-205",
+            "lab_pI": 4.162058067321778,
+            "pI": 4.937399,
+            "lab_acidic": 6.666666666666667,
+            "acidic": 10.37037
+          },
+          {
+            "excel_row": 215,
+            "upi": "UPI0001E2E221",
+            "domain": "70-207",
+            "lab_pI": 4.704017829895019,
+            "pI": 4.357755,
+            "lab_acidic": 6.521739130434782,
+            "acidic": 14.492754
+          },
+          {
+            "excel_row": 216,
+            "upi": "UPI0025F58986",
+            "domain": "69-215",
+            "lab_pI": 4.750682640075683,
+            "pI": 4.617452,
+            "lab_acidic": 8.16326530612245,
+            "acidic": 11.564626
+          },
+          {
+            "excel_row": 217,
+            "upi": "UPI003B9EAB47",
+            "domain": "69-210",
+            "lab_pI": 4.187692451477051,
+            "pI": 4.417379,
+            "lab_acidic": 9.15492957746479,
+            "acidic": 12.676056
+          },
+          {
+            "excel_row": 224,
+            "upi": "UPI0026034A61",
+            "domain": "113-239",
+            "lab_pI": 5.426668739318846,
+            "pI": 5.030558,
+            "lab_acidic": 6.299212598425196,
+            "acidic": 7.874016
+          },
+          {
+            "excel_row": 226,
+            "upi": "UPI002B06864E",
+            "domain": "72-338",
+            "lab_pI": 4.050028419494629,
+            "pI": 4.050028,
+            "lab_acidic": 10.86142322097378,
+            "acidic": 16.853933
+          },
+          {
+            "excel_row": 237,
+            "upi": "UPI002B047148",
+            "domain": "71-272",
+            "lab_pI": 4.050028419494629,
+            "pI": 4.073162,
+            "lab_acidic": 14.35643564356435,
+            "acidic": 20.29703
+          },
+          {
+            "excel_row": 253,
+            "upi": "UPI00356B9E05",
+            "domain": "66-259",
+            "lab_pI": 4.050028419494629,
+            "pI": 4.050028,
+            "lab_acidic": 8.762886597938143,
+            "acidic": 13.917526
+          },
+          {
+            "excel_row": 254,
+            "upi": "UPI003568766F",
+            "domain": "65-257",
+            "lab_pI": 4.050028419494629,
+            "pI": 4.050028,
+            "lab_acidic": 7.772020725388601,
+            "acidic": 13.989637
+          },
+          {
+            "excel_row": 257,
+            "upi": "UPI003B499E32",
+            "domain": "77-239",
+            "lab_pI": 4.050028419494629,
+            "pI": 4.050028,
+            "lab_acidic": 16.56441717791411,
+            "acidic": 23.312883
+          },
+          {
+            "excel_row": 258,
+            "upi": "UPI00217D5979",
+            "domain": "72-242",
+            "lab_pI": 4.050028419494629,
+            "pI": 4.050028,
+            "lab_acidic": 11.69590643274854,
+            "acidic": 18.128655
+          },
+          {
+            "excel_row": 273,
+            "upi": "UPI003175CA1E",
+            "domain": "118-259",
+            "lab_pI": 4.669061851501465,
+            "pI": 4.933647,
+            "lab_acidic": 10.56338028169014,
+            "acidic": 12.676056
+          },
+          {
+            "excel_row": 274,
+            "upi": "UPI0037C18D14",
+            "domain": "138-236",
+            "lab_pI": 4.050028419494629,
+            "pI": 4.050028,
+            "lab_acidic": 15.15151515151515,
+            "acidic": 21.212121
+          },
+          {
+            "excel_row": 280,
+            "upi": "UPI00404D6158",
+            "domain": "126-372",
+            "lab_pI": 4.327743721008302,
+            "pI": 4.252262,
+            "lab_acidic": 8.906882591093117,
+            "acidic": 12.145749
+          },
+          {
+            "excel_row": 283,
+            "upi": "UPI0021158994",
+            "domain": "73-250",
+            "lab_pI": 4.050028419494629,
+            "pI": 4.050028,
+            "lab_acidic": 10.67415730337079,
+            "acidic": 18.539326
+          },
+          {
+            "excel_row": 284,
+            "upi": "UPI0021142D6A",
+            "domain": "71-259",
+            "lab_pI": 4.050028419494629,
+            "pI": 4.050028,
+            "lab_acidic": 10.58201058201058,
+            "acidic": 16.402116
+          },
+          {
+            "excel_row": 285,
+            "upi": "UPI001D811018",
+            "domain": "68-273",
+            "lab_pI": 4.438920783996582,
+            "pI": 4.355367,
+            "lab_acidic": 9.223300970873787,
+            "acidic": 15.533981
+          },
+          {
+            "excel_row": 287,
+            "upi": "UPI0017C24D99",
+            "domain": "128-270",
+            "lab_pI": 4.050028419494629,
+            "pI": 4.089361,
+            "lab_acidic": 13.98601398601399,
+            "acidic": 19.58042
+          },
+          {
+            "excel_row": 291,
+            "upi": "UPI0001E14933",
+            "domain": "143-303",
+            "lab_pI": 5.384664726257324,
+            "pI": 6.458978,
+            "lab_acidic": 8.074534161490684,
+            "acidic": 8.695652
+          },
+          {
+            "excel_row": 296,
+            "upi": "UPI000012A84D",
+            "domain": "68-250",
+            "lab_pI": 4.050028419494629,
+            "pI": 4.050028,
+            "lab_acidic": 7.103825136612022,
+            "acidic": 16.393443
+          },
+          {
+            "excel_row": 300,
+            "upi": "UPI00024E2331",
+            "domain": "116-231",
+            "lab_pI": 4.050028419494629,
+            "pI": 4.050028,
+            "lab_acidic": 5.732484076433122,
+            "acidic": 7.758621
+          },
+          {
+            "excel_row": 309,
+            "upi": "UPI00088A12C0",
+            "domain": "139-270",
+            "lab_pI": 4.050028419494629,
+            "pI": 4.050028,
+            "lab_acidic": 15.15151515151515,
+            "acidic": 23.484848
+          },
+          {
+            "excel_row": 310,
+            "upi": "UPI0008884BB4",
+            "domain": "137-273",
+            "lab_pI": 4.050028419494629,
+            "pI": 4.050028,
+            "lab_acidic": 18.97810218978102,
+            "acidic": 24.817518
+          },
+          {
+            "excel_row": 314,
+            "upi": "UPI0008897BED",
+            "domain": "137-263",
+            "lab_pI": 4.050028419494629,
+            "pI": 4.050028,
+            "lab_acidic": 14.96062992125984,
+            "acidic": 24.409449
+          }
+        ],
+        "lab_empty_rows_with_a_cut_domain_range": 0,
+        "why_not_filled": "none of the lab-empty rows has a CUT-domain range in the pipeline (the segment is unknown), and the method is not reproduced exactly for every lab-filled row that has one (69 differ), so no value can be computed the lab's way"
+      },
+      "number_format": {
+        "length_aa": "integer",
+        "organism": "text",
+        "taxid": "integer",
+        "kingdom": "text",
+        "phylum": "text",
+        "niche": "text",
+        "nuc_acc": "text",
+        "criteria_met": "text",
+        "flaI_walkerA_exact": "integer",
+        "accessory_operon_genes": "text",
+        "tandem_cluster_size": "integer",
+        "che_closest_gene": "text"
+      }
+    },
+    "api": {
+      "requests_this_run": {
+        "live_requests": {},
+        "cache_hits": {
+          "uniprot": 195,
+          "ncbi_eutils": 4
+        },
+        "cached_responses": {
+          "uniprot": {
+            "n_distinct_cached_responses": 194,
+            "n_with_logged_first_retrieval": 194,
+            "first_retrieval_utc_min": "2026-10-19T09:54:06+00:00",
+            "first_retrieval_utc_max": "2026-10-19T13:48:33+00:00",
+            "first_retrieval_by_date": {
+              "2026-10-19": 194
+            }
+          },
+          "ncbi_eutils": {
+            "n_distinct_cached_responses": 4,
+            "n_with_logged_first_retrieval": 4,
+            "first_retrieval_utc_min": "2026-11-15T13:45:20+00:00",
+            "first_retrieval_utc_max": "2026-12-02T06:48:53+00:00",
+            "first_retrieval_by_date": {
+              "2026-11-15": 1,
+              "2026-11-30": 2,
+              "2026-12-02": 1
+            }
+          }
+        },
+        "cached_id_batches": {
+          "replayed": 4,
+          "new": 0
+        }
+      },
+      "live_requests_total": 0,
+      "ncbi_taxonomy_batches": [
+        {
+          "n_ids": 161,
+          "live": false,
+          "logged_retrieval_utc": "2026-11-15T13:45:20+00:00",
+          "cache": "data/raw/ncbi_eutils/dd/ddbe28593b7eadcd4c46fec8.xml",
+          "ids_head": "2591838,2595067,2599821,261290,2614238,2614264,263906,266634"
+        },
+        {
+          "n_ids": 200,
+          "live": false,
+          "logged_retrieval_utc": "2026-11-30T11:43:46+00:00",
+          "cache": "data/raw/ncbi_eutils/e5/e5e75e1e963391de6f0c2e95.xml",
+          "ids_head": "2186,2238,2265,2285,2286,2287,13769,29284,35749,39152,41980,"
+        },
+        {
+          "n_ids": 18,
+          "live": false,
+          "logged_retrieval_utc": "2026-11-30T11:43:47+00:00",
+          "cache": "data/raw/ncbi_eutils/a6/a6b01e1d50dfc71d1c3c59b7.xml",
+          "ids_head": "2979991,3034024,3036170,3037654,3048066,3058032,3072978,3074"
+        },
+        {
+          "n_ids": 1,
+          "live": false,
+          "logged_retrieval_utc": "2026-12-02T06:48:53+00:00",
+          "cache": "data/raw/ncbi_eutils/6f/6f95018c49757bb4fb03937f.xml",
+          "ids_head": "133814"
+        }
+      ],
+      "ncbi_taxonomy_batches_note": "live = downloaded by this run; a batch whose logged retrieval is on the day of this step's first run (2026-12-02) was downloaded by step 29 itself",
+      "uniparc_xrefs_read": {
+        "by_source": {
+          "data/raw/uniprot (step 03b cache)": 194,
+          "data/raw/uniprot_cut_domains (step 15 cache)": 1
+        },
+        "retrieval_dates": [
+          "2026-10-19",
+          "2026-11-29"
+        ],
+        "live": []
+      },
+      "uniprot_release_note": "step 03b's xref responses (data/raw/uniprot) carry no release header; the UniParc snapshot of 2026-10-19 (data/raw/uniparc_archaea/snapshot.json) records release 2026_03"
+    }
+  },
+  "notes": [
+    "Taxid priority: lab_table > pipeline leaf (NCBI protein record) > UniParc cross-references (LCA if they disagree) > genome provenance (guard only; not needed).",
+    "results/tables/tree_leaf_annotations.csv was read once at the start (sha256 5e9a19c834ea4a29e3fc815a8350fef357ba5b7fa5d2d58bf5f1d48c4c0390cf); step 09 may rewrite it (its taxonomy columns do not change)."
+  ]
+}

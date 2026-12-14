@@ -1,0 +1,120 @@
+{
+  "step": "03b_local_psiblast_build__blastdb_archaea",
+  "run_utc": "2026-11-16T06:34:58+00:00",
+  "python": "3.11.3",
+  "params": {
+    "dbdir": "data\\interim\\blastdb_archaea",
+    "with_uniparc": true,
+    "n_chunk_files": 1211,
+    "n_uniparc_parts": 30,
+    "makeblastdb": "-dbtype prot -parse_seqids -blastdb_version 5",
+    "blast+": "psiblast: 2.17.0+",
+    "representative_priority": "NCBI accession if the sequence is in the NCBI snapshot (WP_ > other RefSeq > INSDC > Swiss-Prot > PDB > other; ties lexical), else UPI",
+    "chunk_folder": "data\\raw\\archaea_protein\\chunks",
+    "uniparc_parts_folder": "data\\raw\\uniparc_archaea\\parts"
+  },
+  "inputs": [
+    {
+      "path": "data\\raw\\archaea_protein\\snapshot.json",
+      "sha256": "ee10a18fc894347e602e04faaa91f043118864b4cb22ab3206ee7d19e42e170d",
+      "bytes": 1112
+    },
+    {
+      "path": "data\\raw\\archaea_protein\\accessions_snapshot.txt.gz",
+      "sha256": "c839417377d2d47405bfb4dd6e63a70259ea9e052a83135e43c69400fa7052da",
+      "bytes": 31892365
+    },
+    {
+      "path": "data\\raw\\uniparc_archaea\\snapshot.json",
+      "sha256": "0d4833000118a03bc97a7bbda805df623d63ebe093da65a2cc53417a4cd69ed2",
+      "bytes": 4447
+    }
+  ],
+  "outputs": [
+    {
+      "path": "data\\interim\\blastdb_archaea\\archaea_nr.fasta",
+      "sha256": "9a4ad68ec754b92cffb8cd0eb4c135717a1a645b1b7c39c21b9fbe099f05cf2b",
+      "bytes": 7998960146,
+      "n_sequences": 24206510
+    },
+    {
+      "path": "data\\interim\\blastdb_archaea\\identical_groups.tsv.gz",
+      "sha256": "83eb749336e8b25f398719506133f30bdeb795a987014fb4d338cf04325aec74",
+      "bytes": 243885765
+    },
+    {
+      "path": "data\\interim\\blastdb_archaea\\db_stats.json",
+      "sha256": "d48c237c3d754e27a746983acc4b218acff2bde71cf780ee918c4441299361b8",
+      "bytes": 2266
+    }
+  ],
+  "stats": {
+    "db_stats": {
+      "built_utc": "2026-11-16T06:34:18+00:00",
+      "test_build": false,
+      "title": "Archaea non-redundant: NCBI Protein txid2157 (2026-10-19T08:52:29+00:00) + UniParc 2026_03 active",
+      "ncbi_snapshot": {
+        "count_first_search": 11638866,
+        "utc_completed": "2026-10-19T08:26:16+00:00",
+        "reconcile_utc": "2026-10-19T08:52:29+00:00",
+        "count_reconciled": 11634351,
+        "n_still_missing": 0,
+        "n_downloaded_not_listed": 4535
+      },
+      "uniparc_snapshot": {
+        "query": "taxonomy_id:2157",
+        "uniprot_release": "2026_03",
+        "total": 24344185,
+        "utc_partitioned": "2026-10-19T09:53:14+00:00",
+        "utc_completed": "2026-10-19T11:00:11+00:00",
+        "n_received": 24344185,
+        "n_active": 23838227,
+        "n_inactive": 505958
+      },
+      "n_chunk_files": 1211,
+      "n_uniparc_parts": 30,
+      "n_records_read": 11643721,
+      "n_duplicate_accession_records": 4835,
+      "n_records_not_in_accession_snapshot": 4535,
+      "n_unique_accessions": 11634351,
+      "n_uniparc_records_read": 24344185,
+      "n_uniparc_active": 23838227,
+      "n_uniparc_inactive_dropped": 505958,
+      "n_unique_sequences": 24206510,
+      "n_sequences_ncbi_only": 368283,
+      "n_sequences_both": 7715761,
+      "n_sequences_uniparc_only": 16122466,
+      "total_residues": 6805557087,
+      "residues_ncbi_snapshot": 2330747501,
+      "residues_uniparc_only": 4474809586,
+      "fasta_sha256": "9a4ad68ec754b92cffb8cd0eb4c135717a1a645b1b7c39c21b9fbe099f05cf2b",
+      "representative_priority": "NCBI accession if the sequence is in the NCBI snapshot (WP_ > other RefSeq > INSDC > Swiss-Prot > PDB > other; ties lexical), else UPI",
+      "presence": {
+        "reference_sequences_present": {
+          "5TFY_Msp.hungatei_ArlB3": true,
+          "9EQ7_Hbt.salinarum_ArlB1": true,
+          "7OFQ_Mcd.villosus_ArlB1": true,
+          "5Z1L_Mcc.maripaludis_ArlB1": true,
+          "5O4U_Pyr.furiosus_ArlB": true,
+          "8RH5_Oxy.meridianum_ArlB": true,
+          "8QX4_Sul.acidocaldarius_ArlB": true,
+          "8CWM_Sac.islandicus_ArlB": true,
+          "9V95_Har.marismortui_ArlB": true,
+          "Q9C4Q2_Mtc.thermolithotrophicus_ArlB1": true,
+          "Q9C4Q0_Mtc.thermolithotrophicus_ArlB3": true,
+          "Q5V881_Har.marismortui_ArlA2": true
+        }
+      },
+      "build_seconds": 1545.0,
+      "unique_accessions_minus_count_reconciled": 0
+    },
+    "blastdbcmd_info": {
+      "sequences": 24206510,
+      "residues": 6805557087
+    },
+    "identical_groups_uncompressed_sha256": "1c7f86d5ce77ff0f029d71b4668331bb5e02f0db9075e1c738411d0e3f3e9982"
+  },
+  "notes": [
+    "Fresh build from the raw downloads in data/raw/ (USER 2026-11-15: standalone rebase; no lab supplement)."
+  ]
+}

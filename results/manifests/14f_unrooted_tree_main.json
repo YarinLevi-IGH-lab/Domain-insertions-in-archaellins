@@ -1,0 +1,763 @@
+{
+  "step": "14f_unrooted_tree_main",
+  "run_utc": "2026-12-13T07:34:23+00:00",
+  "python": "3.11.3",
+  "params": {
+    "branches": [
+      "kingdom",
+      "niche"
+    ],
+    "width_mm": 210.0,
+    "dpi": 600,
+    "overlay_mm": 1.6,
+    "overlay_mm_history": {
+      "2026-12-06": 1.0,
+      "2026-12-08": 1.6
+    },
+    "overlay_key_swatch_mm": 2.4000000000000004,
+    "structure_mm": 1.2,
+    "structure_halo_pt": 0.5,
+    "overlay_halo_pt": 0.3,
+    "overlay_colours": {
+      "motility": "#E2A520",
+      "no_feature": "#691432",
+      "not_assessable": "#D0D0D0"
+    },
+    "overlay_colour_source": "lib.tree_helpers.MOTILITY_CLASS_COLOURS (shared with step 12b)",
+    "overlay_labels": {
+      "motility": "≥ 1 motility criterion",
+      "no_feature": "no motility feature (full window examined)",
+      "not_assessable": "not assessable (contig end in window or no location)"
+    },
+    "overlay_key_title": "≥ 280 aa with a cut domain (lab list)",
+    "min_dE": [
+      15.0,
+      8.0
+    ],
+    "layout": {
+      "daylight_passes": 0,
+      "daylight_min_leaves": "auto"
+    },
+    "branch_pt": {
+      "neutral": 0.2,
+      "coloured": 0.35
+    },
+    "neutral": "#8f8d87",
+    "font_family_used": "Arial",
+    "svg_fonttype": "none",
+    "svg_hashsalt": "14f_unrooted_tree_main",
+    "path_simplify": false,
+    "savefig_bbox": "standard",
+    "matplotlib": "3.11.2"
+  },
+  "inputs": [
+    {
+      "path": "results\\tree\\archaellin\\archaellins_full.nwk",
+      "sha256": "0eebda4e01aa91bdd95ab06c78522486625642f8797eea6c30015cdf4fb7c827",
+      "bytes": 310941
+    },
+    {
+      "path": "results\\tables\\tree_leaf_annotations.csv",
+      "sha256": "5e9a19c834ea4a29e3fc815a8350fef357ba5b7fa5d2d58bf5f1d48c4c0390cf",
+      "bytes": 4482495,
+      "lines": 6944
+    },
+    {
+      "path": "config\\config.yaml",
+      "sha256": "1d7b0bb55109633c3c98416e8183fb19432a5c51ae0776d925c7b53052921986",
+      "bytes": 29724
+    },
+    {
+      "path": "results\\tables\\structural_cluster_members_on_trees.csv",
+      "sha256": "c1caa9a60c064fcdcdab99bf6c5993b86355a2ff82baaeb669cec072c37cffeb",
+      "bytes": 62017,
+      "lines": 431
+    },
+    {
+      "path": "input\\archellins_280plus_table_filtered.xlsx",
+      "sha256": "f5cfe24d5eff885f9c1bac243a5930fe66d246ae3c992eacbbde3d4dcfe50544",
+      "bytes": 49671
+    },
+    {
+      "path": "results\\manifests\\12b_length_histogram_supp_figure.json",
+      "sha256": "625040f2611b15a5995a4cb6bdad275fc75f83c6de01a73c19514a0f1749238a",
+      "bytes": 9256
+    },
+    {
+      "path": "results\\manifests\\13_niche_pies.json",
+      "sha256": "aebc0a4c22729856ba5fd645c3bcd9b19ffd87ed866f27e90ab9bde05f143270",
+      "bytes": 15126
+    },
+    {
+      "path": "results\\manifests\\14b_unrooted_trees_archaellin.json",
+      "sha256": "45cea38ddb2d4562a98721f810f64b4f6ca4a05e19c71f5b520e9356c0c4a801",
+      "bytes": 111025
+    },
+    {
+      "path": "results\\manifests\\14d_annotated_tree_circular.json",
+      "sha256": "fa2e97a23b5c001aae928950c8849723c3625b1a3e2b96653d66a8db991cc81e",
+      "bytes": 110456
+    },
+    {
+      "path": "results\\manifests\\07_funnel_filter.json",
+      "sha256": "70a14e0b0421c9a4ef6980b4e0501cc3b6776d9ce0ee6fb6aafbda1968da0b5b",
+      "bytes": 32724
+    },
+    {
+      "path": "results\\manifests\\08_msa_tree_archaellin.json",
+      "sha256": "a07fa7ad320a58f12e8c8e49955fd2ef71be386a1b5132b0393d3a00ff0d1748",
+      "bytes": 10967
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results\\figures\\Fig_archaellin_unrooted_main.svg",
+      "sha256": "497120148a34694a520b95ed8e39338141c5d6e6ab7f618662a60ac2e7528327",
+      "bytes": 792304
+    },
+    {
+      "path": "results\\figures\\Fig_archaellin_unrooted_main.png",
+      "sha256": "e739d36fdf52b806ad1996503d314fc2dd4715aad3eef7573a0d6864ba1b4c58",
+      "bytes": 3861871
+    },
+    {
+      "path": "results\\figures\\Fig_archaellin_unrooted_main_legend.txt",
+      "sha256": "55d925ae240e942cef19f640c1f544df3aa36786b48ccb0beaec3150940aac0f",
+      "bytes": 4321,
+      "lines": 19
+    },
+    {
+      "path": "results\\figures\\Fig_archaellin_unrooted_main_niche.svg",
+      "sha256": "42231b735088be5b02644c9aadcd710f1a2672974834438daf4f1bd7b89381c0",
+      "bytes": 791610
+    },
+    {
+      "path": "results\\figures\\Fig_archaellin_unrooted_main_niche.png",
+      "sha256": "3625e881bc1fb35d22186fc2c94684ac52852dc6ef13cf6b3365b86543f72e8f",
+      "bytes": 4300927
+    },
+    {
+      "path": "results\\figures\\Fig_archaellin_unrooted_main_niche_legend.txt",
+      "sha256": "9a9642573b52b1a9c20b196c2e7dc10fb4590637602e06823702debba03ff4e1",
+      "bytes": 4369,
+      "lines": 19
+    }
+  ],
+  "stats": {
+    "tree": "archaellin",
+    "n_leaves": 6943,
+    "cut_aa": 280,
+    "overlay_set": "≥ 280 aa with a cut domain (lab list) (since 2026-12-13; until then every leaf >= cut aa)",
+    "overlay_counts": {
+      "motility": 322,
+      "no_feature": 12,
+      "not_assessable": 96
+    },
+    "overlay_total": 430,
+    "overlay_leaves_equal_member_table": true,
+    "cut_domain_list": {
+      "cluster_list": "input/archellins_280plus_table_filtered.xlsx",
+      "cluster_list_sha256": "f5cfe24d5eff885f9c1bac243a5930fe66d246ae3c992eacbbde3d4dcfe50544",
+      "cluster_list_loader": "lib.cluster_list.load_cluster_list",
+      "member_table": "results/tables/structural_cluster_members_on_trees.csv",
+      "n_list_members": 430,
+      "n_list_members_on_tree": 430,
+      "config_members_on_tree": 430,
+      "list_equals_member_table": true,
+      "member_leaves_equal_leaf_table_structural_clusters": true,
+      "list_length_aa_range": [
+        280,
+        742
+      ],
+      "n_leaves_ge_280_aa_context": 719
+    },
+    "no_criterion_subgroups": {
+      "full window examined": 12,
+      "contig ends inside window": 64,
+      "no genomic location": 32
+    },
+    "absence_needs_full_window": true,
+    "step12b_cross_check": {
+      "manifest": "results/manifests/12b_length_histogram_supp_figure.json",
+      "run_utc": "2026-12-06T11:05:18+00:00",
+      "colours": {
+        "motility": "#E2A520",
+        "no_feature": "#691432",
+        "not_assessable": "#D0D0D0"
+      },
+      "counts_compared": false
+    },
+    "step13_cross_check": {
+      "manifest": "results/manifests/13_niche_pies.json",
+      "run_utc": "2026-12-08T12:21:28+00:00",
+      "n_list_members_on_tree": 430,
+      "n_list_with_ge1_criterion": 322,
+      "motility_view_n_cut_domain_list": {
+        "niche": 322,
+        "kingdom": 322
+      },
+      "n_list_without_criterion": 108,
+      "equal": true
+    },
+    "structures_drawn": {
+      "7OFQ_A": "ArlB1 (7OFQ)",
+      "ADX84219.1": "ArlB (8CWM)",
+      "CAF31222.1": "ArlB1 (5Z1L)",
+      "WP_010902680.1": "ArlB1 (9EQ7)",
+      "WP_011224081.1": "ArlB (9V95)",
+      "WP_011278027.1": "ArlB (8QX4)",
+      "WP_011450070.1": "ArlB3 (5TFY)",
+      "WP_149586322.1": "ArlB (5O4U)",
+      "WP_393971826.1": "ArlB (8RH5)"
+    },
+    "structures_left_out": {
+      "WP_011222137.1": "ArlA2 Har. marismortui (this study; 9V96, 9XTB)",
+      "WP_018154256.1": "ArlB3 Mtc. thermolithotrophicus (this study)",
+      "AAG50068.1": "ArlB1 Mtc. thermolithotrophicus (this study)"
+    },
+    "arla2_as_this_study": true,
+    "geometry": {
+      "page_mm": [
+        210.0,
+        273.654
+      ],
+      "rotation_deg": 40.0,
+      "mm_per_subst": 23.47084719478481,
+      "placement": {
+        "key": "bottom-right",
+        "overlay": "top-right",
+        "structures": "bottom-left",
+        "scalebar": "top-left"
+      },
+      "scalebar": "1 substitution per site",
+      "leaf_xy_sha256": "08619f11cd43bebdde20516aa59085ba0c7ccb6519220bca0d4db1e95a8b5cde",
+      "same_as_14b": {
+        "rotation_deg": true,
+        "mm_per_subst": true,
+        "leaf_xy_sha256": true
+      }
+    },
+    "identity_checks": {
+      "versions": [
+        "kingdom",
+        "niche"
+      ],
+      "page": true,
+      "leaf_xy": true,
+      "labels": true,
+      "svg_page_pt": true,
+      "png_px": true
+    },
+    "structure_labels": {
+      "n": 9,
+      "with_leader": 5,
+      "crossings": 0
+    },
+    "structure_dot_crowding": {
+      "overlay_mm": 1.6,
+      "structure_mm": 1.2,
+      "n_structures_on_list_leaves": 3,
+      "n_with_visible_rim": 3,
+      "per_structure": {
+        "ArlB1 (7OFQ)": {
+          "leaf": "7OFQ_A",
+          "own_overlay_class": null,
+          "own_dot_rim_outside_halo_mm": null,
+          "other_overlay_dots_touching": 6,
+          "other_overlay_dots_centred_under": 2,
+          "nearest_other_overlay_dot_mm": 0.15
+        },
+        "ArlB (8CWM)": {
+          "leaf": "ADX84219.1",
+          "own_overlay_class": "motility",
+          "own_dot_rim_outside_halo_mm": 0.059,
+          "other_overlay_dots_touching": 31,
+          "other_overlay_dots_centred_under": 23,
+          "nearest_other_overlay_dot_mm": 0.0
+        },
+        "ArlB1 (5Z1L)": {
+          "leaf": "CAF31222.1",
+          "own_overlay_class": null,
+          "own_dot_rim_outside_halo_mm": null,
+          "other_overlay_dots_touching": 4,
+          "other_overlay_dots_centred_under": 1,
+          "nearest_other_overlay_dot_mm": 0.66
+        },
+        "ArlB1 (9EQ7)": {
+          "leaf": "WP_010902680.1",
+          "own_overlay_class": null,
+          "own_dot_rim_outside_halo_mm": null,
+          "other_overlay_dots_touching": 0,
+          "other_overlay_dots_centred_under": 0,
+          "nearest_other_overlay_dot_mm": 12.04
+        },
+        "ArlB (9V95)": {
+          "leaf": "WP_011224081.1",
+          "own_overlay_class": "motility",
+          "own_dot_rim_outside_halo_mm": 0.059,
+          "other_overlay_dots_touching": 8,
+          "other_overlay_dots_centred_under": 6,
+          "nearest_other_overlay_dot_mm": 0.02
+        },
+        "ArlB (8QX4)": {
+          "leaf": "WP_011278027.1",
+          "own_overlay_class": "motility",
+          "own_dot_rim_outside_halo_mm": 0.059,
+          "other_overlay_dots_touching": 1,
+          "other_overlay_dots_centred_under": 1,
+          "nearest_other_overlay_dot_mm": 0.24
+        },
+        "ArlB3 (5TFY)": {
+          "leaf": "WP_011450070.1",
+          "own_overlay_class": null,
+          "own_dot_rim_outside_halo_mm": null,
+          "other_overlay_dots_touching": 0,
+          "other_overlay_dots_centred_under": 0,
+          "nearest_other_overlay_dot_mm": 26.15
+        },
+        "ArlB (5O4U)": {
+          "leaf": "WP_149586322.1",
+          "own_overlay_class": null,
+          "own_dot_rim_outside_halo_mm": null,
+          "other_overlay_dots_touching": 0,
+          "other_overlay_dots_centred_under": 0,
+          "nearest_other_overlay_dot_mm": 1.78
+        },
+        "ArlB (8RH5)": {
+          "leaf": "WP_393971826.1",
+          "own_overlay_class": null,
+          "own_dot_rim_outside_halo_mm": null,
+          "other_overlay_dots_touching": 0,
+          "other_overlay_dots_centred_under": 0,
+          "nearest_other_overlay_dot_mm": 8.03
+        }
+      }
+    },
+    "versions": {
+      "kingdom": {
+        "outputs": [
+          "results/figures/Fig_archaellin_unrooted_main.svg",
+          "results/figures/Fig_archaellin_unrooted_main.png",
+          "results/figures/Fig_archaellin_unrooted_main_legend.txt"
+        ],
+        "branches": "Kingdom",
+        "coloured": {
+          "Methanobacteriati": {
+            "clades": 169,
+            "single_leaves": 80,
+            "leaves": 5571
+          },
+          "Nanobdellati": {
+            "clades": 6,
+            "single_leaves": 3,
+            "leaves": 294
+          },
+          "Thermoproteati": {
+            "clades": 54,
+            "single_leaves": 31,
+            "leaves": 1017
+          },
+          "Promethearchaeati": {
+            "clades": 1,
+            "single_leaves": 9,
+            "leaves": 13
+          }
+        },
+        "leaves_per_category": {
+          "Methanobacteriati": 5571,
+          "Thermoproteati": 1017,
+          "Nanobdellati": 294,
+          "Promethearchaeati": 13,
+          "no data": 48
+        },
+        "branch_categories_sha256": "4bdb5500abccc1337c801032506d5b83280a44f21086bc2270dc827a8704cf9c",
+        "branch_categories_equal_14b": true,
+        "overlay_colour_checks": {
+          "pairs": [
+            {
+              "a": "overlay motility",
+              "b": "overlay no_feature",
+              "dE_normal": 44.3,
+              "dE_cvd": 43.4
+            },
+            {
+              "a": "overlay motility",
+              "b": "overlay not_assessable",
+              "dE_normal": 17.9,
+              "dE_cvd": 17.3
+            },
+            {
+              "a": "overlay no_feature",
+              "b": "overlay not_assessable",
+              "dE_normal": 52.2,
+              "dE_cvd": 50.1
+            },
+            {
+              "a": "overlay motility",
+              "b": "branch Methanobacteriati",
+              "dE_normal": 36.3,
+              "dE_cvd": 31.8
+            },
+            {
+              "a": "overlay motility",
+              "b": "branch Thermoproteati",
+              "dE_normal": 16.7,
+              "dE_cvd": 13.6
+            },
+            {
+              "a": "overlay motility",
+              "b": "branch Nanobdellati",
+              "dE_normal": 23.6,
+              "dE_cvd": 12.3
+            },
+            {
+              "a": "overlay motility",
+              "b": "branch Promethearchaeati",
+              "dE_normal": 32.8,
+              "dE_cvd": 30.3
+            },
+            {
+              "a": "overlay motility",
+              "b": "published structure",
+              "dE_normal": 77.5,
+              "dE_cvd": 74.0
+            },
+            {
+              "a": "overlay motility",
+              "b": "branch grey",
+              "dE_normal": 18.3,
+              "dE_cvd": 16.4
+            },
+            {
+              "a": "overlay no_feature",
+              "b": "branch Methanobacteriati",
+              "dE_normal": 32.3,
+              "dE_cvd": 27.6
+            },
+            {
+              "a": "overlay no_feature",
+              "b": "branch Thermoproteati",
+              "dE_normal": 29.5,
+              "dE_cvd": 28.4
+            },
+            {
+              "a": "overlay no_feature",
+              "b": "branch Nanobdellati",
+              "dE_normal": 36.5,
+              "dE_cvd": 26.2
+            },
+            {
+              "a": "overlay no_feature",
+              "b": "branch Promethearchaeati",
+              "dE_normal": 22.1,
+              "dE_cvd": 21.2
+            },
+            {
+              "a": "overlay no_feature",
+              "b": "published structure",
+              "dE_normal": 37.0,
+              "dE_cvd": 29.2
+            },
+            {
+              "a": "overlay no_feature",
+              "b": "branch grey",
+              "dE_normal": 31.7,
+              "dE_cvd": 28.7
+            },
+            {
+              "a": "overlay not_assessable",
+              "b": "branch Methanobacteriati",
+              "dE_normal": 32.6,
+              "dE_cvd": 29.3
+            },
+            {
+              "a": "overlay not_assessable",
+              "b": "branch Thermoproteati",
+              "dE_normal": 29.1,
+              "dE_cvd": 25.8
+            },
+            {
+              "a": "overlay not_assessable",
+              "b": "branch Nanobdellati",
+              "dE_normal": 27.1,
+              "dE_cvd": 20.6
+            },
+            {
+              "a": "overlay not_assessable",
+              "b": "branch Promethearchaeati",
+              "dE_normal": 34.8,
+              "dE_cvd": 31.1
+            },
+            {
+              "a": "overlay not_assessable",
+              "b": "published structure",
+              "dE_normal": 85.8,
+              "dE_cvd": 85.8
+            },
+            {
+              "a": "overlay not_assessable",
+              "b": "branch grey",
+              "dE_normal": 21.4,
+              "dE_cvd": 21.4
+            }
+          ],
+          "worst_normal": {
+            "a": "overlay motility",
+            "b": "branch Thermoproteati",
+            "dE_normal": 16.7,
+            "dE_cvd": 13.6
+          },
+          "worst_cvd": {
+            "a": "overlay motility",
+            "b": "branch Nanobdellati",
+            "dE_normal": 23.6,
+            "dE_cvd": 12.3
+          }
+        },
+        "svg_markers_per_colour": {
+          "#D0D0D0": 97,
+          "#E2A520": 323,
+          "#691432": 13,
+          "#000000": 10,
+          "#FFFFFF": 9
+        },
+        "svg_paint_order_overlay_under_structures": {
+          "black_markers": 10,
+          "overlay_markers_touching_black": 53,
+          "painted_under": 53
+        },
+        "branch_length_max_abs_diff": 3.774758283725532e-15,
+        "verification": {
+          "svg_width_pt": 595.275591,
+          "svg_height_pt": 775.712927,
+          "svg_viewbox": [
+            0.0,
+            0.0,
+            595.275591,
+            775.712927
+          ],
+          "svg_font_families": [
+            "Arial"
+          ],
+          "png_width_px": 4961,
+          "png_height_px": 6464,
+          "png_dpi": 600.0,
+          "svg_text_elements": 39,
+          "svg_bytes": 792304,
+          "png_bytes": 3861871,
+          "expected_page_size_pt": [
+            595.276,
+            775.713
+          ],
+          "expected_png_px": [
+            4961,
+            6464
+          ]
+        }
+      },
+      "niche": {
+        "outputs": [
+          "results/figures/Fig_archaellin_unrooted_main_niche.svg",
+          "results/figures/Fig_archaellin_unrooted_main_niche.png",
+          "results/figures/Fig_archaellin_unrooted_main_niche_legend.txt"
+        ],
+        "branches": "Ecological niche",
+        "coloured": {
+          "Halophile": {
+            "clades": 193,
+            "single_leaves": 275,
+            "leaves": 2334
+          },
+          "Thermophile": {
+            "clades": 192,
+            "single_leaves": 238,
+            "leaves": 1353
+          },
+          "Mesophile": {
+            "clades": 265,
+            "single_leaves": 523,
+            "leaves": 1577
+          }
+        },
+        "leaves_per_category": {
+          "Thermophile": 1353,
+          "Halophile": 2334,
+          "Mesophile": 1577,
+          "Unknown": 1679
+        },
+        "branch_categories_sha256": "88abc9af5305f55fcc39f7d746c64e9013c48ea0413d312ffdc12aa8722f37c0",
+        "branch_categories_equal_14b": true,
+        "overlay_colour_checks": {
+          "pairs": [
+            {
+              "a": "overlay motility",
+              "b": "overlay no_feature",
+              "dE_normal": 44.3,
+              "dE_cvd": 43.4
+            },
+            {
+              "a": "overlay motility",
+              "b": "overlay not_assessable",
+              "dE_normal": 17.9,
+              "dE_cvd": 17.3
+            },
+            {
+              "a": "overlay no_feature",
+              "b": "overlay not_assessable",
+              "dE_normal": 52.2,
+              "dE_cvd": 50.1
+            },
+            {
+              "a": "overlay motility",
+              "b": "branch Thermophile",
+              "dE_normal": 24.7,
+              "dE_cvd": 19.5
+            },
+            {
+              "a": "overlay motility",
+              "b": "branch Halophile",
+              "dE_normal": 55.0,
+              "dE_cvd": 44.5
+            },
+            {
+              "a": "overlay motility",
+              "b": "branch Mesophile",
+              "dE_normal": 34.3,
+              "dE_cvd": 25.9
+            },
+            {
+              "a": "overlay motility",
+              "b": "published structure",
+              "dE_normal": 77.5,
+              "dE_cvd": 74.0
+            },
+            {
+              "a": "overlay motility",
+              "b": "branch grey",
+              "dE_normal": 18.3,
+              "dE_cvd": 16.4
+            },
+            {
+              "a": "overlay no_feature",
+              "b": "branch Thermophile",
+              "dE_normal": 43.7,
+              "dE_cvd": 43.0
+            },
+            {
+              "a": "overlay no_feature",
+              "b": "branch Halophile",
+              "dE_normal": 34.1,
+              "dE_cvd": 30.2
+            },
+            {
+              "a": "overlay no_feature",
+              "b": "branch Mesophile",
+              "dE_normal": 24.2,
+              "dE_cvd": 10.3
+            },
+            {
+              "a": "overlay no_feature",
+              "b": "published structure",
+              "dE_normal": 37.0,
+              "dE_cvd": 29.2
+            },
+            {
+              "a": "overlay no_feature",
+              "b": "branch grey",
+              "dE_normal": 31.7,
+              "dE_cvd": 28.7
+            },
+            {
+              "a": "overlay not_assessable",
+              "b": "branch Thermophile",
+              "dE_normal": 18.7,
+              "dE_cvd": 8.9
+            },
+            {
+              "a": "overlay not_assessable",
+              "b": "branch Halophile",
+              "dE_normal": 51.6,
+              "dE_cvd": 42.2
+            },
+            {
+              "a": "overlay not_assessable",
+              "b": "branch Mesophile",
+              "dE_normal": 41.0,
+              "dE_cvd": 37.2
+            },
+            {
+              "a": "overlay not_assessable",
+              "b": "published structure",
+              "dE_normal": 85.8,
+              "dE_cvd": 85.8
+            },
+            {
+              "a": "overlay not_assessable",
+              "b": "branch grey",
+              "dE_normal": 21.4,
+              "dE_cvd": 21.4
+            }
+          ],
+          "worst_normal": {
+            "a": "overlay motility",
+            "b": "overlay not_assessable",
+            "dE_normal": 17.9,
+            "dE_cvd": 17.3
+          },
+          "worst_cvd": {
+            "a": "overlay not_assessable",
+            "b": "branch Thermophile",
+            "dE_normal": 18.7,
+            "dE_cvd": 8.9
+          }
+        },
+        "svg_markers_per_colour": {
+          "#D0D0D0": 97,
+          "#E2A520": 323,
+          "#691432": 13,
+          "#000000": 10,
+          "#FFFFFF": 9
+        },
+        "svg_paint_order_overlay_under_structures": {
+          "black_markers": 10,
+          "overlay_markers_touching_black": 53,
+          "painted_under": 53
+        },
+        "branch_length_max_abs_diff": 3.774758283725532e-15,
+        "verification": {
+          "svg_width_pt": 595.275591,
+          "svg_height_pt": 775.712927,
+          "svg_viewbox": [
+            0.0,
+            0.0,
+            595.275591,
+            775.712927
+          ],
+          "svg_font_families": [
+            "Arial"
+          ],
+          "png_width_px": 4961,
+          "png_height_px": 6464,
+          "png_dpi": 600.0,
+          "svg_text_elements": 37,
+          "svg_bytes": 791610,
+          "png_bytes": 4300927,
+          "expected_page_size_pt": [
+            595.276,
+            775.713
+          ],
+          "expected_png_px": [
+            4961,
+            6464
+          ]
+        }
+      }
+    }
+  },
+  "notes": [
+    "USER 2026-12-06: main-figure unrooted tree, branches by kingdom, black dots for published structures, overlay dots on >= 280 aa leaves by motility context; same day: an identical tree with niche branch colours.",
+    "ABSENCE_NEEDS_FULL_WINDOW (lib.tree_helpers) and ARLA2_AS_THIS_STUDY (this script): team-lead switches of 2026-12-06 that the user may reverse.",
+    "USER 2026-12-08: \"in the unrooted tree with the >=280 aa dots, the dots should be larger\" -> OVERLAY_MM 1.6 (was 1.0); halo and the 1.2-mm black structure dots unchanged, structure dots painted on top (checked in the SVG).",
+    "USER 2026-12-13: \"I see this: Fig_archaellin_unrooted_main.png and it has the 700 something >=280 and not the shorter list. this figure is outdated. I need the new figures with their legends and the outdated ones to move out of that folder\" -> overlay = the lab list of long archaellins with a cut domain (430; step 13's small-pie set) instead of the 719 leaves >= 280 aa; checks: overlay leaves = member-table leaves, classes add up, >= 1 criterion = step 13's motility-view count. Outdated figures and a copy of their manifest: results/archive/outdated_2026-12-13/ (logs/archive_2026-12-13_moved_paths.tsv)."
+  ]
+}

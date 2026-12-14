@@ -1,0 +1,2859 @@
+{
+  "step": "18_cut_domain_nucleotides",
+  "run_utc": "2026-12-02T07:20:53+00:00",
+  "python": "3.11.3",
+  "params": {
+    "genetic_code": 11,
+    "translation": "Bio.Seq.translate(table=11, cds=True) for CDSs; plain table-11 translation for domain spans (start codon at protein position 1 -> M)",
+    "cds_choice_rule": "IPG CDS rows ordered by the key of lib.ncbi_helpers.choose_ipg_row (queried protein, has assembly, RefSeq source, GCF_ assembly, nucleotide accession), duplicate locations dropped, tried in order until the translation equals the protein; last resort efetch protein fasta_cds_na of INSDC accessions",
+    "ncbi_accession_order": "active UniParc cross-references (RefSeq, INSDC: DDBJ, EMBL, EMBL-CDS, EMBLWGS, EMBL_CON, EMBL_TPA, ENA, GenBank) of archaeal organisms (all active if none), RefSeq first, WP_ first, versioned accession; NCBI IDs: own accession first (step 03b rule)",
+    "ipg_candidate_cap": 10,
+    "fasta_cds_na_accession_cap": 5,
+    "placement_methods": [
+      "numbering",
+      "seqres_x_removed",
+      "offset",
+      "segment_search",
+      "numbering_1_mismatch (last resort, only without an exact placement)"
+    ],
+    "max_structure_mismatches": 1,
+    "segment_search_cap": 10000,
+    "pdb_reading": "CA atoms (' CA ') of model 1, first chain, first altloc; segments split at numbering breaks or insertion codes",
+    "fasta_line_width": 60,
+    "cut_domains_folder_listing_sha256": "3274999fafeab68c84197b88adefe05837f92db23d89eebbce8ced0792940351",
+    "folder_listing_format": "sorted lines 'file name<TAB>bytes<TAB>sha256', joined by newline",
+    "caches": [
+      "data/raw/uniprot_cut_domains/",
+      "data/raw/ncbi_eutils/",
+      "data/raw/genomes_cds_fallback/",
+      "data/raw/ncbi_datasets/",
+      "data/raw/ncbi_ftp_genomes/",
+      "data/raw/ensembl_genomes/",
+      "data/raw/bvbrc_api/"
+    ],
+    "cds_fallback": {
+      "statuses": [
+        "no_ncbi_protein",
+        "no_ipg_cds"
+      ],
+      "routes_in_order": [
+        "PDB-chain re-basing onto the containing hit protein (before the IPG route)",
+        "fallback_bvbrc_feature",
+        "fallback_tblastn_elink_nuccore",
+        "fallback_tblastn_ensembl_assembly",
+        "fallback_tblastn_genbank_assembly"
+      ],
+      "max_datasets_genomes_per_taxon": 10,
+      "max_elink_nuccore": 10,
+      "max_nuccore_len": 20000000,
+      "tblastn": "-db_gencode 11 -seg no -comp_based_stats 0 -evalue 1e-10 -max_target_seqs 1000 -max_hsps 50; outfmt 6 qseqid sseqid pident length mismatch gapopen qstart qend sstart send evalue bitscore qlen",
+      "acceptance": "one HSP over the whole protein, no gap, <= 1 mismatch; the extracted gene (+ stop codon) passes match_cds (identical table-11 translation, alternative start read as M, partial-CDS rules); identical loci in one genome all recorded, the first by (record, start) used; first genome with an accepted locus used",
+      "ensembl_species_list": "https://ftp.ensemblgenomes.ebi.ac.uk/pub/bacteria/current/species_EnsemblBacteria.txt",
+      "datasets": "https://api.ncbi.nlm.nih.gov/datasets/v2/genome/taxon/{taxid}/dataset_report",
+      "datasets_params": {
+        "filters.assembly_source": "all",
+        "filters.assembly_version": "all_assemblies",
+        "page_size": "1000",
+        "tax_exact_match": "true"
+      },
+      "bvbrc_api": "https://www.bv-brc.org/api/",
+      "blast+": "psiblast: 2.17.0+"
+    },
+    "subset": null,
+    "versions": {
+      "python": "3.11.3",
+      "biopython": "1.88",
+      "requests": "2.34.2"
+    }
+  },
+  "inputs": [
+    {
+      "path": "input\\archellins_280plus_table_filtered.xlsx",
+      "sha256": "f5cfe24d5eff885f9c1bac243a5930fe66d246ae3c992eacbbde3d4dcfe50544",
+      "bytes": 49671
+    },
+    {
+      "path": "input\\cut_domains_filtered.zip",
+      "sha256": "c92c68649590aac31cda958a8baf7c86a3276d8fbcfead45f6f5f69fbfb3518f",
+      "bytes": 9663753
+    },
+    {
+      "path": "results\\tables\\cut_domains_id_map.csv",
+      "sha256": "470218b247063e1859fc19677c3e035a659788d91d982eb0b2c2b3dff6b0ba20",
+      "bytes": 141971,
+      "lines": 370
+    },
+    {
+      "path": "data\\interim\\hits.tsv",
+      "sha256": "95726268907b8e379452191d3016390dee9a896c1fe0d098b407fb0551005407",
+      "bytes": 1810059,
+      "lines": 7172
+    },
+    {
+      "path": "results\\tables\\structural_cluster_members_on_trees.csv",
+      "sha256": "c1caa9a60c064fcdcdab99bf6c5993b86355a2ff82baaeb669cec072c37cffeb",
+      "bytes": 62017,
+      "lines": 431
+    },
+    {
+      "path": "data\\interim\\hits_full.fasta",
+      "sha256": "4424cb33274cf0fb4d50f260c833c9c8fb6cfb2775c142209e3b1a07e4aeb5fe",
+      "bytes": 1678145,
+      "n_sequences": 7171
+    },
+    {
+      "path": "results\\tables\\tree_leaf_annotations.csv",
+      "sha256": "5e9a19c834ea4a29e3fc815a8350fef357ba5b7fa5d2d58bf5f1d48c4c0390cf",
+      "bytes": 4482495,
+      "lines": 6944
+    },
+    {
+      "path": "data\\interim\\archaellin_records_all.tsv",
+      "sha256": "28da58378f5493fec087bc838964829aa3e9432d1abdba5cc76066956b3ce154",
+      "bytes": 3737415,
+      "lines": 6944
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results\\tables\\cut_domain_nucleotides.csv",
+      "sha256": "66faa0ffd7720cd4c9492c3595888e1eeb4ba601ce1ef3783fc0d33f1edcd29d",
+      "bytes": 290610,
+      "lines": 431
+    },
+    {
+      "path": "results\\tables\\cut_domain_clusters.csv",
+      "sha256": "d8e679aab2b17135ecb625971bbd3e3c1fc4470e3cbc5c611ccf50717d3a3ddb",
+      "bytes": 3020,
+      "lines": 97
+    },
+    {
+      "path": "results\\cut_domain_nt\\cut_domains_span_nt.fasta",
+      "sha256": "7dd53381c30193da2a64cdd9d85527996396e72537d1f11a6f6e082940bc10b6",
+      "bytes": 268178,
+      "n_sequences": 430
+    },
+    {
+      "path": "results\\cut_domain_nt\\cut_domains_span_aa.fasta",
+      "sha256": "b0616e03672673cf34a7dbd933f1777a6b5da3c9d7c9ed7311934c63f591cece",
+      "bytes": 131206,
+      "n_sequences": 430
+    },
+    {
+      "path": "results\\cut_domain_nt\\cut_domains_segments_nt.fasta",
+      "sha256": "035d54f4943ea4aff08be214bed4d7f6b7297d5e6bf054312e7880506af7795e",
+      "bytes": 262370,
+      "n_sequences": 430
+    },
+    {
+      "path": "results\\cut_domain_nt\\cut_domains_full_cds_nt.fasta",
+      "sha256": "6ec61bea4bd1ac0d6303e86b118dd4cee0a53a36d8565ef32bbfc074e9881c99",
+      "bytes": 530545,
+      "n_sequences": 430
+    },
+    {
+      "path": "results\\cut_domain_nt\\cut_domains_full_protein_aa.fasta",
+      "sha256": "b60cb08188c9f47a525bed31b360d0c137171b30030a1fc50dede0acd8a579d8",
+      "bytes": 202917,
+      "n_sequences": 430
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_001_span_nt.fasta",
+      "sha256": "0710e57760c933896f5e70c3dc7c2931ee129bcd4915c4caa44e36673e52b8ac",
+      "bytes": 28045,
+      "n_sequences": 53
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_001_span_aa.fasta",
+      "sha256": "18a85d16f3944d6bea54a92daf0c17cc54e96db96a5e0b411001a695d0ae518a",
+      "bytes": 14599,
+      "n_sequences": 53
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_002_span_nt.fasta",
+      "sha256": "1606782879e8a034d08a83695b8018729f4cdb4a3968ee00b51a6262309f716f",
+      "bytes": 27488,
+      "n_sequences": 39
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_002_span_aa.fasta",
+      "sha256": "2ef6482a3e4c4d0f13190954ff71dd7ad8720510e0f07f61c0913d14cf581453",
+      "bytes": 12804,
+      "n_sequences": 39
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_003_span_nt.fasta",
+      "sha256": "63b6e55d97ae3ad8e409155e8528eb8e2ee3d8ed250e75fc26fc4bfe05488f1f",
+      "bytes": 17306,
+      "n_sequences": 38
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_003_span_aa.fasta",
+      "sha256": "775a1f83a0e3754a3995cac48d43cef0abfe0bfd97453334611a6cb7a637f33c",
+      "bytes": 9414,
+      "n_sequences": 38
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_004_span_nt.fasta",
+      "sha256": "dbedf303632fd9e7bba1f1afade1b9c80d12d8cf0f044a89b2530f39bde4ea3e",
+      "bytes": 17653,
+      "n_sequences": 30
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_004_span_aa.fasta",
+      "sha256": "53d60982e3f3e8362a042eae31224f7a79db0bfab326283e30f1ea9293d92ce0",
+      "bytes": 8836,
+      "n_sequences": 30
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_005_span_nt.fasta",
+      "sha256": "1c12579807a645b5c98fb9d61862e136209d753826515bcc9d08b6d19740dfad",
+      "bytes": 17095,
+      "n_sequences": 22
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_005_span_aa.fasta",
+      "sha256": "74a5a2b5b01e3d9aa5940842d4ed59a19662ea961e30198ace14c153aa83300c",
+      "bytes": 7800,
+      "n_sequences": 22
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_006_span_nt.fasta",
+      "sha256": "319570f56f008998ec9d8c6e8a2826e51798ff2e4be1b6986ce462e541301546",
+      "bytes": 15350,
+      "n_sequences": 20
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_006_span_aa.fasta",
+      "sha256": "ba016c48bd22428eeba18d88d05452e3a0f1c70cdbdff3e73a5ec15b11b222bb",
+      "bytes": 7103,
+      "n_sequences": 20
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_007_span_nt.fasta",
+      "sha256": "f2bea3d777b9859b64303ebfb8e9916aa04fd0dd04cd6bb4f6257295aaee093c",
+      "bytes": 7025,
+      "n_sequences": 15
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_007_span_aa.fasta",
+      "sha256": "9cd83c7b64e7325310d80d19f8abac5faef696de737f3c2f2e9afaeeb46e777c",
+      "bytes": 3810,
+      "n_sequences": 15
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_008_span_nt.fasta",
+      "sha256": "14ae775175cf1d1609b63e7e1eb6d245b94fef962ffad3c0b11ddc7f3b44650d",
+      "bytes": 15638,
+      "n_sequences": 12
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_008_span_aa.fasta",
+      "sha256": "4a33321edd5dcb2297c3c30558ec0d97282fa33273b53656822dc9ad8c6aa7d7",
+      "bytes": 6343,
+      "n_sequences": 12
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_009_span_nt.fasta",
+      "sha256": "27188bdf2fe77ea6db74bcb0d91d019344745d05ff5d5a793936e6ba6c99e4d4",
+      "bytes": 7814,
+      "n_sequences": 11
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_009_span_aa.fasta",
+      "sha256": "a67d2e707945ea9a6e3a1a56a0a27f71a19dfb8952b754bb1e3ae2940cc064f4",
+      "bytes": 3680,
+      "n_sequences": 11
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_010_span_nt.fasta",
+      "sha256": "7ec5a47e6b41e0f179cbf50de7f59cc648ba54218207995bcae157e9a09a7a57",
+      "bytes": 6897,
+      "n_sequences": 10
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_010_span_aa.fasta",
+      "sha256": "9681d20f929981a413e4bad4e82ee4f85d0b1544a70b3ab9a5a8e4c158743c55",
+      "bytes": 3311,
+      "n_sequences": 10
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_011_span_nt.fasta",
+      "sha256": "98625a45eed849926972299bb58a788aa955624d16e83f0941d4715ef65de151",
+      "bytes": 5405,
+      "n_sequences": 9
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_011_span_aa.fasta",
+      "sha256": "172c6f22f7be78146d12a50d96f49fe70d195b73b16268b1640baa0a9e720989",
+      "bytes": 2682,
+      "n_sequences": 9
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_012_span_nt.fasta",
+      "sha256": "26c32c8bb00b1a66d46a70989dd1dbf92e0a350e56ac79749e21a91adeddb903",
+      "bytes": 5162,
+      "n_sequences": 9
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_012_span_aa.fasta",
+      "sha256": "564c249d473f825fd063544aafc03ceb6eb5c9159343dcbeedb38d316fd76f84",
+      "bytes": 2594,
+      "n_sequences": 9
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_013_span_nt.fasta",
+      "sha256": "77b944d8a740a3cab5cbcc2d4f69e55463ae345ed3a6af66ccce59a8a396ef1e",
+      "bytes": 3337,
+      "n_sequences": 8
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_013_span_aa.fasta",
+      "sha256": "b34342070d827fbecb1d84f934b724ba49f82e696e15fc54d3905e647f7bcf95",
+      "bytes": 1865,
+      "n_sequences": 8
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_014_span_nt.fasta",
+      "sha256": "85e19ea8ef0c7d0c340e286aade7bc37e743f5c7eeef3af8f3ddfb4c1a956f5d",
+      "bytes": 2541,
+      "n_sequences": 6
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_014_span_aa.fasta",
+      "sha256": "27f33edde7d5217669565de636fc465fe3b4398753749d8aab7352872696bbc5",
+      "bytes": 1437,
+      "n_sequences": 6
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_015_span_nt.fasta",
+      "sha256": "35a0379a72f881aee015b5afd18bfa821ad793af3ebcc9cf133cc6cdfd7946da",
+      "bytes": 3184,
+      "n_sequences": 6
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_015_span_aa.fasta",
+      "sha256": "5d7f712152a7bfddc0a420645d8d5bdb652bc0ebe4e480b0fa2b4e93bf7e1ca1",
+      "bytes": 1644,
+      "n_sequences": 6
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_016_span_nt.fasta",
+      "sha256": "e3fd9a06f84d76f2b5b761a16712466df950f75b98343529bf0d4014fce55d10",
+      "bytes": 2801,
+      "n_sequences": 6
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_016_span_aa.fasta",
+      "sha256": "0078690018a2840141c4b2d780cc811c3ce478153bf3937b14e950e0e89c013a",
+      "bytes": 1505,
+      "n_sequences": 6
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_017_span_nt.fasta",
+      "sha256": "8765575386d1a1167ea71d9a4a3688a7e1c87f757ee3370afbe07d9f8b823e7b",
+      "bytes": 2190,
+      "n_sequences": 6
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_017_span_aa.fasta",
+      "sha256": "fe1311d59537847a6c836f44699d619184109418d3126005bc1ffe7630e606c3",
+      "bytes": 1342,
+      "n_sequences": 6
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_018_span_nt.fasta",
+      "sha256": "c43c3e3fa821e8c1a1bdc3cc34bbd781bc718c6c0e9eacad91cd6335b347a980",
+      "bytes": 3748,
+      "n_sequences": 6
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_018_span_aa.fasta",
+      "sha256": "5f1ea3ceb131700a8df081ec481095fa21e14bc500c7f7b9e0eca0210686dbed",
+      "bytes": 1844,
+      "n_sequences": 6
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_019_span_nt.fasta",
+      "sha256": "2c2b8f761191cfad599fcd5806cb3067ec003bef5a39eb410d9ffa7540104dc8",
+      "bytes": 4829,
+      "n_sequences": 5
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_019_span_aa.fasta",
+      "sha256": "f27b501dba6b8c8b022c526758a3214e7f39661e35662a734d9f35e2d4b03b5d",
+      "bytes": 2107,
+      "n_sequences": 5
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_020_span_nt.fasta",
+      "sha256": "a17940d5b8eaa9bdaf9572beac4d556a3625a0146404200a7e4f058f01eb2a42",
+      "bytes": 2371,
+      "n_sequences": 5
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_020_span_aa.fasta",
+      "sha256": "e97ad19c0cd829114e3a9e9e554483d7480072e22d8eb22578fd569d533ba0d0",
+      "bytes": 1285,
+      "n_sequences": 5
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_021_span_nt.fasta",
+      "sha256": "d1e3d556bc4032f0be3405e41e1956128d634e35684058f76f8c5b02248c38fc",
+      "bytes": 3107,
+      "n_sequences": 5
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_021_span_aa.fasta",
+      "sha256": "f1d972cad6cc70c9007ef0e2db373b0f627aa70169cf0a91e182759833fdcd04",
+      "bytes": 1538,
+      "n_sequences": 5
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_022_span_nt.fasta",
+      "sha256": "accfa0c01a92e62e964184aa07ba7f6a1f832d6f11f4e69c050f75cc47472b7d",
+      "bytes": 5435,
+      "n_sequences": 5
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_022_span_aa.fasta",
+      "sha256": "6f37bd480a06e05afa13bf6fefde0d6f7bd2361e206fb86503e761c92c7d05d6",
+      "bytes": 2279,
+      "n_sequences": 5
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_023_span_nt.fasta",
+      "sha256": "50563f58cb6c0623401f9cfec9ef0561ac20efe84247257f31eda55181fabbde",
+      "bytes": 2985,
+      "n_sequences": 4
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_023_span_aa.fasta",
+      "sha256": "dc5d4402e1f071bea862093ccc82a18e9247536bbbf6760925766f75aa4c3f33",
+      "bytes": 1376,
+      "n_sequences": 4
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_024_span_nt.fasta",
+      "sha256": "49f4e3decd17d86e282b76640ab44aa30d3acb932a9b93cb94848750beb1842f",
+      "bytes": 2055,
+      "n_sequences": 4
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_024_span_aa.fasta",
+      "sha256": "5f699f780465defb346acf164c19958c26ea9ed41b34b87b3a937e07053b33f5",
+      "bytes": 1081,
+      "n_sequences": 4
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_025_span_nt.fasta",
+      "sha256": "41ad3e366a9061b5e3599adfb4afc678ba08302300e4f19132d2a202a0a8cc6d",
+      "bytes": 2612,
+      "n_sequences": 4
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_025_span_aa.fasta",
+      "sha256": "6090b7e5dba27c6ad36cc88eb11e61ac9a79094d9742946a3c5fafd6cdd00f46",
+      "bytes": 1268,
+      "n_sequences": 4
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_026_span_nt.fasta",
+      "sha256": "4a15ecda3d6efbaf386df63bdb3022e9e4f678e195044cc487ce48f36ef40d12",
+      "bytes": 1814,
+      "n_sequences": 3
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_026_span_aa.fasta",
+      "sha256": "821bc484fe50ddbfe7bc10e8ae2883562640caafa3999453f91479976af6661d",
+      "bytes": 895,
+      "n_sequences": 3
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_027_span_nt.fasta",
+      "sha256": "131a92d0f6da9dcb72df7b46f1ddd6a628a901eb22cac2bfce68a53ba41252a1",
+      "bytes": 1551,
+      "n_sequences": 3
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_027_span_aa.fasta",
+      "sha256": "f6c571a22f4c19fa4c5c18a8d23e17cd0fd1b7a755b94c96ec03c0209ce9a6be",
+      "bytes": 797,
+      "n_sequences": 3
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_028_span_nt.fasta",
+      "sha256": "4e8938b4facb3fa7914ef1c16d052f049a2a93f5671369431789af242c36f20e",
+      "bytes": 2810,
+      "n_sequences": 3
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_028_span_aa.fasta",
+      "sha256": "3abbfed439515a4d9bcf6af6963af55106423e5c78102618130e929874d263a9",
+      "bytes": 1218,
+      "n_sequences": 3
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_029_span_nt.fasta",
+      "sha256": "a42ccdd260003121b35ad4be2150ec7b713ea5ea636f651565fb97c4104cca52",
+      "bytes": 1907,
+      "n_sequences": 3
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_029_span_aa.fasta",
+      "sha256": "8ee08dfd61546fb22bec2d56b309a3ee36af4c48582fdeabe07b23fde1839efb",
+      "bytes": 916,
+      "n_sequences": 3
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_030_span_nt.fasta",
+      "sha256": "73197eba21c1995f32fc3b378c75d6c4a303aec400f14cfe2b60ee4421cf8546",
+      "bytes": 1512,
+      "n_sequences": 3
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_030_span_aa.fasta",
+      "sha256": "d806132596ed7efe3a1157eb9ae111ecc86459d0ccde9c882da618bc3beaac9a",
+      "bytes": 802,
+      "n_sequences": 3
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_031_span_nt.fasta",
+      "sha256": "00abed5f5022fb501006c059b75330403f52c509d174608910dbd379b3cb7247",
+      "bytes": 1278,
+      "n_sequences": 3
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_031_span_aa.fasta",
+      "sha256": "cc927be601ecfff1ba3a67c07806f51e3cf61b9bbbdd1010ef9777bdcc3016ad",
+      "bytes": 719,
+      "n_sequences": 3
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_032_span_nt.fasta",
+      "sha256": "a5fc352cbece022adb2d1b09ae8bcd7c1a5e21295d207c6c85a4aff753485473",
+      "bytes": 1518,
+      "n_sequences": 3
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_032_span_aa.fasta",
+      "sha256": "6e4903bc15c079f365bdb7fd7595d79a27bb69d385f5862e73d3398e64854f04",
+      "bytes": 790,
+      "n_sequences": 3
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_033_span_nt.fasta",
+      "sha256": "501aab6ee217b7fe70721c2392bf409c3b32218473d20b33a50ca692d35d82a3",
+      "bytes": 1368,
+      "n_sequences": 2
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_033_span_aa.fasta",
+      "sha256": "3cb045ace4e86549589c398317d0a6005e3c44c1867bb1c28689ecc026bbd793",
+      "bytes": 653,
+      "n_sequences": 2
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_034_span_nt.fasta",
+      "sha256": "c15a6cd5e264a1c96ba5f1507f814555423e1bcc0c4bc242b161e99923f7726b",
+      "bytes": 1168,
+      "n_sequences": 2
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_034_span_aa.fasta",
+      "sha256": "91445b48822ccaeb2c6ebc5389b9d5bc33237e47e5625131a5d32d20e5f0e3dc",
+      "bytes": 583,
+      "n_sequences": 2
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_035_span_nt.fasta",
+      "sha256": "c9e27de3fb495323d859143717e43ab063086be1cb2a7a094ecf928acfb7767a",
+      "bytes": 854,
+      "n_sequences": 2
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_035_span_aa.fasta",
+      "sha256": "fe7205d174d435dbd7fbfcb2b4e9f440b6c9920acdf0a3084f1d2eb7bd9ef4f8",
+      "bytes": 482,
+      "n_sequences": 2
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_036_span_nt.fasta",
+      "sha256": "e11fdb1948cd79aa4ed5eacbeb09c244974b6f87440506aa26735b79859eafa2",
+      "bytes": 1356,
+      "n_sequences": 2
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_036_span_aa.fasta",
+      "sha256": "9f5746358ec3db1ebd46d527d9e5abe57ae275e512a7ce26b0a29106e6f99418",
+      "bytes": 652,
+      "n_sequences": 2
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_037_span_nt.fasta",
+      "sha256": "5586d55d7b9c53c4a1f724ace5c33c0c5e0e869e3b8b502b642faa4719ff385c",
+      "bytes": 1070,
+      "n_sequences": 2
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_037_span_aa.fasta",
+      "sha256": "126ea409dbad925fa1bec295984220bb6327cf15395b218ffd0ae39bb9d6c2c2",
+      "bytes": 544,
+      "n_sequences": 2
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_038_span_nt.fasta",
+      "sha256": "46a1918dfa87bb8831afef52c324ad9db623d0a0fe927ff2a56ebaf90a2baa11",
+      "bytes": 1479,
+      "n_sequences": 2
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_038_span_aa.fasta",
+      "sha256": "5ee4f74ca71148150e3b5be5bd9c4585034fa51f202f7caba999f650d7b88524",
+      "bytes": 693,
+      "n_sequences": 2
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_039_span_nt.fasta",
+      "sha256": "60264f955c3c227cd4033ac0dc3ff1a1f0f7a617678cf0b65354d8e0f61e9f19",
+      "bytes": 1322,
+      "n_sequences": 2
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_039_span_aa.fasta",
+      "sha256": "b8120f618bd99a676c7077818bd1a14c067add6ee9013bdc1b02d3c423dd6e78",
+      "bytes": 642,
+      "n_sequences": 2
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_040_span_nt.fasta",
+      "sha256": "ccfc9b81c7094cc2a966e93e36448b346481bf8c040cc4019e055e1fea8140b2",
+      "bytes": 719,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_040_span_aa.fasta",
+      "sha256": "cf024e1165714d2704be93008aae50382bfcb6e168f2d3bdf12b0fd78b1a800f",
+      "bytes": 347,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_041_span_nt.fasta",
+      "sha256": "b40e37533e3cb3ba05f37c62b329d02555648b537704d3ce06b3cef597af4d89",
+      "bytes": 735,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_041_span_aa.fasta",
+      "sha256": "b76fa13bfd632088970c8c4370af8fc747c18614600131f93aff694978f724b2",
+      "bytes": 345,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_042_span_nt.fasta",
+      "sha256": "08063b116df6a2485dd20ece5c894f7cd4c54672b89c2cfeafe760634e3b0a80",
+      "bytes": 642,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_042_span_aa.fasta",
+      "sha256": "68c7b1d9788eb5a7116f9b6aba755cc88e4909bf10833dbac2da20847bdd39ef",
+      "bytes": 314,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_043_span_nt.fasta",
+      "sha256": "760a73abc10bae7230af590287448479a36810602e5fb48642d61ada118d85c6",
+      "bytes": 628,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_043_span_aa.fasta",
+      "sha256": "bd2f9d785029bc780662a11fff90a94aed16757787b45701ca139d9aa2f821d0",
+      "bytes": 309,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_044_span_nt.fasta",
+      "sha256": "454221b687c0014e99076a656bb0c447b7c70cbb085affa334dd28dadcdca4d2",
+      "bytes": 464,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_044_span_aa.fasta",
+      "sha256": "03b532202b74fb189347dfe28be31483fd35198c57d61561be4a270f317d5d54",
+      "bytes": 258,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_045_span_nt.fasta",
+      "sha256": "7076eaa68e2b0749b71d28b69048a1e5e33bce819c286a3d391497a63c0a78e0",
+      "bytes": 784,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_045_span_aa.fasta",
+      "sha256": "b04e9bea0ff4e87b6ac75563ce295718732887c980b17bc9bb8833f9c68052d0",
+      "bytes": 357,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_046_span_nt.fasta",
+      "sha256": "93b5f3b7f87a097fa71d7f167a07c4ba1ed6e285eec7bc65c62ed1104a035b59",
+      "bytes": 491,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_046_span_aa.fasta",
+      "sha256": "b16e658d0188d611ebfb97410f846db30f1f7ff0c0aee408d26013776c39db51",
+      "bytes": 267,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_047_span_nt.fasta",
+      "sha256": "72ec601c8dd75d6f863e00d9438b0739c8eadfb29d24d309b8d14dd87a34ee8b",
+      "bytes": 490,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_047_span_aa.fasta",
+      "sha256": "82ec7915df41aee6aff723385603c6421c429a94b131511123f494651f0abd6a",
+      "bytes": 258,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_048_span_nt.fasta",
+      "sha256": "eb3fd9b65aa0ddc161a8bf98fc0e25350956e95ceed4d6660143f0eb093e3944",
+      "bytes": 512,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_048_span_aa.fasta",
+      "sha256": "f9711331ba82feddb716f5f4c1ad7d3619cff384f6c75822c0f18f9f0bff87ef",
+      "bytes": 266,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_049_span_nt.fasta",
+      "sha256": "99e07614268de12f7c1fc9ced6ca7a9445dc5437708b02a0e865c02fb1c0c726",
+      "bytes": 495,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_049_span_aa.fasta",
+      "sha256": "0acff0ae2414f76568728360177bf5e89790392f870df00f1127e751da3bf9a0",
+      "bytes": 263,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_050_span_nt.fasta",
+      "sha256": "7ecc74d649fccb423acd2dea6c0dafb91328ed2ca1ab97b098bc9f848969d9ed",
+      "bytes": 521,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_050_span_aa.fasta",
+      "sha256": "1df0e586673a8d47f57b2f2286a264697ea664cfa0d7d2516b926e0db5541ced",
+      "bytes": 269,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_051_span_nt.fasta",
+      "sha256": "d2995f1cf17f0355f89e037c08834e9376cc81dcafa84c92c0537efdb777d9b7",
+      "bytes": 564,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_051_span_aa.fasta",
+      "sha256": "52a69737c19e4fcb6bdb7d4cd5266d64a8c3076ea7c9a0874272b2eb06d4911f",
+      "bytes": 288,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_052_span_nt.fasta",
+      "sha256": "c82fd95148795be57773676228ab986a40d3c7e7629fdeedc34388eb1f5c324d",
+      "bytes": 561,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_052_span_aa.fasta",
+      "sha256": "b37af29f085a8ee4719f3554f90f97164ba3007073fad3964f378e92a0c6db38",
+      "bytes": 287,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_053_span_nt.fasta",
+      "sha256": "0f174abc175ece02bc9a4f4eed0e9150a6d5e6c08dd7b696992817062a0c16f9",
+      "bytes": 559,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_053_span_aa.fasta",
+      "sha256": "546a026ebb2da12e48941da63cafce3b2f1dba528026609f23ed515adbf08b2e",
+      "bytes": 281,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_054_span_nt.fasta",
+      "sha256": "7f7e9b4dcc17d7cde0f2c060500e490d978ce7592c90874356a50b13709eff95",
+      "bytes": 529,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_054_span_aa.fasta",
+      "sha256": "6c5475257adce8869aa93e805d3bcbefb9e5659115138fa9526560d5f3246ad7",
+      "bytes": 271,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_055_span_nt.fasta",
+      "sha256": "68a269f344647ccc083cbb098c497389e7cff8a8d6315339a7359c831f0bc72a",
+      "bytes": 544,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_055_span_aa.fasta",
+      "sha256": "4561d3837a4df007552abec5d652bd806647fdbde668e09af5ee9cc9c9411df8",
+      "bytes": 276,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_056_span_nt.fasta",
+      "sha256": "58002e4bf9581f102322c7caa93654de90dd8ec064f03f48655e6ca1f36a52d5",
+      "bytes": 629,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_056_span_aa.fasta",
+      "sha256": "586e25d0139abef431a3ee5a7ff28b26743038cf9a6b742fa8403ae85a01bef0",
+      "bytes": 308,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_057_span_nt.fasta",
+      "sha256": "ab6d13ef8fc6d870899efd0dc4783f109cad4767c40e9825c7102bba8d20bb65",
+      "bytes": 561,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_057_span_aa.fasta",
+      "sha256": "527446045f9c028c506b16f19c0552af4c6cdefff61587729983124e05d49972",
+      "bytes": 287,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_058_span_nt.fasta",
+      "sha256": "f9914352667075ec191d9ab49475708e76c2c19c335c048e92a8f03ce42d9ed0",
+      "bytes": 561,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_058_span_aa.fasta",
+      "sha256": "f469ad4c5044d712b64118af586afeccc92587bf82850cd072cbdaa9ee6a431a",
+      "bytes": 287,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_059_span_nt.fasta",
+      "sha256": "510a6a3d30bfbf42224ce53a830a743bc10d3059a4b5ec863a1944237244ae19",
+      "bytes": 542,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_059_span_aa.fasta",
+      "sha256": "95ece588d9107b09051e917eaa59db92c1507c348a0aff6b6e40c1f6520e1cc2",
+      "bytes": 290,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_060_span_nt.fasta",
+      "sha256": "50d59926db2d4b65f2e180df99ffeae2422bd211168d188363b95acfd823dd08",
+      "bytes": 561,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_060_span_aa.fasta",
+      "sha256": "e6c8a52cf305bb979a135c078e427f29b0da75ce9d97068bf5c0adf63ecfaac2",
+      "bytes": 293,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_061_span_nt.fasta",
+      "sha256": "64af745e71dfd62f28e9f54ce371a16d28ba3a98103b57c2bf9d5a9cde7c4b88",
+      "bytes": 514,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_061_span_aa.fasta",
+      "sha256": "a1fe874d95e7c229af8e02b7eb5f8218cc6d4d2914fd0e18e3d7893518ddd9c2",
+      "bytes": 262,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_062_span_nt.fasta",
+      "sha256": "de6beb4ce68f499185c67b69ef0bc65f3c7a23333fffc88b5e0e7429430367d5",
+      "bytes": 1814,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_062_span_aa.fasta",
+      "sha256": "55daa4e2fe2080e77b66d07d89041e3db723ebeb21ee23df02443c21b9a9dbb9",
+      "bytes": 704,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_063_span_nt.fasta",
+      "sha256": "2d9fccaccb8db26701a6229558589566e2e2ae46a214fd32b3ab6da088795d5c",
+      "bytes": 509,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_063_span_aa.fasta",
+      "sha256": "a9a9d1c4b8c85acb299fa3cfa114a504dd279dd6c4e97b9ac9df6f3518f6a4f3",
+      "bytes": 269,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_064_span_nt.fasta",
+      "sha256": "44c3e1af8e785ef210a188868c013219f79955aad843755b2d1510887ea149f8",
+      "bytes": 371,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_064_span_aa.fasta",
+      "sha256": "078f1178e2b28bceed2278cfa12cab7d3fdf0ee762667796f606bce8b8b6b833",
+      "bytes": 219,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_065_span_nt.fasta",
+      "sha256": "1c4ececa99f2b1384539aabf34399882218d6f1fa39eee8eec8ab91665e14ccc",
+      "bytes": 1040,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_065_span_aa.fasta",
+      "sha256": "8ba7201d5205f5a648240ae1b7678824f68c5d4eb70beda50302a046e62f964d",
+      "bytes": 446,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_066_span_nt.fasta",
+      "sha256": "ae475be87521defbaecc330d306e8af6624f8cb127e823261fa88e0d62addbd9",
+      "bytes": 449,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_066_span_aa.fasta",
+      "sha256": "5f816c8d398421ed3cea5c9d5827ae9980081560babffaca2b95b4034ced9263",
+      "bytes": 241,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_067_span_nt.fasta",
+      "sha256": "596b42a6993f8fb9d437c349e79e241d0e07b9099c1be047120bb783524d3e66",
+      "bytes": 537,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_067_span_aa.fasta",
+      "sha256": "b512c1d9624fc97af16ac7ea7a8c8707b9f074c2ef26fbaf0738a364e475ff95",
+      "bytes": 273,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_068_span_nt.fasta",
+      "sha256": "5a9bc1a0d83cb2c33ab8b88ff43d70458bf26d5d71d917a3e39230c89759785a",
+      "bytes": 809,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_068_span_aa.fasta",
+      "sha256": "3d75b2dae748a914e1271aeaa97923f73b0d7e30eb86e3e00a4d369e80fee9f3",
+      "bytes": 366,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_069_span_nt.fasta",
+      "sha256": "e347524cff9cce9d9d28da936715f7e57420620a514c828d73efa80accd3e69c",
+      "bytes": 402,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_069_span_aa.fasta",
+      "sha256": "63e11f723e0ac22b8050630bb50b13b48c980c344852c9a943b93070071a6cf1",
+      "bytes": 229,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_070_span_nt.fasta",
+      "sha256": "0844671f1ccbdf3cd0eba16cca4254d956f2450891eee3864584ffbb4a561b3e",
+      "bytes": 543,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_070_span_aa.fasta",
+      "sha256": "0eaf8a56edf47dfff9039c2bced9380b93551eefa95f016d4321a463c547a651",
+      "bytes": 275,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_071_span_nt.fasta",
+      "sha256": "04ed1bcf9587909f52d6f8b6bd9e7cf12faf25d0a51a51d7a1fb1260356406a7",
+      "bytes": 580,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_071_span_aa.fasta",
+      "sha256": "d7e9306bd168892e6e2d0601a4da5d27620339a0e2e4651ed43caf700becd8d6",
+      "bytes": 289,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_072_span_nt.fasta",
+      "sha256": "a4ea3e7665be426f607f8dd2e8a9379e6b5e38fe54916acf69dae59015769b3b",
+      "bytes": 761,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_072_span_aa.fasta",
+      "sha256": "e26124ab4c0094cce43404ef31c2cff0ea20d3d81bf65817aed8a9356c9aa4af",
+      "bytes": 363,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_073_span_nt.fasta",
+      "sha256": "de92f1e557cee9f0854722415e249e86415ea47a4221d5a3f4fd22f06c827351",
+      "bytes": 356,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_073_span_aa.fasta",
+      "sha256": "547022a2e287edee24e5f180cb9b70ab86f362badf884e2ca254506401b5186c",
+      "bytes": 220,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_074_span_nt.fasta",
+      "sha256": "3fc8e25933f29f522137db717d2ab1878fd320b6ecb8c97ec7f04f5050dec16f",
+      "bytes": 721,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_074_span_aa.fasta",
+      "sha256": "5ece606705a3d1afda7ade076103ef3ad66579d19f2b89bef1197167ad13622b",
+      "bytes": 337,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_075_span_nt.fasta",
+      "sha256": "0a79b41b4e68846c6c366ebd47262fe9f92607a1a072e138c04571bab9d9183f",
+      "bytes": 687,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_075_span_aa.fasta",
+      "sha256": "84d8cd39f284eaf7441330493506b0bb72243ebe7081798b0471e8b004628329",
+      "bytes": 325,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_076_span_nt.fasta",
+      "sha256": "7ff5383d89fd44f9a826c8fa63fa09b3c52870d1321be633dfd72ed867fe8762",
+      "bytes": 356,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_076_span_aa.fasta",
+      "sha256": "2c857cf09151572d14ce5b72e1deeb76dff8314301d8129a19041bbbb1054025",
+      "bytes": 224,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_077_span_nt.fasta",
+      "sha256": "43b1c3163662eea866ccf64ff3db880231ed5813fbe9e1fe3ebf3f29015c17c2",
+      "bytes": 931,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_077_span_aa.fasta",
+      "sha256": "8608977c5874dd1c304d5d47b27001c73ed378b3b8ad17d786c51f4aee591c7f",
+      "bytes": 411,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_078_span_nt.fasta",
+      "sha256": "fc8a25c97a1e1ad4210cfaedef66166f7586db641763d7be3ce30019ef1be628",
+      "bytes": 521,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_078_span_aa.fasta",
+      "sha256": "5941da6296c5d557645bf79cfa239a06d82e9ad4e6731cf95399b23c9334bcdd",
+      "bytes": 263,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_079_span_nt.fasta",
+      "sha256": "45c177fbf3c874ef3b1daa392dcb163ba3e13e0331434abf765b2e684ee64ea5",
+      "bytes": 455,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_079_span_aa.fasta",
+      "sha256": "61b47e2d1e26f6ef7f0a88ca5f588eb9a4d28aa3b184e16605bd88668fd07dff",
+      "bytes": 245,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_080_span_nt.fasta",
+      "sha256": "977ca529a88b8f2b36ab4712203e280ab868db1ce2b9e2ceb4c5a200ca82718f",
+      "bytes": 808,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_080_span_aa.fasta",
+      "sha256": "6c5e766beff7346e961e86439da92aae4830967780a14ff51e93282eda189e28",
+      "bytes": 365,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_081_span_nt.fasta",
+      "sha256": "6a9f2b825d9b3234ebe73112a1a55fc606e00610839b2c816cea2020cf0dd915",
+      "bytes": 839,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_081_span_aa.fasta",
+      "sha256": "19da4e631bd5c91af9ffd916dda1b1fa5b296ce8620dbb85f2d7ed07e39d3e41",
+      "bytes": 381,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_082_span_nt.fasta",
+      "sha256": "36df1e498551bf69af77df07161e2c763c830714f4d1370988e1af8d29382fea",
+      "bytes": 481,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_082_span_aa.fasta",
+      "sha256": "5a13323f2484f8e91c62baab38b29c14ce65cb9968bc1b42b900d560eb1663a5",
+      "bytes": 259,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_083_span_nt.fasta",
+      "sha256": "8484eed31f0bc654a15070de910c1b64073dad864ee2d927f77e42333e1d6e50",
+      "bytes": 537,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_083_span_aa.fasta",
+      "sha256": "1990dbcc4e0e86c4375ea9b60bf64866c0b574619b07def76b96387a50f14c68",
+      "bytes": 273,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_084_span_nt.fasta",
+      "sha256": "cc03b8028eb14bec35181c7dc4651392928f6e5f7d59fe0fdc7330a25512b5dd",
+      "bytes": 513,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_084_span_aa.fasta",
+      "sha256": "4e515aef2e86c0614cdd5a5949140b9064613c6a10777bf1d5b43fe978f3f4e6",
+      "bytes": 269,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_085_span_nt.fasta",
+      "sha256": "0486ad95027476b408e269d4354ab0eeb4f87608c63074c4f54e3da93e17d5cd",
+      "bytes": 828,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_085_span_aa.fasta",
+      "sha256": "45eebff1f7d8fb6cd6a557f4a3d68a480558333192537e22776ca528a8ffe8a7",
+      "bytes": 374,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_086_span_nt.fasta",
+      "sha256": "5675925f287160ecd3dae65395f0ccab1924efbf4e38e52185cc3865e12f0e30",
+      "bytes": 485,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_086_span_aa.fasta",
+      "sha256": "e5a4f6303f190fbebcbc3fb7a3f844beec794ad29d061943204d0d3d94402fc5",
+      "bytes": 259,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_087_span_nt.fasta",
+      "sha256": "fce26e4c82830fcb0b75b18ee8e59d686432d0e8288b46729b35608b0bb40eb4",
+      "bytes": 800,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_087_span_aa.fasta",
+      "sha256": "d08e51af0737d4bf087b41c7ad3e1ee21587f4f3f7e7a50c05f38c02a619910b",
+      "bytes": 363,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_088_span_nt.fasta",
+      "sha256": "a44849f85ee7da5e0e1d61f3613d5649016f45bd177a6b82b4425747d7277681",
+      "bytes": 452,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_088_span_aa.fasta",
+      "sha256": "a5534aa9e52b07601b25e0c7ea70fba572c0623924ffc38add1bc824c5cfa1ae",
+      "bytes": 244,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_089_span_nt.fasta",
+      "sha256": "8054f604c89802a498e93d2257a37af6eb2e75fe293d6bbfdb43399c048c3883",
+      "bytes": 579,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_089_span_aa.fasta",
+      "sha256": "a3450625ad4dc10fb18358e77de8d9a5221ac719fc75c86f853ced3422bb00d3",
+      "bytes": 290,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_090_span_nt.fasta",
+      "sha256": "87a5c7cdac22300fdf57054fb6a59d3f18471c4edbc98032bd721bf7a90da539",
+      "bytes": 512,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_090_span_aa.fasta",
+      "sha256": "341ff6ad39d1b7b7470fb9d44b257f4917c532907dde572d590029c74cbde2bd",
+      "bytes": 260,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_091_span_nt.fasta",
+      "sha256": "907a87aa0c8baf51c8ae31dd1c59e6dafe2829ac4e243a3e0d2b465953150d02",
+      "bytes": 460,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_091_span_aa.fasta",
+      "sha256": "fa5f8bbd45fd94e33ba6b954a8f58dd7ab4a55e480bb486d4bafe29e78d1a8cc",
+      "bytes": 259,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_092_span_nt.fasta",
+      "sha256": "ae5ee02c4f5177692e0eb5aaf1915db7b231d34d9665bbdab5bddea64ecac4e0",
+      "bytes": 813,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_092_span_aa.fasta",
+      "sha256": "e5e2a1fcd11d2b70d494592624b0fefce2dcda32a7afc7cd4e4df0e8c7525598",
+      "bytes": 363,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_093_span_nt.fasta",
+      "sha256": "9d7f9bb7a88877395b18cbd348e5fb3795df0e0337ba7d5eef08abe710248238",
+      "bytes": 897,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_093_span_aa.fasta",
+      "sha256": "5f15ad230a07cc5c8f86ec28d828ad9d6432b7f8462bc8d807f47c8d693b055d",
+      "bytes": 395,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_094_span_nt.fasta",
+      "sha256": "b2f4c4381d867d81bc6d9317deb19bad406e63e5af4e9cfb34a6f3c6231518e1",
+      "bytes": 786,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_094_span_aa.fasta",
+      "sha256": "4c5e430a5040f6e9b816f62711452924c9ec14c7a699c402109fba0987860df1",
+      "bytes": 357,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_095_span_nt.fasta",
+      "sha256": "c432ca643f7e5dd049c9fc1158b28c4c7c17746a8efe40c661e49af38052dd4d",
+      "bytes": 415,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_095_span_aa.fasta",
+      "sha256": "0b52ed067e3fe67892d5ca9c1016857efd940ce5f9b2591b9f607c5eb825e9c0",
+      "bytes": 234,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_096_span_nt.fasta",
+      "sha256": "12196903886965f6dd9a6117e8dd26fd619440cca963fc1bb834317306b5fe03",
+      "bytes": 445,
+      "n_sequences": 1
+    },
+    {
+      "path": "results\\cut_domain_nt\\clusters\\cluster_096_span_aa.fasta",
+      "sha256": "4c3fa1421fc4b84c3f7d7c7d3a47bc84a36f782d9d5159a45a092534713fa398",
+      "bytes": 246,
+      "n_sequences": 1
+    }
+  ],
+  "stats": {
+    "inputs": {
+      "csv": {
+        "file": "input/archellins_280plus_table_filtered.xlsx",
+        "format": "xlsx",
+        "sheet": "Sheet1",
+        "columns": [
+          "upi",
+          "all_identical_accessions",
+          "Cluster_ID",
+          "length_aa",
+          "organism",
+          "taxid",
+          "kingdom",
+          "phylum",
+          "niche",
+          "nuc_acc",
+          "criteria_met",
+          "flaI_walkerA_exact",
+          "accessory_operon_genes",
+          "tandem_cluster_size",
+          "che_closest_gene",
+          "isoelectric_Point",
+          "acidic_AA_Percent"
+        ],
+        "columns_read": [
+          "upi",
+          "Cluster_ID"
+        ],
+        "columns_not_read": [
+          "all_identical_accessions",
+          "length_aa",
+          "organism",
+          "taxid",
+          "kingdom",
+          "phylum",
+          "niche",
+          "nuc_acc",
+          "criteria_met",
+          "flaI_walkerA_exact",
+          "accessory_operon_genes",
+          "tandem_cluster_size",
+          "che_closest_gene",
+          "isoelectric_Point",
+          "acidic_AA_Percent"
+        ],
+        "n_rows": 430,
+        "n_empty_rows_dropped": 0,
+        "sha256": "f5cfe24d5eff885f9c1bac243a5930fe66d246ae3c992eacbbde3d4dcfe50544",
+        "n_members": 430,
+        "n_clusters": 96,
+        "cluster_ids": "1-96",
+        "cluster_ids_consecutive": true,
+        "numbered_by_size": true,
+        "n_singleton_clusters": 57,
+        "member_id_types": {
+          "uniparc_id": 424,
+          "other": 1,
+          "ncbi_accession_no_version": 5
+        },
+        "member_id_not_upper_case": [],
+        "representative_rule": "first member of the cluster in file order (the list names no representative; label only)",
+        "loader": "lib.cluster_list.load_cluster_list",
+        "expected_checked": {
+          "n_members": 430,
+          "n_clusters": 96
+        }
+      },
+      "folder": {
+        "n_pdb_files": 430,
+        "n_csv_members": 430,
+        "files_equal_csv_members": true,
+        "matched_by": "lib.cluster_list.match_cut_domain_files",
+        "match_facts": {
+          "folder": "input/cut_domains_filtered/cut_domains_filtered",
+          "n_pdb_files": 430,
+          "n_members": 430,
+          "n_members_with_file": 430,
+          "members_without_file": [],
+          "files_not_in_list": [],
+          "not_pdb": [],
+          "duplicate_stems": [],
+          "stem_exactly_as_listed": 256,
+          "stem_differs_in_case_only": 174,
+          "all_members_have_one_file_and_no_other_files": true
+        },
+        "stem_case_differs_from_csv": [
+          "BHU16904",
+          "UPI00000646EB",
+          "UPI00004A3075",
+          "UPI0002631EFA",
+          "UPI000367FEBD",
+          "UPI00037469EE",
+          "UPI000677F3BA",
+          "UPI0009DBA98C",
+          "UPI000AF9FB4A",
+          "UPI000B65737D",
+          "UPI000E35B7A2",
+          "UPI000FFB726A",
+          "UPI0012FE5256",
+          "UPI00147BAE91",
+          "UPI001DAFD45F",
+          "UPI001E1A86F7",
+          "UPI001EABE8BA",
+          "UPI001EABEEF4",
+          "UPI001EAC62ED",
+          "UPI001EC0EC6D",
+          "UPI001F0706FD",
+          "UPI001F0DEB4D",
+          "UPI001F539468",
+          "UPI001F545A4B",
+          "UPI00217D5979",
+          "UPI0021FC8822",
+          "UPI002206626C",
+          "UPI002206D676",
+          "UPI00220AEAD7",
+          "UPI00232AEE92",
+          "UPI00232C2D81",
+          "UPI00232D334D",
+          "UPI00232EA0FB",
+          "UPI00232F57EA",
+          "UPI0023301ACB",
+          "UPI0023302CCE",
+          "UPI00234AA4FD",
+          "UPI002351A9F7",
+          "UPI00236762E5",
+          "UPI0023679DDC",
+          "UPI00237C2F92",
+          "UPI0023E7FDC2",
+          "UPI0023ED7AC0",
+          "UPI002411A4CD",
+          "UPI00241EED39",
+          "UPI00244E05A2",
+          "UPI002461BD4A",
+          "UPI0024ABAF15",
+          "UPI0024BF8C4A",
+          "UPI0024BFD87E",
+          "UPI0024BFE5B5",
+          "UPI0024C02A5C",
+          "UPI0025F58986",
+          "UPI0026034A61",
+          "UPI0026862547",
+          "UPI0026D5C040",
+          "UPI00274F5FD1",
+          "UPI00278FA119",
+          "UPI00279ACE4A",
+          "UPI002814AE4D",
+          "UPI002855194F",
+          "UPI002863B331",
+          "UPI0028957C1D",
+          "UPI0028F6EC21",
+          "UPI002A1B8A58",
+          "UPI002A1C6BBC",
+          "UPI002A21DDC5",
+          "UPI002AC2CE54",
+          "UPI002AD9CBBF",
+          "UPI002B0086A1",
+          "UPI002B00D6E8",
+          "UPI002B011195",
+          "UPI002B017616",
+          "UPI002B021BF8",
+          "UPI002B038BCF",
+          "UPI002B03D5C7",
+          "UPI002B047148",
+          "UPI002B06864E",
+          "UPI002B0EAAFE",
+          "UPI002B98D95E",
+          "UPI002BD3A3F9",
+          "UPI002C56469A",
+          "UPI002CAC6B7E",
+          "UPI002EBB36A0",
+          "UPI002FC3C92D",
+          "UPI0030E77A49",
+          "UPI00315E0866",
+          "UPI003163FDBD",
+          "UPI0031697453",
+          "UPI00316AF7F9",
+          "UPI00316B0E94",
+          "UPI00316E82BD",
+          "UPI00316EB79D",
+          "UPI00316F7CA9",
+          "UPI0031701AC7",
+          "UPI003171C6A6",
+          "UPI0031746C94",
+          "UPI003175CA1E",
+          "UPI0031779DAD",
+          "UPI00317DDE3A",
+          "UPI00317E3160",
+          "UPI00317EB27F",
+          "UPI0031810355",
+          "UPI0031811FC9",
+          "UPI0031B86AC2",
+          "UPI0031D35D84",
+          "UPI003524459B",
+          "UPI003563B5AB",
+          "UPI003568766F",
+          "UPI0035697814",
+          "UPI00356AA176",
+          "UPI00356B9E05",
+          "UPI0035E5B0B5",
+          "UPI0035E96726",
+          "UPI0035E9C8E7",
+          "UPI0035EBBC36",
+          "UPI0035EDDD78",
+          "UPI0036F3033C",
+          "UPI0036F40E8C",
+          "UPI00374D1488",
+          "UPI0037C18D14",
+          "UPI0038846580",
+          "UPI0038FA2B48",
+          "UPI0038FBA028",
+          "UPI003A127BAE",
+          "UPI003A1D0512",
+          "UPI003A3CABCD",
+          "UPI003AD23BB5",
+          "UPI003AD4DEBA",
+          "UPI003B450067",
+          "UPI003B45C3E2",
+          "UPI003B460333",
+          "UPI003B47323B",
+          "UPI003B4763F2",
+          "UPI003B499E32",
+          "UPI003B4DB8C1",
+          "UPI003B561046",
+          "UPI003B9EAB47",
+          "UPI003D3BADD5",
+          "UPI003D59ACFF",
+          "UPI003DA75B06",
+          "UPI003E3C02F3",
+          "UPI003F24ADD3",
+          "UPI00404D6158",
+          "UPI00404F5818",
+          "UPI0040529C27",
+          "UPI004052AE42",
+          "UPI004052B980",
+          "UPI00409FA338",
+          "UPI00416061FA",
+          "UPI0041EC1748",
+          "UPI0042360392",
+          "UPI00423E8833",
+          "UPI00423E93AB",
+          "UPI0042425FDA",
+          "UPI00436262D9",
+          "UPI0043EF4BF8",
+          "UPI0043EFBC34",
+          "UPI0043F0E227",
+          "UPI00440603B5",
+          "UPI00441F9998",
+          "UPI00442009AE",
+          "UPI0044218211",
+          "UPI004421F169",
+          "UPI004422707F",
+          "UPI004432EE74",
+          "UPI004438BAA7",
+          "UPI0045093D59",
+          "UPI004535E855",
+          "UPI004563D18A",
+          "UPI0045C38FD2",
+          "UPI004601DCCA",
+          "UPI00460A798A",
+          "UPI0046171137"
+        ],
+        "folder_listing_sha256": "3274999fafeab68c84197b88adefe05837f92db23d89eebbce8ced0792940351",
+        "folder_listing_format": "sorted lines 'file name<TAB>bytes<TAB>sha256', joined by newline"
+      },
+      "zip_vs_folder": {
+        "zip": "cut_domains_filtered.zip",
+        "zip_present": true,
+        "zip_sha256": "c92c68649590aac31cda958a8baf7c86a3276d8fbcfead45f6f5f69fbfb3518f",
+        "zip_top_level": [
+          "cut_domains_filtered"
+        ],
+        "n_zip_files": 430,
+        "n_folder_files": 430,
+        "only_in_zip": [],
+        "only_in_folder": [],
+        "size_differs": [],
+        "crc32_differs": []
+      },
+      "step15_table": {
+        "file": "results/tables/cut_domains_id_map.csv",
+        "sha256": "470218b247063e1859fc19677c3e035a659788d91d982eb0b2c2b3dff6b0ba20",
+        "manifest": "results/manifests/15_cut_domains_id_map.json",
+        "manifest_present": true,
+        "manifest_run_utc": "2026-12-02T06:57:30+00:00",
+        "listed_as_output": true,
+        "manifest_records_current_sha256": true
+      },
+      "step09_member_table": {
+        "rows": 430,
+        "members_matched": 430,
+        "tree_status": {
+          "leaf_representative": 430
+        },
+        "provenance": {
+          "file": "results/tables/structural_cluster_members_on_trees.csv",
+          "sha256": "c1caa9a60c064fcdcdab99bf6c5993b86355a2ff82baaeb669cec072c37cffeb",
+          "manifest": "results/manifests/09_tree_annotations_archaellin.json",
+          "manifest_present": true,
+          "manifest_run_utc": "2026-12-02T06:58:17+00:00",
+          "listed_as_output": true,
+          "manifest_records_current_sha256": true
+        }
+      }
+    },
+    "n_domains": 430,
+    "n_clusters": 96,
+    "id_types": {
+      "uniparc": 424,
+      "ncbi": 6
+    },
+    "status": {
+      "ok": 430
+    },
+    "failures": [],
+    "translation_checks": {
+      "ok_rows": 430,
+      "cds_check": {
+        "ok": 423,
+        "ok_partial(3prime_partial,1_trailing_nt_untranslated)": 1,
+        "ok_partial(3prime_partial,incomplete_last_codon_translated)": 2,
+        "ok_partial(3prime_partial)": 2,
+        "ok_partial(3prime_partial,2_trailing_nt_untranslated)": 2
+      },
+      "span_check": {
+        "ok": 430
+      },
+      "segments_check": {
+        "ok": 429,
+        "ok_except_structure_mismatches(1)": 1
+      },
+      "all_ok_rows_pass": true
+    },
+    "structure_mismatches": {
+      "UPI000012A85C": {
+        "cluster_id": 22,
+        "status": "ok",
+        "placement_method": "numbering_1_mismatch",
+        "structure_mismatches": "127:structure=T:protein=P",
+        "domain_start": 116,
+        "domain_end": 476,
+        "note": "SEQRES (580 aa) is not identical to the full sequence (580 aa) | no exact placement in the own protein; placed by residue numbering with 1 mismatched residue(s) (at most 1 accepted, USER decision 2026-11-16): protein position 127 structure T / protein P; the other 360 residues are identical at their numbers; nucleotides from the own CDS, checked against the own protein | structure identical to UPI00004A3075 (cluster 22) positions 116-476 (at the file's residue numbers) (the file is placed in its own protein with the recorded mismatch; not re-assigned)"
+      }
+    },
+    "max_structure_mismatches": 1,
+    "gaps": {
+      "n_domains_with_gaps": 88,
+      "ids": [
+        "UPI0002B0E257",
+        "UPI002B011195",
+        "UPI00442009AE",
+        "UPI002B021BF8",
+        "UPI001E10E890",
+        "UPI0012113CF8",
+        "UPI00423E93AB",
+        "UPI0012238BBF",
+        "UPI002B0086A1",
+        "UPI002B038BCF",
+        "UPI0043EF4BF8",
+        "UPI00440603B5",
+        "UPI00121AB4D8",
+        "UPI002B03D5C7",
+        "UPI001D3BAE09",
+        "UPI00120827BF",
+        "UPI002B017616",
+        "UPI00441F9998",
+        "UPI0043F0E227",
+        "UPI0017901353",
+        "UPI001DECC130",
+        "UPI002B156242",
+        "UPI00143202B3",
+        "UPI003563B5AB",
+        "UPI0011E6AEB5",
+        "UPI00351AB1ED",
+        "UPI001438C4D0",
+        "UPI0017D0185D",
+        "UPI000012A869",
+        "UPI0035697814",
+        "UPI00356AA176",
+        "UPI000AC2E603",
+        "UPI0009EE641E",
+        "UPI0044218211",
+        "UPI002B00D6E8",
+        "UPI00423E8833",
+        "UPI001D811018",
+        "UPI002B0470E6",
+        "UPI00121F8F01",
+        "UPI002B034B70",
+        "UPI0044047E52",
+        "UPI0043EFBC34",
+        "UPI002B0394D1",
+        "UPI002A21DDC5",
+        "UPI00316E82BD",
+        "UPI00317DDE3A",
+        "UPI00316B0E94",
+        "UPI003171C6A6",
+        "UPI00460A798A",
+        "UPI0024ABAF15",
+        "UPI002EBB36A0",
+        "UPI002A1B8A58",
+        "UPI0031779DAD",
+        "UPI00317EB27F",
+        "UPI0031810355",
+        "UPI004601DCCA",
+        "UPI0046171137",
+        "UPI001A141B1C",
+        "UPI0001E2E221",
+        "UPI0025F58986",
+        "UPI003B9EAB47",
+        "WP_510979341",
+        "UPI002B06864E",
+        "UPI0003AC318F",
+        "UPI0003C5030B",
+        "UPI002B047148",
+        "UPI001DAFD45F",
+        "UPI0026034A61",
+        "UPI00356B9E05",
+        "UPI003568766F",
+        "UPI003B499E32",
+        "UPI00217D5979",
+        "UPI000012A84D",
+        "UPI0001E14933",
+        "UPI00024E2331",
+        "UPI0008884BB4",
+        "UPI0008897BED",
+        "UPI00088A12C0",
+        "UPI001770C9C0",
+        "UPI0017C24D99",
+        "UPI0018629046",
+        "UPI0021142D6A",
+        "UPI0021158994",
+        "UPI00356200FF",
+        "UPI0035EC8B2C",
+        "UPI003175CA1E",
+        "UPI0037C18D14",
+        "UPI00404D6158"
+      ],
+      "n_gaps_per_domain": {
+        "1": 58,
+        "2": 25,
+        "3": 4,
+        "4": 1
+      },
+      "gap_length_aa": {
+        "n": 124,
+        "min": 1,
+        "median": 35.0,
+        "max": 110,
+        "sum": 4564
+      },
+      "gap_length_aa_distribution": {
+        "1": 5,
+        "2": 1,
+        "7": 1,
+        "9": 2,
+        "11": 1,
+        "15": 1,
+        "16": 1,
+        "18": 2,
+        "19": 1,
+        "21": 1,
+        "25": 3,
+        "26": 5,
+        "27": 1,
+        "28": 3,
+        "29": 4,
+        "30": 7,
+        "31": 7,
+        "32": 3,
+        "33": 7,
+        "34": 3,
+        "35": 6,
+        "36": 5,
+        "37": 6,
+        "38": 5,
+        "39": 3,
+        "40": 2,
+        "41": 4,
+        "42": 3,
+        "43": 3,
+        "44": 1,
+        "46": 1,
+        "47": 1,
+        "48": 1,
+        "49": 1,
+        "50": 1,
+        "52": 1,
+        "54": 1,
+        "56": 1,
+        "58": 1,
+        "59": 1,
+        "60": 1,
+        "61": 3,
+        "62": 3,
+        "63": 4,
+        "64": 2,
+        "66": 1,
+        "70": 1,
+        "90": 1,
+        "110": 1
+      },
+      "n_gap_residues_per_domain": {
+        "n": 88,
+        "min": 1,
+        "median": 47.5,
+        "max": 119,
+        "sum": 4564
+      },
+      "gap_fraction_of_span_max": 0.65
+    },
+    "domain_span_len_aa": {
+      "n": 430,
+      "min": 60,
+      "median": 130.0,
+      "max": 546,
+      "sum": 67361
+    },
+    "placement_method": {
+      "numbering": 429,
+      "numbering_1_mismatch": 1
+    },
+    "numbering_exceptions": [
+      {
+        "domain_id": "UPI000012A85C",
+        "method": "numbering_1_mismatch",
+        "offset": "0",
+        "file_numbers": "116-476",
+        "full_length_span": "116-476"
+      }
+    ],
+    "structure_matches_other_member": {},
+    "seqres_vs_full": {
+      "identical": 428,
+      "seqres_substring_of_full": 1,
+      "differs": 1
+    },
+    "seqres_not_identical": [
+      {
+        "domain_id": "UPI0023302CCE",
+        "seqres_len": 218,
+        "full_len_aa": 421,
+        "seqres_vs_full": "seqres_substring_of_full"
+      },
+      {
+        "domain_id": "UPI000012A85C",
+        "seqres_len": 580,
+        "full_len_aa": 580,
+        "seqres_vs_full": "differs"
+      }
+    ],
+    "n_models": {
+      "1": 430
+    },
+    "non_standard_residues": {},
+    "ncbi_accessions": {
+      "first_accession_kind": {
+        "INSDC": 259,
+        "RefSeq_WP": 152
+      },
+      "no_archaeal_xref_used_all_active": 0,
+      "vs_hits_tsv_ncbi_protein_acc_mapped": {
+        "same": 402,
+        "different": 3
+      },
+      "vs_hits_tsv_differences": {
+        "UPI0001A7788F": "hits.tsv AZF67086.1, step 18 ACX90432.1",
+        "UPI003524459B": "hits.tsv WP_370895833.1, step 18 MEZ3142729.1",
+        "UPI00356B9E05": "hits.tsv XNR42060.1, step 18 MFA4669836.1"
+      },
+      "xref_taxids": 213,
+      "xref_taxids_archaeal": 213,
+      "uniparc_xref_databases": {
+        "EMBLWGS": 431,
+        "RefSeq": 358,
+        "EnsemblBacteria": 280,
+        "UniProtKB/TrEMBL": 223,
+        "EMBL": 142,
+        "PATRIC": 123,
+        "PDB": 93,
+        "EMBL_CON": 18,
+        "SEED": 12,
+        "PRF": 12,
+        "EPO": 7,
+        "UniProtKB/Swiss-Prot": 6,
+        "PIRARC": 2,
+        "PIR": 2,
+        "KIPO": 1
+      }
+    },
+    "cds": {
+      "route": {
+        "ipg": 399,
+        "protein_fasta_cds_na": 1,
+        "fallback_tblastn_ensembl_assembly": 14,
+        "fallback_tblastn_elink_nuccore": 11,
+        "fallback_bvbrc_feature": 5
+      },
+      "ipg_query_not_first_accession": [
+        "UPI0001A7788F"
+      ],
+      "candidates_tried": {
+        "1": 421,
+        "2": 3,
+        "3": 2,
+        "5": 1,
+        "9": 2,
+        "12": 1
+      },
+      "non_first_ipg_candidate": [],
+      "cds_source": {
+        "INSDC": 266,
+        "RefSeq": 134,
+        "Ensembl Bacteria assembly (taxid 1383843)": 1,
+        "Ensembl Bacteria assembly (taxid 1383841)": 1,
+        "Ensembl Bacteria assembly (taxid 337243)": 2,
+        "elink protein->nuccore": 11,
+        "Ensembl Bacteria assembly (taxid 2282129)": 1,
+        "BV-BRC": 5,
+        "Ensembl Bacteria assembly (taxid 1121945)": 1,
+        "Ensembl Bacteria assembly (taxid 1483399)": 1,
+        "Ensembl Bacteria assembly (taxid 1855873)": 1,
+        "Ensembl Bacteria assembly (taxid 1383844)": 1,
+        "Ensembl Bacteria assembly (taxid 1480728)": 1,
+        "Ensembl Bacteria assembly (taxid 2249761)": 1,
+        "Ensembl Bacteria assembly (taxid 2163009)": 1,
+        "Ensembl Bacteria assembly (taxid 1906666)": 2
+      },
+      "with_assembly": 421,
+      "assembly_prefix": {
+        "GCA_": 275,
+        "none": 9,
+        "GCF_": 146
+      },
+      "start_codon": {
+        "ATG": 404,
+        "GTG": 19,
+        "TTG": 5,
+        "ATA": 2
+      },
+      "codon_start": {
+        "1": 430
+      },
+      "partial_cds": {
+        "UPI000C7AD56E": "ok_partial(3prime_partial,1_trailing_nt_untranslated)",
+        "UPI00440603B5": "ok_partial(3prime_partial,incomplete_last_codon_translated)",
+        "UPI002B156242": "ok_partial(3prime_partial)",
+        "UPI002AC2CE54": "ok_partial(3prime_partial,incomplete_last_codon_translated)",
+        "UPI000F19DAE0": "ok_partial(3prime_partial,2_trailing_nt_untranslated)",
+        "UPI001770C9C0": "ok_partial(3prime_partial)",
+        "UPI002C56469A": "ok_partial(3prime_partial,2_trailing_nt_untranslated)"
+      },
+      "domains_with_ambiguous_nt_in_span": {
+        "UPI00440603B5": 1
+      },
+      "cds_with_ambiguous_nt": 3,
+      "without_genomic_coordinates": [],
+      "ipg_n_cds": {
+        "n": 399,
+        "min": 1,
+        "median": 1,
+        "max": 77,
+        "sum": 1006
+      },
+      "ipg_n_cds_bins": {
+        "1": 242,
+        "2-5": 135,
+        "6-20": 17,
+        ">20": 5
+      },
+      "domains_sharing_a_cds": {}
+    },
+    "domain_gc": {
+      "n": 430,
+      "min": 257,
+      "median": 484.5,
+      "max": 662,
+      "sum": 201734,
+      "unit": "per mille"
+    },
+    "taxonomy": {
+      "ok_rows": 430,
+      "taxid": 430,
+      "phylum": 428,
+      "class": 334,
+      "order": 314,
+      "family": 282,
+      "genus": 254,
+      "species": 430,
+      "distinct": {
+        "phylum": 7,
+        "class": 10,
+        "order": 13,
+        "family": 20,
+        "genus": 49,
+        "species": 173
+      },
+      "taxid_source": {
+        "nucleotide_record": 430
+      },
+      "ipg_organism_differs_from_nucleotide_record": 3,
+      "protein_taxid_differs": 44,
+      "protein_taxid_differs_wp": 44,
+      "no_phylum": {
+        "UPI0003C5030B": "uncultured archaeon A07HN63",
+        "UPI003B499E32": "archaeon"
+      },
+      "no_species": {},
+      "phylum_counts": {
+        "Methanobacteriota": 283,
+        "Thermoproteota": 39,
+        "Thermoplasmatota": 39,
+        "Candidatus Woesearchaeota": 35,
+        "Nanobdellota": 30,
+        "(none)": 2,
+        "Candidatus Parvarchaeota": 1,
+        "Candidatus Bathyarchaeota": 1
+      }
+    },
+    "clusters": {
+      "n_clusters": 96,
+      "clusters_with_all_members_ok": 96,
+      "singletons": 57
+    },
+    "step15_cross_check": {
+      "counts": {
+        "agree: uniparc_id same, domain same": 313,
+        "not_in_step15": 115,
+        "agree: uniparc_id same, domain not in step 15": 1,
+        "disagree: uniparc_id same, domain differs": 1
+      },
+      "disagreements": {
+        "UPI00024E2331": "disagree(uniparc_id same; domain differs (15=116-231 18=75-231); matched by file_name)"
+      }
+    },
+    "uniprot_releases": {
+      "2026_03 (02-September-2026)": 636,
+      "2026_04 (04-November-2026)": 226
+    },
+    "requests": {
+      "by_endpoint": {
+        "ncbi_eutils  db=": {
+          "n_distinct_requests": 34,
+          "first_retrieval_utc_min": "2026-11-30T11:16:55+00:00",
+          "first_retrieval_utc_max": "2026-11-30T11:41:54+00:00",
+          "n_without_log_record": 0
+        },
+        "ncbi_eutils dataset_report db=": {
+          "n_distinct_requests": 12,
+          "first_retrieval_utc_min": "2026-11-30T11:13:42+00:00",
+          "first_retrieval_utc_max": "2026-11-30T11:14:01+00:00",
+          "n_without_log_record": 0
+        },
+        "ncbi_eutils efetch.fcgi db=ipg rettype=ipg": {
+          "n_distinct_requests": 121,
+          "first_retrieval_utc_min": "2026-10-18T15:23:35+00:00",
+          "first_retrieval_utc_max": "2026-11-30T09:47:34+00:00",
+          "n_without_log_record": 0
+        },
+        "ncbi_eutils efetch.fcgi db=nuccore rettype=fasta": {
+          "n_distinct_requests": 416,
+          "first_retrieval_utc_min": "2026-11-15T11:06:28+00:00",
+          "first_retrieval_utc_max": "2026-11-30T11:42:24+00:00",
+          "n_without_log_record": 0
+        },
+        "ncbi_eutils efetch.fcgi db=nuccore rettype=gb": {
+          "n_distinct_requests": 4,
+          "first_retrieval_utc_min": "2026-12-02T07:20:16+00:00",
+          "first_retrieval_utc_max": "2026-12-02T07:20:47+00:00",
+          "n_without_log_record": 0
+        },
+        "ncbi_eutils efetch.fcgi db=protein rettype=fasta": {
+          "n_distinct_requests": 1,
+          "first_retrieval_utc_min": "2026-12-02T07:16:18+00:00",
+          "first_retrieval_utc_max": "2026-12-02T07:16:18+00:00",
+          "n_without_log_record": 0
+        },
+        "ncbi_eutils efetch.fcgi db=protein rettype=fasta_cds_na": {
+          "n_distinct_requests": 1,
+          "first_retrieval_utc_min": "2026-11-30T09:47:37+00:00",
+          "first_retrieval_utc_max": "2026-11-30T09:47:37+00:00",
+          "n_without_log_record": 0
+        },
+        "ncbi_eutils efetch.fcgi db=protein rettype=gp": {
+          "n_distinct_requests": 1,
+          "first_retrieval_utc_min": "2026-12-02T07:20:03+00:00",
+          "first_retrieval_utc_max": "2026-12-02T07:20:03+00:00",
+          "n_without_log_record": 0
+        },
+        "ncbi_eutils efetch.fcgi db=taxonomy": {
+          "n_distinct_requests": 4,
+          "first_retrieval_utc_min": "2026-12-02T07:16:21+00:00",
+          "first_retrieval_utc_max": "2026-12-02T07:20:49+00:00",
+          "n_without_log_record": 0
+        },
+        "ncbi_eutils elink.fcgi db=assembly": {
+          "n_distinct_requests": 11,
+          "first_retrieval_utc_min": "2026-11-30T11:46:13+00:00",
+          "first_retrieval_utc_max": "2026-11-30T11:47:59+00:00",
+          "n_without_log_record": 0
+        },
+        "ncbi_eutils elink.fcgi db=nuccore": {
+          "n_distinct_requests": 16,
+          "first_retrieval_utc_min": "2026-11-30T11:13:24+00:00",
+          "first_retrieval_utc_max": "2026-11-30T11:42:22+00:00",
+          "n_without_log_record": 0
+        },
+        "ncbi_eutils esummary.fcgi db=assembly": {
+          "n_distinct_requests": 10,
+          "first_retrieval_utc_min": "2026-11-30T11:46:14+00:00",
+          "first_retrieval_utc_max": "2026-11-30T11:47:59+00:00",
+          "n_without_log_record": 0
+        },
+        "ncbi_eutils esummary.fcgi db=nuccore": {
+          "n_distinct_requests": 16,
+          "first_retrieval_utc_min": "2026-11-30T11:22:15+00:00",
+          "first_retrieval_utc_max": "2026-11-30T11:42:22+00:00",
+          "n_without_log_record": 0
+        },
+        "ncbi_eutils esummary.fcgi db=protein": {
+          "n_distinct_requests": 3,
+          "first_retrieval_utc_min": "2026-12-02T07:19:21+00:00",
+          "first_retrieval_utc_max": "2026-12-02T07:19:24+00:00",
+          "n_without_log_record": 0
+        },
+        "ncbi_eutils json db=": {
+          "n_distinct_requests": 15,
+          "first_retrieval_utc_min": "2026-11-30T11:14:58+00:00",
+          "first_retrieval_utc_max": "2026-11-30T11:42:21+00:00",
+          "n_without_log_record": 0
+        },
+        "ncbi_eutils species_EnsemblBacteria.txt db=": {
+          "n_distinct_requests": 1,
+          "first_retrieval_utc_min": "2026-11-30T11:16:51+00:00",
+          "first_retrieval_utc_max": "2026-11-30T11:16:51+00:00",
+          "n_without_log_record": 0
+        },
+        "uniprot rest (uniparc)": {
+          "n_distinct_requests": 862,
+          "first_retrieval_utc_min": "2026-11-03T15:07:33+00:00",
+          "first_retrieval_utc_max": "2026-11-29T11:44:34+00:00",
+          "n_without_log_record": 0
+        }
+      },
+      "n_distinct_requests_total": 1528,
+      "first_retrieval_window_utc": [
+        "2026-10-18T15:23:35+00:00",
+        "2026-12-02T07:20:49+00:00"
+      ]
+    },
+    "tree_mapping": {
+      "tree_status_all": {
+        "leaf_representative": 430
+      },
+      "tree_status_ok": {
+        "leaf_representative": 430
+      },
+      "ok_with_tree_leaf": 430
+    },
+    "cds_fallback": {
+      "n_members": 30,
+      "n_recovered": 30,
+      "by_route": {
+        "fallback_tblastn_ensembl_assembly": 14,
+        "fallback_tblastn_elink_nuccore": 11,
+        "fallback_bvbrc_feature": 5
+      },
+      "by_status_before": {
+        "no_ncbi_protein": {
+          "n": 19,
+          "recovered": 19
+        },
+        "no_ipg_cds": {
+          "n": 11,
+          "recovered": 11
+        }
+      },
+      "not_recovered": {},
+      "recovered": {
+        "UPI0026CC1AD7": {
+          "route": "fallback_tblastn_ensembl_assembly",
+          "nuc_acc": "NHPE01000105.1",
+          "assembly": "GCA_002252895.1",
+          "n_identical_loci": 1
+        },
+        "UPI0026CDE69E": {
+          "route": "fallback_tblastn_ensembl_assembly",
+          "nuc_acc": "NHPF01000100.1",
+          "assembly": "GCA_002252925.1",
+          "n_identical_loci": 1
+        },
+        "UPI0020CFD583": {
+          "route": "fallback_tblastn_ensembl_assembly",
+          "nuc_acc": "NHOW01000006.1",
+          "assembly": "GCA_002252725.1",
+          "n_identical_loci": 1
+        },
+        "UPI0027DF5CDF": {
+          "route": "fallback_tblastn_elink_nuccore",
+          "nuc_acc": "NZ_JAQLUK010000040.1",
+          "assembly": "GCF_028210945.1",
+          "n_identical_loci": 1
+        },
+        "UPI0026A0D6DC": {
+          "route": "fallback_tblastn_ensembl_assembly",
+          "nuc_acc": "QPLS01000004.1",
+          "assembly": "GCA_003665955.1",
+          "n_identical_loci": 1
+        },
+        "UPI0031833795": {
+          "route": "fallback_tblastn_elink_nuccore",
+          "nuc_acc": "NZ_JAQLUG010000012.1",
+          "assembly": "GCF_028211085.1",
+          "n_identical_loci": 1
+        },
+        "UPI00269F8E55": {
+          "route": "fallback_tblastn_ensembl_assembly",
+          "nuc_acc": "NHOV01000574.1",
+          "assembly": "GCA_002252735.1",
+          "n_identical_loci": 1
+        },
+        "UPI00037C6FD9": {
+          "route": "fallback_bvbrc_feature",
+          "nuc_acc": "ALWQ01000004.1",
+          "assembly": "GCA_000296615.1",
+          "n_identical_loci": 1
+        },
+        "UPI00111BE59A": {
+          "route": "fallback_tblastn_ensembl_assembly",
+          "nuc_acc": "NEDJ01000045.1",
+          "assembly": "GCA_002114285.1",
+          "n_identical_loci": 1
+        },
+        "UPI0026862547": {
+          "route": "fallback_tblastn_ensembl_assembly",
+          "nuc_acc": "NHOB01000339.1",
+          "assembly": "GCA_002727105.1",
+          "n_identical_loci": 1
+        },
+        "UPI0021014BF2": {
+          "route": "fallback_tblastn_ensembl_assembly",
+          "nuc_acc": "NEWJ01000002.1",
+          "assembly": "GCA_002135045.1",
+          "n_identical_loci": 1
+        },
+        "UPI0026992217": {
+          "route": "fallback_tblastn_ensembl_assembly",
+          "nuc_acc": "NHOA01000004.1",
+          "assembly": "GCA_002727125.1",
+          "n_identical_loci": 1
+        },
+        "UPI0026C12609": {
+          "route": "fallback_tblastn_ensembl_assembly",
+          "nuc_acc": "NHOY01000116.1",
+          "assembly": "GCA_002252755.1",
+          "n_identical_loci": 1
+        },
+        "UPI002101674C": {
+          "route": "fallback_tblastn_ensembl_assembly",
+          "nuc_acc": "QMIM01000051.1",
+          "assembly": "GCA_003287355.1",
+          "n_identical_loci": 1
+        },
+        "UPI002814AE4D": {
+          "route": "fallback_tblastn_elink_nuccore",
+          "nuc_acc": "NZ_JAQLUC010000003.1",
+          "assembly": "GCF_028211355.1",
+          "n_identical_loci": 2
+        },
+        "WP_505377257": {
+          "route": "fallback_tblastn_elink_nuccore",
+          "nuc_acc": "NZ_DBOLJD010000023.1",
+          "assembly": "GCF_060552615.1",
+          "n_identical_loci": 1
+        },
+        "WP_498174025": {
+          "route": "fallback_tblastn_elink_nuccore",
+          "nuc_acc": "NZ_DBPRYH010000001.1",
+          "assembly": "GCF_059755435.1",
+          "n_identical_loci": 1
+        },
+        "UPI00300EBE55": {
+          "route": "fallback_tblastn_elink_nuccore",
+          "nuc_acc": "NZ_JBAOJI010000001.1",
+          "assembly": "GCF_037080055.1",
+          "n_identical_loci": 1
+        },
+        "UPI0026D95024": {
+          "route": "fallback_tblastn_ensembl_assembly",
+          "nuc_acc": "QQSB01000002.1",
+          "assembly": "GCA_003602515.1",
+          "n_identical_loci": 1
+        },
+        "UPI000AC2E603": {
+          "route": "fallback_bvbrc_feature",
+          "nuc_acc": "BBBE01000002.1",
+          "assembly": "GCF_001315905.1",
+          "n_identical_loci": 1
+        },
+        "UPI0009EE641E": {
+          "route": "fallback_bvbrc_feature",
+          "nuc_acc": "CP014750.1",
+          "assembly": "GCA_001592435.1",
+          "n_identical_loci": 1
+        },
+        "UPI003EB817D9": {
+          "route": "fallback_tblastn_elink_nuccore",
+          "nuc_acc": "NZ_JBLZNJ010000003.1",
+          "assembly": "GCF_051194155.1",
+          "n_identical_loci": 1
+        },
+        "WP_496641157": {
+          "route": "fallback_tblastn_elink_nuccore",
+          "nuc_acc": "NZ_JBSPSR010000004.1",
+          "assembly": "GCF_059623105.1",
+          "n_identical_loci": 1
+        },
+        "UPI0025A42AF4": {
+          "route": "fallback_tblastn_elink_nuccore",
+          "nuc_acc": "NZ_JAKRVY010000008.1",
+          "assembly": "GCF_023638055.1",
+          "n_identical_loci": 1
+        },
+        "WP_510979341": {
+          "route": "fallback_tblastn_elink_nuccore",
+          "nuc_acc": "NZ_DBQHJB010000395.1",
+          "assembly": "",
+          "n_identical_loci": 1
+        },
+        "UPI00029A2FE8": {
+          "route": "fallback_bvbrc_feature",
+          "nuc_acc": "AJLF01000001.1",
+          "assembly": "GCA_000258515.1",
+          "n_identical_loci": 1
+        },
+        "UPI00268BDDE5": {
+          "route": "fallback_tblastn_ensembl_assembly",
+          "nuc_acc": "QMTW01000134.1",
+          "assembly": "GCA_003663625.1",
+          "n_identical_loci": 1
+        },
+        "UPI0026CE19F0": {
+          "route": "fallback_tblastn_ensembl_assembly",
+          "nuc_acc": "QMTY01000006.1",
+          "assembly": "GCA_003650025.1",
+          "n_identical_loci": 1
+        },
+        "UPI0009F84009": {
+          "route": "fallback_bvbrc_feature",
+          "nuc_acc": "LLYW01000040.1",
+          "assembly": "GCF_001484195.1",
+          "n_identical_loci": 1
+        },
+        "UPI00356200FF": {
+          "route": "fallback_tblastn_elink_nuccore",
+          "nuc_acc": "NZ_JARRIA010000001.1",
+          "assembly": "GCF_041648035.1",
+          "n_identical_loci": 1
+        }
+      },
+      "tried": {
+        "UPI0026CC1AD7": [
+          "Ensembl Bacteria assembly (taxid 1383843) GCA_002252895.1: GCA_002252895.1: 1 verified locus/loci"
+        ],
+        "UPI0026CDE69E": [
+          "Ensembl Bacteria assembly (taxid 1383841) GCA_002252925.1: GCA_002252925.1: 1 verified locus/loci"
+        ],
+        "UPI0020CFD583": [
+          "elink WP_254921723.1 -> nuccore: none",
+          "NCBI Datasets taxid 337243: 47 genomes (94 assemblies) > 10, not searched",
+          "Ensembl Bacteria assembly (taxid 337243) GCA_002252725.1: GCA_002252725.1: 1 verified locus/loci"
+        ],
+        "UPI0027DF5CDF": [
+          "elink WP_308203723.1 -> nuccore NZ_JAQLUK010000040.1: elink_WP_308203723.1: 1 verified locus/loci"
+        ],
+        "UPI0026A0D6DC": [
+          "elink WP_369333401.1 -> nuccore: none",
+          "Ensembl Bacteria assembly (taxid 2282129) GCA_003665955.1: GCA_003665955.1: 1 verified locus/loci"
+        ],
+        "UPI0031833795": [
+          "elink WP_342766239.1 -> nuccore NZ_JAQLUG010000012.1: elink_WP_342766239.1: 1 verified locus/loci"
+        ],
+        "UPI00269F8E55": [
+          "NCBI Datasets taxid 337243: 47 genomes (94 assemblies) > 10, not searched",
+          "Ensembl Bacteria assembly (taxid 337243) GCA_002252725.1: GCA_002252725.1: no verified full-length locus (238 records, 2 HSPs, 0 full-length)",
+          "Ensembl Bacteria assembly (taxid 337243) GCA_002252735.1: GCA_002252735.1: 1 verified locus/loci"
+        ],
+        "UPI00037C6FD9": [
+          "BV-BRC fig|1194088.4.peg.1627 (genome 1194088.4, GCA_000296615.1): translation identical; same bases in GenBank ALWQ01000004.1"
+        ],
+        "UPI00111BE59A": [
+          "elink WP_139835083.1 -> nuccore: none",
+          "NCBI Datasets taxid 337243: 47 genomes (94 assemblies) > 10, not searched",
+          "Ensembl Bacteria assembly (taxid 337243) GCA_002252725.1: GCA_002252725.1: no verified full-length locus (238 records, 2 HSPs, 0 full-length)",
+          "Ensembl Bacteria assembly (taxid 337243) GCA_002252735.1: GCA_002252735.1: no verified full-length locus (1033 records, 5 HSPs, 0 full-length)",
+          "Ensembl Bacteria assembly (taxid 337243) GCA_002252805.1: GCA_002252805.1: no verified full-length locus (154 records, 3 HSPs, 0 full-length)",
+          "Ensembl Bacteria assembly (taxid 337243) GCA_002252815.1: GCA_002252815.1: no verified full-length locus (83 records, 4 HSPs, 0 full-length)",
+          "Ensembl Bacteria assembly (taxid 337243) GCA_002252835.1: GCA_002252835.1: no verified full-length locus (120 records, 3 HSPs, 0 full-length)",
+          "Ensembl Bacteria assembly (taxid 337243) GCA_002252865.1: GCA_002252865.1: no verified full-length locus (28 records, 3 HSPs, 0 full-length)",
+          "Ensembl Bacteria assembly (taxid 337243) GCA_002252875.1: GCA_002252875.1: no verified full-length locus (73 records, 2 HSPs, 0 full-length)",
+          "Ensembl Bacteria assembly (taxid 337243) GCA_004126515.1: GCA_004126515.1: no verified full-length locus (3 records, 2 HSPs, 0 full-length)",
+          "Ensembl Bacteria assembly (taxid 337243) GCA_900188075.1: GCA_900188075.1: no verified full-length locus (49 records, 2 HSPs, 0 full-length)",
+          "Ensembl Bacteria assembly (taxid 1121945) GCA_002114285.1: GCA_002114285.1: 1 verified locus/loci"
+        ],
+        "UPI0026862547": [
+          "Ensembl Bacteria assembly (taxid 1483399) GCA_002727105.1: GCA_002727105.1: 1 verified locus/loci"
+        ],
+        "UPI0021014BF2": [
+          "elink WP_255376739.1 -> nuccore: none",
+          "Ensembl Bacteria assembly (taxid 1855873) GCA_002135045.1: GCA_002135045.1: 1 verified locus/loci"
+        ],
+        "UPI0026992217": [
+          "Ensembl Bacteria assembly (taxid 1383844) GCA_002727125.1: GCA_002727125.1: 1 verified locus/loci"
+        ],
+        "UPI0026C12609": [
+          "Ensembl Bacteria assembly (taxid 1480728) GCA_002252755.1: GCA_002252755.1: 1 verified locus/loci"
+        ],
+        "UPI002101674C": [
+          "elink WP_255417656.1 -> nuccore: none",
+          "Ensembl Bacteria assembly (taxid 2249761) GCA_003287355.1: GCA_003287355.1: 1 verified locus/loci"
+        ],
+        "UPI002814AE4D": [
+          "elink WP_309243325.1 -> nuccore NZ_JAQLUD010000003.1,NZ_JAQLUC010000003.1: elink_WP_309243325.1: 2 verified locus/loci (NZ_JAQLUC010000003.1:82300-83235(+); NZ_JAQLUD010000003.1:322596-323531(-); the first is used)"
+        ],
+        "WP_505377257": [
+          "elink WP_505377257.1 -> nuccore NZ_DBOLJD010000023.1: elink_WP_505377257.1: 1 verified locus/loci"
+        ],
+        "WP_498174025": [
+          "elink WP_498174025.1 -> nuccore NZ_DBPRYH010000001.1: elink_WP_498174025.1: 1 verified locus/loci"
+        ],
+        "UPI00300EBE55": [
+          "elink WP_336325476.1 -> nuccore NZ_JBAOJI010000001.1: elink_WP_336325476.1: 1 verified locus/loci"
+        ],
+        "UPI0026D95024": [
+          "NCBI Datasets taxid 2163009: 391 genomes (391 assemblies) > 10, not searched",
+          "Ensembl Bacteria assembly (taxid 2163009) GCA_003324635.1: GCA_003324635.1: no verified full-length locus (20 records, 1 HSPs, 0 full-length)",
+          "Ensembl Bacteria assembly (taxid 2163009) GCA_003602395.1: GCA_003602395.1: no verified full-length locus (119 records, 2 HSPs, 0 full-length)",
+          "Ensembl Bacteria assembly (taxid 2163009) GCA_003602405.1: GCA_003602405.1: no verified full-length locus (132 records, 1 HSPs, 0 full-length)",
+          "Ensembl Bacteria assembly (taxid 2163009) GCA_003602415.1: GCA_003602415.1: no verified full-length locus (22 records, 2 HSPs, 0 full-length)",
+          "Ensembl Bacteria assembly (taxid 2163009) GCA_003602455.1: GCA_003602455.1: no verified full-length locus (144 records, 2 HSPs, 0 full-length)",
+          "Ensembl Bacteria assembly (taxid 2163009) GCA_003602475.1: GCA_003602475.1: no verified full-length locus (53 records, 2 HSPs, 0 full-length)",
+          "Ensembl Bacteria assembly (taxid 2163009) GCA_003602485.1: GCA_003602485.1: no verified full-length locus (97 records, 2 HSPs, 0 full-length)",
+          "Ensembl Bacteria assembly (taxid 2163009) GCA_003602515.1: GCA_003602515.1: 1 verified locus/loci"
+        ],
+        "UPI000AC2E603": [
+          "BV-BRC fig|523851.4.peg.982 (genome 523851.4, GCF_001315905.1): translation identical; same bases in GenBank BBBE01000002.1"
+        ],
+        "UPI0009EE641E": [
+          "BV-BRC fig|53952.4.peg.763 (genome 53952.4, GCA_001592435.1): translation identical; same bases in GenBank CP014750.1"
+        ],
+        "UPI003EB817D9": [
+          "elink WP_435161197.1 -> nuccore NZ_JBLZNJ010000003.1: elink_WP_435161197.1: 1 verified locus/loci"
+        ],
+        "WP_496641157": [
+          "elink WP_496641157.1 -> nuccore NZ_JBSPSR010000004.1: elink_WP_496641157.1: 1 verified locus/loci"
+        ],
+        "UPI0025A42AF4": [
+          "elink WP_289622701.1 -> nuccore NZ_JAKRVY010000008.1: elink_WP_289622701.1: 1 verified locus/loci"
+        ],
+        "WP_510979341": [
+          "elink WP_510979341.1 -> nuccore NZ_DBQHJB010000395.1: elink_WP_510979341.1: 1 verified locus/loci"
+        ],
+        "UPI00029A2FE8": [
+          "BV-BRC fig|1151117.4.peg.402 (genome 1151117.4, GCA_000258515.1): translation identical; same bases in GenBank AJLF01000001.1"
+        ],
+        "UPI00268BDDE5": [
+          "NCBI Datasets taxid 1906666: 1000 genomes (1795 assemblies) > 10, not searched",
+          "Ensembl Bacteria assembly (taxid 1906666) GCA_003649695.1: GCA_003649695.1: no verified full-length locus (261 records, 0 HSPs, 0 full-length)",
+          "Ensembl Bacteria assembly (taxid 1906666) GCA_003649765.1: GCA_003649765.1: no verified full-length locus (435 records, 0 HSPs, 0 full-length)",
+          "Ensembl Bacteria assembly (taxid 1906666) GCA_003649845.1: GCA_003649845.1: no verified full-length locus (273 records, 0 HSPs, 0 full-length)",
+          "Ensembl Bacteria assembly (taxid 1906666) GCA_003650025.1: GCA_003650025.1: no verified full-length locus (248 records, 3 HSPs, 0 full-length)",
+          "Ensembl Bacteria assembly (taxid 1906666) GCA_003650965.1: GCA_003650965.1: no verified full-length locus (367 records, 0 HSPs, 0 full-length)",
+          "Ensembl Bacteria assembly (taxid 1906666) GCA_003650975.1: GCA_003650975.1: no verified full-length locus (313 records, 0 HSPs, 0 full-length)",
+          "Ensembl Bacteria assembly (taxid 1906666) GCA_003651145.1: GCA_003651145.1: no verified full-length locus (322 records, 0 HSPs, 0 full-length)",
+          "Ensembl Bacteria assembly (taxid 1906666) GCA_003663625.1: GCA_003663625.1: 1 verified locus/loci"
+        ],
+        "UPI0026CE19F0": [
+          "NCBI Datasets taxid 1906666: 1000 genomes (1795 assemblies) > 10, not searched",
+          "Ensembl Bacteria assembly (taxid 1906666) GCA_003649695.1: GCA_003649695.1: no verified full-length locus (261 records, 0 HSPs, 0 full-length)",
+          "Ensembl Bacteria assembly (taxid 1906666) GCA_003649765.1: GCA_003649765.1: no verified full-length locus (435 records, 0 HSPs, 0 full-length)",
+          "Ensembl Bacteria assembly (taxid 1906666) GCA_003649845.1: GCA_003649845.1: no verified full-length locus (273 records, 0 HSPs, 0 full-length)",
+          "Ensembl Bacteria assembly (taxid 1906666) GCA_003650025.1: GCA_003650025.1: 1 verified locus/loci"
+        ],
+        "UPI0009F84009": [
+          "BV-BRC fig|227598.4.peg.2326 (genome 227598.4, GCF_001484195.1): translation identical; same bases in GenBank LLYW01000040.1"
+        ],
+        "UPI00356200FF": [
+          "elink WP_372842726.1 -> nuccore NZ_JARRIA010000001.1: elink_WP_372842726.1: 1 verified locus/loci"
+        ]
+      },
+      "pdb_chain_rebased": {},
+      "genome_downloads": {
+        "data/raw/genomes_cds_fallback/GCA_002252895.1_ASM225289v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/002/252/895/GCA_002252895.1_ASM225289v1/GCA_002252895.1_ASM225289v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:41:25+00:00",
+          "status": 200,
+          "bytes": 1032017,
+          "sha256": "9052faa9495bb2ab53dfc703ca3400503ee50b7daa3c536a96bb90375c81f315"
+        },
+        "data/raw/genomes_cds_fallback/GCA_002252925.1_ASM225292v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/002/252/925/GCA_002252925.1_ASM225292v1/GCA_002252925.1_ASM225292v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:41:30+00:00",
+          "status": 200,
+          "bytes": 1065729,
+          "sha256": "22d3b36077d88776b7aecbb3153128da14224c5e60220a9e647de5728a59669b"
+        },
+        "data/raw/genomes_cds_fallback/GCA_002252725.1_ASM225272v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/002/252/725/GCA_002252725.1_ASM225272v1/GCA_002252725.1_ASM225272v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:39:49+00:00",
+          "status": 200,
+          "bytes": 1066091,
+          "sha256": "2f9a8dee45b613805b4a88b0dcc69b1347ef7b7e928f6d2f997d134881ddac70"
+        },
+        "data/raw/genomes_cds_fallback/GCA_003665955.1_ASM366595v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/003/665/955/GCA_003665955.1_ASM366595v1/GCA_003665955.1_ASM366595v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:39:59+00:00",
+          "status": 200,
+          "bytes": 994554,
+          "sha256": "14f0eecbbf66b4e3f12888e41cf0f8a4496b1b2d0e40d6362d1052f4548a1e98"
+        },
+        "data/raw/genomes_cds_fallback/GCA_002252735.1_ASM225273v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/002/252/735/GCA_002252735.1_ASM225273v1/GCA_002252735.1_ASM225273v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:39:53+00:00",
+          "status": 200,
+          "bytes": 1349177,
+          "sha256": "3e839d8541bda32b1b2e9762b486fceb12b040f957dabb2db4f2416f2eae0b44"
+        },
+        "data/raw/genomes_cds_fallback/GCA_002252805.1_ASM225280v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/002/252/805/GCA_002252805.1_ASM225280v1/GCA_002252805.1_ASM225280v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:40:04+00:00",
+          "status": 200,
+          "bytes": 953981,
+          "sha256": "adfdca8fce17f3a25379dcf240e15091a000ce804d1546d09ae15172f1b12001"
+        },
+        "data/raw/genomes_cds_fallback/GCA_002252815.1_ASM225281v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/002/252/815/GCA_002252815.1_ASM225281v1/GCA_002252815.1_ASM225281v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:40:07+00:00",
+          "status": 200,
+          "bytes": 944192,
+          "sha256": "4ea8c2a2ba699da3238f9b3559de7f468ceca187abc35ab6b6f998b0d16a441a"
+        },
+        "data/raw/genomes_cds_fallback/GCA_002252835.1_ASM225283v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/002/252/835/GCA_002252835.1_ASM225283v1/GCA_002252835.1_ASM225283v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:40:10+00:00",
+          "status": 200,
+          "bytes": 1014748,
+          "sha256": "94f85e68eccfefbce7f307e8c287a0fe8514d1d5a1a3b7b3a023fda7c7084cae"
+        },
+        "data/raw/genomes_cds_fallback/GCA_002252865.1_ASM225286v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/002/252/865/GCA_002252865.1_ASM225286v1/GCA_002252865.1_ASM225286v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:40:13+00:00",
+          "status": 200,
+          "bytes": 595796,
+          "sha256": "f6a9a14e90b56921ad7e882ecf8b749b23c35395c568beb565b9035a6f3aa6e2"
+        },
+        "data/raw/genomes_cds_fallback/GCA_002252875.1_ASM225287v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/002/252/875/GCA_002252875.1_ASM225287v1/GCA_002252875.1_ASM225287v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:40:16+00:00",
+          "status": 200,
+          "bytes": 932169,
+          "sha256": "8d046ac0f0974d53a4c71c006a4558dfdd5ce6665bcf9b68af6d12af7824e4ec"
+        },
+        "data/raw/genomes_cds_fallback/GCA_004126515.1_ASM412651v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/004/126/515/GCA_004126515.1_ASM412651v1/GCA_004126515.1_ASM412651v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:40:20+00:00",
+          "status": 200,
+          "bytes": 1057361,
+          "sha256": "27ca97969b4e763c654b08741d1e7cf4dbd34769118d70b5bc85b153a6a24711"
+        },
+        "data/raw/genomes_cds_fallback/GCA_900188075.1_IMG-taxon_2724679704_annotated_assembly_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/900/188/075/GCA_900188075.1_IMG-taxon_2724679704_annotated_assembly/GCA_900188075.1_IMG-taxon_2724679704_annotated_assembly_genomic.fna.gz",
+          "utc": "2026-11-30T11:40:26+00:00",
+          "status": 200,
+          "bytes": 1045389,
+          "sha256": "c15fc39d22bb76566f3543b74ecac0dde1239ccf431d5d06423896082abbf403"
+        },
+        "data/raw/genomes_cds_fallback/GCA_002114285.1_ASM211428v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/002/114/285/GCA_002114285.1_ASM211428v1/GCA_002114285.1_ASM211428v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:40:29+00:00",
+          "status": 200,
+          "bytes": 1039034,
+          "sha256": "d4a2d84cddc75f848c04fc6dfb1bf7f120f12d3f20fa207a1f31f19683d7410a"
+        },
+        "data/raw/genomes_cds_fallback/GCA_002727105.1_ASM272710v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/002/727/105/GCA_002727105.1_ASM272710v1/GCA_002727105.1_ASM272710v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:40:31+00:00",
+          "status": 200,
+          "bytes": 969586,
+          "sha256": "28342a20b12b6ca57e46643b3401c30f1f76fa9054039e29f0806f699d83703e"
+        },
+        "data/raw/genomes_cds_fallback/GCA_002135045.1_ASM213504v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/002/135/045/GCA_002135045.1_ASM213504v1/GCA_002135045.1_ASM213504v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:39:43+00:00",
+          "status": 200,
+          "bytes": 891002,
+          "sha256": "1934d9dd95a0bd11fe6387d4ae34d1af1d2a585d9834ec846d5b3786fbd9c884"
+        },
+        "data/raw/genomes_cds_fallback/GCA_002727125.1_ASM272712v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/002/727/125/GCA_002727125.1_ASM272712v1/GCA_002727125.1_ASM272712v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:41:22+00:00",
+          "status": 200,
+          "bytes": 1030293,
+          "sha256": "fa8e1ed0e28db451ab2986ba08d9566056ff7de910723e4330e58c43a03c3510"
+        },
+        "data/raw/genomes_cds_fallback/GCA_002252755.1_ASM225275v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/002/252/755/GCA_002252755.1_ASM225275v1/GCA_002252755.1_ASM225275v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:41:09+00:00",
+          "status": 200,
+          "bytes": 1086184,
+          "sha256": "ab4add6520b6cb1ba3ef8bcaafd7c201cf17e3cb081c5fa12653bd95f232dd4a"
+        },
+        "data/raw/genomes_cds_fallback/GCA_003287355.1_ASM328735v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/003/287/355/GCA_003287355.1_ASM328735v1/GCA_003287355.1_ASM328735v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:41:06+00:00",
+          "status": 200,
+          "bytes": 1025818,
+          "sha256": "7c5c3ba5887bd060b2797d11485727522957fcad33d2b0bc509d47c0366833ee"
+        },
+        "data/raw/genomes_cds_fallback/GCA_003324635.1_ASM332463v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/003/324/635/GCA_003324635.1_ASM332463v1/GCA_003324635.1_ASM332463v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:40:34+00:00",
+          "status": 200,
+          "bytes": 530409,
+          "sha256": "fe0ef3e95a084adc8be2103acd77c9e4e9cbd8f0260e46021d57bc977c2f3903"
+        },
+        "data/raw/genomes_cds_fallback/GCA_003602395.1_ASM360239v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/003/602/395/GCA_003602395.1_ASM360239v1/GCA_003602395.1_ASM360239v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:40:36+00:00",
+          "status": 200,
+          "bytes": 538810,
+          "sha256": "d46016feb590465d3328353cc91450dd0dfe2dda0caa52858ceeadefe20a7268"
+        },
+        "data/raw/genomes_cds_fallback/GCA_003602405.1_ASM360240v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/003/602/405/GCA_003602405.1_ASM360240v1/GCA_003602405.1_ASM360240v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:40:39+00:00",
+          "status": 200,
+          "bytes": 556114,
+          "sha256": "f0825e0f548ca15b6400ea99d5750d32a3d563f187031f28e48ca53640682890"
+        },
+        "data/raw/genomes_cds_fallback/GCA_003602415.1_ASM360241v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/003/602/415/GCA_003602415.1_ASM360241v1/GCA_003602415.1_ASM360241v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:40:41+00:00",
+          "status": 200,
+          "bytes": 566464,
+          "sha256": "7d19700f1a71236e2572a6ef16cfde22c6051ec1fb2bb2805ef09194e7d90703"
+        },
+        "data/raw/genomes_cds_fallback/GCA_003602455.1_ASM360245v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/003/602/455/GCA_003602455.1_ASM360245v1/GCA_003602455.1_ASM360245v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:40:44+00:00",
+          "status": 200,
+          "bytes": 559309,
+          "sha256": "f32cb5c9bbb79a00adef431e6324e3b0b72dbe7f6b73f86d6b3be5d79b66f7a9"
+        },
+        "data/raw/genomes_cds_fallback/GCA_003602475.1_ASM360247v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/003/602/475/GCA_003602475.1_ASM360247v1/GCA_003602475.1_ASM360247v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:40:46+00:00",
+          "status": 200,
+          "bytes": 580019,
+          "sha256": "b055cc018696f5c20203866731a437a51fb849288d23aa3aaa59a2923881903a"
+        },
+        "data/raw/genomes_cds_fallback/GCA_003602485.1_ASM360248v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/003/602/485/GCA_003602485.1_ASM360248v1/GCA_003602485.1_ASM360248v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:40:49+00:00",
+          "status": 200,
+          "bytes": 535939,
+          "sha256": "87170616f45a8d0f36e3bee10929be8fa3d0e833e35c84ff4a14e69c1babf165"
+        },
+        "data/raw/genomes_cds_fallback/GCA_003602515.1_ASM360251v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/003/602/515/GCA_003602515.1_ASM360251v1/GCA_003602515.1_ASM360251v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:40:51+00:00",
+          "status": 200,
+          "bytes": 411816,
+          "sha256": "80b3f0dc312281e982b89b420de405709614b1f3ff75ac94cee547d2eb90f8ab"
+        },
+        "data/raw/genomes_cds_fallback/GCA_003649695.1_ASM364969v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/003/649/695/GCA_003649695.1_ASM364969v1/GCA_003649695.1_ASM364969v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:41:33+00:00",
+          "status": 200,
+          "bytes": 405446,
+          "sha256": "7de53de4a18629af3489dabe84ae101e0d2ea4fa596f80eb9d61671be2d80815"
+        },
+        "data/raw/genomes_cds_fallback/GCA_003649765.1_ASM364976v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/003/649/765/GCA_003649765.1_ASM364976v1/GCA_003649765.1_ASM364976v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:41:36+00:00",
+          "status": 200,
+          "bytes": 460839,
+          "sha256": "19a1fe7851a777dd16ee201bbab8df503aacf0f2d07492d0506dc3546c94a243"
+        },
+        "data/raw/genomes_cds_fallback/GCA_003649845.1_ASM364984v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/003/649/845/GCA_003649845.1_ASM364984v1/GCA_003649845.1_ASM364984v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:41:38+00:00",
+          "status": 200,
+          "bytes": 506611,
+          "sha256": "9c1fd17f824c029829aa316f1b370900e0e84eecefd4fbfce3fdf24c447463b3"
+        },
+        "data/raw/genomes_cds_fallback/GCA_003650025.1_ASM365002v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/003/650/025/GCA_003650025.1_ASM365002v1/GCA_003650025.1_ASM365002v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:41:41+00:00",
+          "status": 200,
+          "bytes": 612148,
+          "sha256": "6b18a346a2a8bbc4799ae4313fb57f0ce7b78ff18517f48c5586a271908a89eb"
+        },
+        "data/raw/genomes_cds_fallback/GCA_003650965.1_ASM365096v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/003/650/965/GCA_003650965.1_ASM365096v1/GCA_003650965.1_ASM365096v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:41:47+00:00",
+          "status": 200,
+          "bytes": 395583,
+          "sha256": "789f8a822d33852484b303f2bb4892bfa19cc7dfe40793f007ce81813618159c"
+        },
+        "data/raw/genomes_cds_fallback/GCA_003650975.1_ASM365097v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/003/650/975/GCA_003650975.1_ASM365097v1/GCA_003650975.1_ASM365097v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:41:49+00:00",
+          "status": 200,
+          "bytes": 471844,
+          "sha256": "c7de227efb5fb1a3c1463de4ff13008b90daf242feef115b3d084fc170107fb6"
+        },
+        "data/raw/genomes_cds_fallback/GCA_003651145.1_ASM365114v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/003/651/145/GCA_003651145.1_ASM365114v1/GCA_003651145.1_ASM365114v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:41:52+00:00",
+          "status": 200,
+          "bytes": 385988,
+          "sha256": "7dccbbbbc5ab79118b6047b920b4f27e61ccc882dd09ae2d8a96e2bd5baf2341"
+        },
+        "data/raw/genomes_cds_fallback/GCA_003663625.1_ASM366362v1_genomic.fna.gz": {
+          "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/003/663/625/GCA_003663625.1_ASM366362v1/GCA_003663625.1_ASM366362v1_genomic.fna.gz",
+          "utc": "2026-11-30T11:41:54+00:00",
+          "status": 200,
+          "bytes": 568560,
+          "sha256": "2acc5318c01dfac11cef4fc97851d7c6de5277f18a0734c2b0519f8fbe2f9d50"
+        }
+      },
+      "recovered_hits_among_step11_no_genomic_location": {
+        "n": 30,
+        "hits": [
+          "UPI00029A2FE8",
+          "UPI00037C6FD9",
+          "UPI0009EE641E",
+          "UPI0009F84009",
+          "UPI000AC2E603",
+          "UPI00111BE59A",
+          "UPI0020CFD583",
+          "UPI0021014BF2",
+          "UPI002101674C",
+          "UPI0026862547",
+          "UPI00268BDDE5",
+          "UPI0026992217",
+          "UPI00269F8E55",
+          "UPI0026A0D6DC",
+          "UPI0026C12609",
+          "UPI0026CC1AD7",
+          "UPI0026CDE69E",
+          "UPI0026CE19F0",
+          "UPI0026D95024",
+          "WP_289622701.1",
+          "WP_308203723.1",
+          "WP_309243325.1",
+          "WP_336325476.1",
+          "WP_342766239.1",
+          "WP_372842726.1",
+          "WP_435161197.1",
+          "WP_496641157.1",
+          "WP_498174025.1",
+          "WP_505377257.1",
+          "WP_510979341.1"
+        ],
+        "step11_table": "data/interim/archaellin_records_all.tsv",
+        "n_step11_no_genomic_location": 420
+      }
+    }
+  },
+  "notes": [
+    "UniProt release(s) of the responses: 2026_03 (02-September-2026), 2026_04 (04-November-2026)",
+    "Network responses are frozen at their first retrieval (caches above); retrieval windows in stats.requests (from the cached envelopes and logs/api_calls.jsonl).",
+    "Only 'ok' domains are written to the FASTA files; every one passed the CDS, span and segment translation checks.",
+    "domain_genomic_start < domain_genomic_end on the nucleotide record; strand gives the orientation.",
+    "Placement fallback (USER decision 2026-11-16): a structure without an exact placement in its own protein is accepted when its residue numbers are full-length positions and at most 1 residue differs (placement_method numbering_1_mismatch; the difference is in structure_mismatches); 1 domain(s): UPI000012A85C (127:structure=T:protein=P).",
+    "2026-11-30: re-run on the new cut-domain models (input/cut_domains_filtered/cut_domains_filtered) and cluster file (input/archellins_280plus_table_filtered.xlsx), both from config. The step-15 cross-check reads the current step-15 table (results/tables/cut_domains_id_map.csv); the UniParc -> NCBI cross-check the current data/interim/hits.tsv; the tree columns come from step 09's results/tables/structural_cluster_members_on_trees.csv. The archived old-run files are no longer read.",
+    "Result tables are CSV since 2026-11-30 (lib.common.write_csv; were TSV).",
+    "CDS fallback (2026-11-30, after the user's objection to domains without a CDS): 30 of 30 members without an IPG CDS recovered ({'fallback_tblastn_ensembl_assembly': 14, 'fallback_tblastn_elink_nuccore': 11, 'fallback_bvbrc_feature': 5}); routes and what was tried per member in stats.cds_fallback and the column cds_fallback; genomes stored under data/raw/genomes_cds_fallback/ (URL and first retrieval in a .json beside each file and in logs/api_calls.jsonl).",
+    "PDB-chain entries re-based onto the hit protein containing the chain: none."
+  ],
+  "api_requests": {
+    "live_requests": {
+      "ncbi_eutils": 13
+    },
+    "cache_hits": {
+      "ncbi_eutils": 592,
+      "ensembl_genomes": 1,
+      "ncbi_datasets": 15,
+      "ncbi_ftp_genomes": 41,
+      "bvbrc_api": 15
+    },
+    "cached_responses": {
+      "ncbi_eutils": {
+        "n_distinct_cached_responses": 591,
+        "n_with_logged_first_retrieval": 591,
+        "first_retrieval_utc_min": "2026-10-18T15:23:35+00:00",
+        "first_retrieval_utc_max": "2026-11-30T11:47:59+00:00",
+        "first_retrieval_by_date": {
+          "2026-10-18": 8,
+          "2026-10-19": 111,
+          "2026-11-15": 322,
+          "2026-11-30": 150
+        }
+      },
+      "ensembl_genomes": {
+        "n_distinct_cached_responses": 1,
+        "n_with_logged_first_retrieval": 1,
+        "first_retrieval_utc_min": "2026-11-30T11:16:51+00:00",
+        "first_retrieval_utc_max": "2026-11-30T11:16:51+00:00",
+        "first_retrieval_by_date": {
+          "2026-11-30": 1
+        }
+      },
+      "ncbi_datasets": {
+        "n_distinct_cached_responses": 12,
+        "n_with_logged_first_retrieval": 12,
+        "first_retrieval_utc_min": "2026-11-30T11:13:42+00:00",
+        "first_retrieval_utc_max": "2026-11-30T11:14:01+00:00",
+        "first_retrieval_by_date": {
+          "2026-11-30": 12
+        }
+      },
+      "ncbi_ftp_genomes": {
+        "n_distinct_cached_responses": 34,
+        "n_with_logged_first_retrieval": 34,
+        "first_retrieval_utc_min": "2026-11-30T11:16:55+00:00",
+        "first_retrieval_utc_max": "2026-11-30T11:41:54+00:00",
+        "first_retrieval_by_date": {
+          "2026-11-30": 34
+        }
+      },
+      "bvbrc_api": {
+        "n_distinct_cached_responses": 15,
+        "n_with_logged_first_retrieval": 15,
+        "first_retrieval_utc_min": "2026-11-30T11:14:58+00:00",
+        "first_retrieval_utc_max": "2026-11-30T11:42:21+00:00",
+        "first_retrieval_by_date": {
+          "2026-11-30": 15
+        }
+      }
+    },
+    "cached_id_batches": {
+      "replayed": 122,
+      "new": 0
+    }
+  }
+}

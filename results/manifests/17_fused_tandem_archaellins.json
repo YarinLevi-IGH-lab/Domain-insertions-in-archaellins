@@ -1,0 +1,831 @@
+{
+  "step": "17_fused_tandem_archaellins",
+  "run_utc": "2026-11-24T14:52:46+00:00",
+  "python": "3.11.3",
+  "params": {
+    "scan_set": "hits.tsv minus lib.common.all_trees_excluded (step-07 all-trees stages)",
+    "query_region_aa": {
+      "detector_A_master": {
+        "pi_alignment": 67
+      },
+      "detector_B_window": 67
+    },
+    "detector_A": {
+      "program": "psiblast -in_pssm (BLAST+ 2.17.0)",
+      "pssm": {
+        "pi_alignment": "data\\raw\\psiblast_local\\pi_alignment\\pi_alignment.pssm.19"
+      },
+      "pssm_iteration": {
+        "pi_alignment": 19
+      },
+      "dbsize": 6805557087,
+      "comp_based_stats": 1,
+      "max_hsps": "unlimited (default)",
+      "max_target_seqs": 8020,
+      "report_evalue": 1000.0,
+      "count_evalue": 1.0
+    },
+    "detector_B": {
+      "program": "blastp (BLAST+ 2.17.0)",
+      "query": "own residues 1-67 (+ 67 aa from the first profile copy when it starts after residue 20)",
+      "subject": "own downstream sequence",
+      "database": "all tails, one batch, self pairs kept",
+      "comp_based_stats": 1,
+      "seg": "no",
+      "report_evalue": 10.0,
+      "count_evalue": 0.01
+    },
+    "strong_evalue": 0.0001,
+    "full_coverage": 0.5,
+    "merge_overlap": 0.5,
+    "processing_site_rule": "-1 = first master position 2..25 with G+A >= 80% after a position with R+K+D+E >= 50% (final PSSM, weighted observed percentages)",
+    "processing_sites": {
+      "pi_alignment": {
+        "site": "NRHNNRRG|VVGIESAIVL",
+        "minus1": 18,
+        "G_pct": 55,
+        "A_pct": 37
+      }
+    },
+    "cleavage_site_like": "G or A at -1 and >= 1 K/R/D/E at -4..-2",
+    "kd": {
+      "window": 15,
+      "span_from_anchor": 25,
+      "scale": "Kyte-Doolittle 1982"
+    },
+    "met_search_upstream": 20,
+    "identity": "67-aa windows -12..+54 around anchors; global BLOSUM62, gap -10/-0.5, free end gaps; ident/shorter",
+    "high_identity": 0.5,
+    "spacing_threshold_aa": 160,
+    "spacing_threshold_rule": "floor of the 5th percentile of the length of archaellin-class hits with exactly 1 copy",
+    "split_and_match": {
+      "program": "MMseqs2 18-8cc5c (commit 8cc5ce367b5638c4306c2d7cfc652dd099a4643f) easy-search",
+      "min_seq_id": 0.9,
+      "coverage": 0.8,
+      "cov_mode": "1 (target = partner)",
+      "sensitivity": 5.7,
+      "max_seqs": 20000,
+      "partner_min_length": 160,
+      "taxon": "same taxid, species or genus, or same family with no genus assigned to one of the two (hits_meta.tsv)"
+    },
+    "tiers": {
+      "1 likely fusion": "a fusion-like internal copy that is cleavage-site-like or >= 50% identical to copy 1, AND split and match finds qualifying partners for both units at that junction",
+      "2 possible fusion": "a fusion-like internal copy, without the split-and-match (or motif/identity) support of tier 1",
+      "3 internal helix-like segment only": ">= 2 counted copies, but no internal copy is fusion-like (weak, short, too close, or a self match outside the helix)",
+      "4 sub-threshold internal segment only (not counted)": "one counted copy plus a sub-threshold segment elsewhere; listed so thresholds can be relaxed; not counted as a second copy"
+    },
+    "long_length_flag_aa": 280
+  },
+  "inputs": [
+    {
+      "path": "data\\interim\\hits.tsv",
+      "sha256": "95726268907b8e379452191d3016390dee9a896c1fe0d098b407fb0551005407",
+      "bytes": 1810059,
+      "lines": 7172
+    },
+    {
+      "path": "data\\interim\\hits_meta.tsv",
+      "sha256": "875e3828d57a5b013fa2a1faf8c8c9aac03de2f5ad2d5a23225be548ee9fbd23",
+      "bytes": 2401254,
+      "lines": 7172
+    },
+    {
+      "path": "data\\interim\\hits_full.fasta",
+      "sha256": "4424cb33274cf0fb4d50f260c833c9c8fb6cfb2775c142209e3b1a07e4aeb5fe",
+      "bytes": 1678145,
+      "n_sequences": 7171
+    },
+    {
+      "path": "data\\interim\\annotation_input.tsv",
+      "sha256": "8ef15bbbd7d352a7dd8dbfaf91a8d9e069cf3c1da56fd42f0008383ae959b5a4",
+      "bytes": 286086,
+      "lines": 6869
+    },
+    {
+      "path": "data\\interim\\tandem_archaellins.tsv",
+      "sha256": "d27d7513750257aa96963c63dafdc5907504792e66e4a54d10ef0a07d8ae2d1f",
+      "bytes": 241766,
+      "lines": 6599
+    },
+    {
+      "path": "data\\interim\\reference_structures.tsv",
+      "sha256": "1fc488473d5a732b1a1f11a6da84af94bba27139324ce43efa5c9f420d9803ab",
+      "bytes": 5649,
+      "lines": 13
+    },
+    {
+      "path": "data\\interim\\blastdb_archaea\\identical_groups.tsv.gz",
+      "sha256": "83eb749336e8b25f398719506133f30bdeb795a987014fb4d338cf04325aec74",
+      "bytes": 243885765
+    },
+    {
+      "path": "data\\raw\\psiblast_local\\search_db.json",
+      "sha256": "4b45f9f55cd7e3f0b6c1c5159000cea336197e0e86a74131b2a904c770829323",
+      "bytes": 351
+    },
+    {
+      "path": "results\\annotation\\genomic_context.tsv",
+      "sha256": "851a85319e6f06b2731f14c366dc03946185da7a51072d246a351ca6b9f71079",
+      "bytes": 4920792,
+      "lines": 6869
+    },
+    {
+      "path": "results\\annotation\\ecology.tsv",
+      "sha256": "0873b5ac42de8b9d55f5339f57af0251b909bc320fe1f315a4b099052b5ae8dd",
+      "bytes": 7426481,
+      "lines": 6869
+    },
+    {
+      "path": "results\\psiblast\\psiblast_hits_long.tsv",
+      "sha256": "43ae0c2a7b74946df354a530aac63e5ef4069beae0bc39ce13ccbda82ee6ed8b",
+      "bytes": 24277224,
+      "lines": 138546
+    },
+    {
+      "path": "input\\Alignment.aln",
+      "sha256": "2db09196eca284cba4b23ed8840162fa67380f733375622b23dbd7f84abba9fc",
+      "bytes": 2427
+    },
+    {
+      "path": "data\\interim\\hits_sequence_qc.tsv",
+      "sha256": "7e7715ec08cd6d777bfd4296cfc871add22d8f76ba6c0b1f51eb75a1c1923967",
+      "bytes": 1966049,
+      "lines": 7172
+    },
+    {
+      "path": "data\\raw\\psiblast_local\\pi_alignment\\pi_alignment.pssm.19",
+      "sha256": "6aea13c211faa24a85ab744b239a307d7fd16aa75ca1d0ad3b17b07ad15cd5b8",
+      "bytes": 159578
+    },
+    {
+      "path": "data\\raw\\psiblast_local\\pi_alignment\\pi_alignment.pssm.txt.19",
+      "sha256": "5a588fa1ad6ae730cb4ab9006bf35c1c4e3e8c0360d922bc95081579a9a99f1c",
+      "bytes": 12815
+    }
+  ],
+  "outputs": [
+    {
+      "path": "data\\interim\\fused_tandem_archaellins\\multi_copy_hits.tsv",
+      "sha256": "2b67f9ae4712dce4391473949112fabd048dd45f2af60b79f449e144c2392646",
+      "bytes": 210,
+      "lines": 2
+    },
+    {
+      "path": "results\\tables\\fused_tandem_candidates.csv",
+      "sha256": "41a3742e93eca95554917fc99878d7f88b332ae8d88ba7b83c846fa74ff03cfc",
+      "bytes": 4196,
+      "lines": 6
+    },
+    {
+      "path": "results\\tables\\fused_tandem_copies.csv",
+      "sha256": "f47b20e50083025732763065e368903dc50d4d14dd24af19eac072b7179a5850",
+      "bytes": 3407,
+      "lines": 11
+    },
+    {
+      "path": "results\\tables\\fused_tandem_candidates.fasta",
+      "sha256": "0708eaff24bd04804c3419c11123224f59fd39137e094d48ecb73ad9f16fd614",
+      "bytes": 1968,
+      "n_sequences": 5
+    },
+    {
+      "path": "results\\tables\\fused_tandem_candidates.html",
+      "sha256": "b379a7a27f617c6e1acb9eb01c014cc08a3a032554aadf40f75bdb6eb794ef6a",
+      "bytes": 4846190
+    },
+    {
+      "path": "data\\interim\\fused_tandem_archaellins\\copy_summary_all_hits.tsv",
+      "sha256": "2db3a8e90838016d1cd92d0cb11725644a67bc63ec48a0a4f59cf2e19a5f821d",
+      "bytes": 653632,
+      "lines": 7021
+    },
+    {
+      "path": "data\\interim\\fused_tandem_archaellins\\profile_hsps.tsv",
+      "sha256": "7a0fe85f342b9156619d8486d00ff7d8bdd454d5f47b27270b7c168075564e4e",
+      "bytes": 1278613,
+      "lines": 7022
+    },
+    {
+      "path": "data\\interim\\fused_tandem_archaellins\\self_hsps.tsv",
+      "sha256": "e02f1c2cb0d442e9b4daea26fe7b8b14ccf8bc6a0dd01d0b9811749e497c7ff3",
+      "bytes": 946,
+      "lines": 6
+    },
+    {
+      "path": "data\\interim\\fused_tandem_archaellins\\split_match_hits.tsv",
+      "sha256": "79932197a24df193aaf1e178451b428f4897326a3c4021429c2d1289fc5282d0",
+      "bytes": 684,
+      "lines": 6
+    },
+    {
+      "path": "data\\interim\\fused_tandem_archaellins\\positive_control_synthetic_fusions.tsv",
+      "sha256": "58da2247eb0d3e2e4b1f34a782a68d9d7387493ed3878be8413d6c4633b074b0",
+      "bytes": 700453,
+      "lines": 6299
+    }
+  ],
+  "stats": {
+    "scan_set_residues": 1530132,
+    "expected_chance_A_hsps_per_profile_in_scan_at_count_threshold": 0.00022,
+    "summary": {
+      "n_scanned": 7020,
+      "copies": {
+        "1": 7019,
+        "2": 1
+      },
+      "n_with_ge2_copies": 1,
+      "tiers": {
+        "1 likely fusion": 0,
+        "2 possible fusion": 1,
+        "3 internal helix-like segment only": 0,
+        "4 sub-threshold internal segment only (not counted)": 4
+      },
+      "spacing_threshold_aa": 160
+    },
+    "n_hits_tsv": 7171,
+    "excluded_all_trees": [
+      "5TFY_A",
+      "7OFQ_B",
+      "8QX4_A",
+      "8RH5_A",
+      "9EQ7_A",
+      "AAB32838.1",
+      "CAA28975.1",
+      "ELY70779.1",
+      "EMA34408.1",
+      "ERH00312.1",
+      "ERH01445.1",
+      "ESS02776.1",
+      "KAA0004699.1",
+      "KAA0015237.1",
+      "KUL00951.1",
+      "PBO84724.1",
+      "PKL54918.1",
+      "RLF51632.1",
+      "RLF85343.1",
+      "RLF86736.1",
+      "RLG79850.1",
+      "RLG93666.1",
+      "TFH14854.1",
+      "TKX62690.1",
+      "TKX82482.1",
+      "TKX84050.1",
+      "UPI000AB4629A",
+      "UPI000AB83C85",
+      "UPI000AE7C5AF",
+      "UPI000B253F9E",
+      "UPI000C3818AC",
+      "UPI000C49D58B",
+      "UPI000C4B3407",
+      "UPI000C50A65F",
+      "UPI000C51BB7B",
+      "UPI000C53AC07",
+      "UPI000C551149",
+      "UPI000C573AD9",
+      "UPI000C5BE4DF",
+      "UPI000C5CC412",
+      "UPI000C5E0149",
+      "UPI000C6BD8FD",
+      "UPI001323E6C3",
+      "UPI00175EA64D",
+      "UPI0017BFC00B",
+      "UPI0017D138B1",
+      "UPI0017EAF9C2",
+      "UPI0018059BEA",
+      "UPI00182442A0",
+      "UPI0018453457",
+      "UPI0019DFB1BE",
+      "UPI001B6BBCC3",
+      "UPI001D27EA4D",
+      "UPI001D760E97",
+      "UPI0023889594",
+      "UPI0023A5F01A",
+      "UPI00246DC4D3",
+      "UPI0026545672",
+      "UPI0027604B1B",
+      "UPI0027633B27",
+      "UPI00280784AC",
+      "UPI002A15295C",
+      "UPI002A473662",
+      "UPI002B132463",
+      "UPI002B175404",
+      "UPI002B7B54BF",
+      "UPI002BC647B0",
+      "UPI002BF31F9C",
+      "UPI002C19B1A9",
+      "UPI002C8ADD85",
+      "UPI002CBBC919",
+      "UPI002E9B505F",
+      "UPI002EC37DC0",
+      "UPI002F01A70D",
+      "UPI00312AF0AA",
+      "UPI003170F25A",
+      "UPI0031724D01",
+      "UPI0031774214",
+      "UPI0031798BB7",
+      "UPI0032925616",
+      "UPI003292D3F8",
+      "UPI003479498D",
+      "UPI0034B6CD7F",
+      "UPI0035E848CF",
+      "UPI003619772E",
+      "UPI00375A5514",
+      "UPI00375AF256",
+      "UPI003778B06D",
+      "UPI00378210E3",
+      "UPI00391FEEC8",
+      "UPI003A06F57D",
+      "UPI003C5A808A",
+      "UPI003C5C46CC",
+      "UPI003C913D9F",
+      "UPI003E956F83",
+      "UPI0041D28DE4",
+      "UPI004248CFDE",
+      "UPI00425C6CB4",
+      "UPI00439C1037",
+      "UPI0043EB3A2C",
+      "UPI0043ED3E2C",
+      "UPI0043EE54E6",
+      "UPI0043EEF00D",
+      "UPI0043F13642",
+      "UPI0044042959",
+      "UPI004408AB7B",
+      "UPI00440DDFFA",
+      "UPI0044251FA7",
+      "UPI0044259C15",
+      "UPI00448A2628",
+      "UPI00449F1F53",
+      "UPI004516BCAB",
+      "UPI00451C6821",
+      "UPI004523A499",
+      "UPI004537306B",
+      "UPI004569F5E6",
+      "UPI004574DF97",
+      "UPI0045B1A307",
+      "UPI0045E681C1",
+      "UPI00469EFB16",
+      "UPI0046A84569",
+      "UPI0046BEB9D9",
+      "WP_005577755.1",
+      "WP_082229494.1",
+      "WP_089649823.1",
+      "WP_089650163.1",
+      "WP_089676151.1",
+      "WP_089676152.1",
+      "WP_101477168.1",
+      "WP_101932248.1",
+      "WP_115821745.1",
+      "WP_121571358.1",
+      "WP_121598601.1",
+      "WP_179208111.1",
+      "WP_256948863.1",
+      "WP_268541811.1",
+      "WP_271970541.1",
+      "WP_288070943.1",
+      "WP_290899719.1",
+      "WP_292461140.1",
+      "WP_305309584.1",
+      "WP_342788072.1",
+      "WP_343241276.1",
+      "WP_367184466.1",
+      "WP_382269280.1",
+      "WP_424416734.1",
+      "WP_435070318.1",
+      "WP_456365569.1",
+      "WP_456369931.1",
+      "WP_456444237.1",
+      "WP_496365306.1"
+    ],
+    "copies_overall": {
+      "1": 7019,
+      "2": 1
+    },
+    "copies_by_best_ref_class": {
+      "archaellin": {
+        "0": 0,
+        "1": 6945,
+        "2": 1,
+        ">=3": 0
+      },
+      "none": {
+        "0": 0,
+        "1": 74,
+        "2": 0,
+        ">=3": 0
+      }
+    },
+    "copies_by_length_bin": {
+      "150-279": {
+        "0": 0,
+        "1": 5966,
+        "2": 0,
+        ">=3": 0
+      },
+      "280-499": {
+        "0": 0,
+        "1": 695,
+        "2": 1,
+        ">=3": 0
+      },
+      "500-999": {
+        "0": 0,
+        "1": 27,
+        "2": 0,
+        ">=3": 0
+      },
+      "< 150": {
+        "0": 0,
+        "1": 331,
+        "2": 0,
+        ">=3": 0
+      }
+    },
+    "copies_by_ge_280_aa": {
+      "< 280": {
+        "0": 0,
+        "1": 6297,
+        "2": 0,
+        ">=3": 0
+      },
+      ">= 280": {
+        "0": 0,
+        "1": 722,
+        "2": 1,
+        ">=3": 0
+      }
+    },
+    "ge2_copies": {
+      "n": 1,
+      "n_ge_280_aa": 1,
+      "proteins": [
+        "UPI003615F495"
+      ],
+      "archaellin_class_ge_280_aa_hits": 720,
+      "ge2_among_archaellin_class_ge_280_aa": 1
+    },
+    "tiers": {
+      "1 likely fusion": {
+        "n": 0,
+        "proteins": [],
+        "n_ge_280_aa": 0,
+        "archaellin_class_ge_280_aa": 0
+      },
+      "2 possible fusion": {
+        "n": 1,
+        "proteins": [
+          "UPI003615F495"
+        ],
+        "n_ge_280_aa": 1,
+        "archaellin_class_ge_280_aa": 1
+      },
+      "3 internal helix-like segment only": {
+        "n": 0,
+        "proteins": [],
+        "n_ge_280_aa": 0,
+        "archaellin_class_ge_280_aa": 0
+      },
+      "4 sub-threshold internal segment only (not counted)": {
+        "n": 4,
+        "proteins": [
+          "UPI0026B4E6B3",
+          "WP_013905976.1",
+          "WP_297491441.1",
+          "WP_456365570.1"
+        ],
+        "n_ge_280_aa": 1,
+        "archaellin_class_ge_280_aa": 1
+      }
+    },
+    "zero_copy_hits_by_class": {},
+    "first_copy_start": {
+      "1-20": 6768,
+      "21-100": 251,
+      ">100": 1
+    },
+    "first_copy_processing_site_by_class": {
+      "archaellin": {
+        "n": 6946,
+        "cleavage_site_like": 0.945,
+        "G_at_minus1": 0.661,
+        "A_at_minus1": 0.309,
+        "kd_max15_median": 3.16
+      },
+      "none": {
+        "n": 74,
+        "cleavage_site_like": 0.77,
+        "G_at_minus1": 0.135,
+        "A_at_minus1": 0.635,
+        "kd_max15_median": 2.79
+      }
+    },
+    "subthreshold_segments": {
+      "n_hits_with_any": 4,
+      "n_hits_1_copy_plus_subthreshold": 4
+    },
+    "detector_A": {
+      "n_hsps": 7021,
+      "n_sequences": 7020,
+      "n_hsps_counted": 7021,
+      "n_sequences_counted": 7020,
+      "n_sequences_with_2plus_hsps_same_profile": 1,
+      "evalue_vs_search_final_iteration": {
+        "pi_alignment": {
+          "n": 6991,
+          "median_log10_ratio": 0.0,
+          "q05_q95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "detector_B": {
+      "n_query_tail_pairs": 7098,
+      "n_pairs_anchored_at_first_copy": 243,
+      "tails_db_residues": 1099922,
+      "dbsize_used": 1099922,
+      "n_hsps_all_pairs": 853923,
+      "n_hsps_self_pairs": 5,
+      "blastp_seconds": 82.7
+    },
+    "split_and_match": {
+      "n_units": 2,
+      "n_rows": 5,
+      "n_qualifying_rows": 1,
+      "n_adjacent_accessions_mapped_to_hits": 2
+    },
+    "controls": {
+      "reference_structures": {
+        "5TFY_Msp.hungatei_ArlB3": {
+          "hit": "WP_011450070.1",
+          "length": 170,
+          "n_copies": 1,
+          "copy_segments": "1-55",
+          "n_subthreshold": 0
+        },
+        "9EQ7_Hbt.salinarum_ArlB1": {
+          "hit": "WP_010902680.1",
+          "length": 193,
+          "n_copies": 1,
+          "copy_segments": "1-61",
+          "n_subthreshold": 0
+        },
+        "7OFQ_Mcd.villosus_ArlB1": {
+          "hit": "7OFQ_A",
+          "length": 209,
+          "n_copies": 1,
+          "copy_segments": "1-49",
+          "n_subthreshold": 0
+        },
+        "5Z1L_Mcc.maripaludis_ArlB1": {
+          "hit": "CAF31222.1",
+          "length": 263,
+          "n_copies": 1,
+          "copy_segments": "53-113",
+          "n_subthreshold": 0
+        },
+        "5O4U_Pyr.furiosus_ArlB": {
+          "hit": "WP_149586322.1",
+          "length": 212,
+          "n_copies": 1,
+          "copy_segments": "3-54",
+          "n_subthreshold": 0
+        },
+        "8RH5_Oxy.meridianum_ArlB": {
+          "hit": "WP_393971826.1",
+          "length": 254,
+          "n_copies": 1,
+          "copy_segments": "10-73",
+          "n_subthreshold": 0
+        },
+        "8QX4_Sul.acidocaldarius_ArlB": {
+          "hit": "WP_011278027.1",
+          "length": 304,
+          "n_copies": 1,
+          "copy_segments": "1-60",
+          "n_subthreshold": 0
+        },
+        "8CWM_Sac.islandicus_ArlB": {
+          "hit": "ADX84219.1",
+          "length": 306,
+          "n_copies": 1,
+          "copy_segments": "1-67",
+          "n_subthreshold": 0
+        },
+        "9V95_Har.marismortui_ArlB": {
+          "hit": "WP_011224081.1",
+          "length": 454,
+          "n_copies": 1,
+          "copy_segments": "1-60",
+          "n_subthreshold": 0
+        },
+        "Q9C4Q2_Mtc.thermolithotrophicus_ArlB1": {
+          "hit": "AAG50068.1",
+          "length": 329,
+          "n_copies": 1,
+          "copy_segments": "1-61",
+          "n_subthreshold": 0
+        },
+        "Q9C4Q0_Mtc.thermolithotrophicus_ArlB3": {
+          "hit": "WP_018154256.1",
+          "length": 216,
+          "n_copies": 1,
+          "copy_segments": "1-61",
+          "n_subthreshold": 0
+        },
+        "Q5V881_Har.marismortui_ArlA2": {
+          "hit": "WP_011222137.1",
+          "length": 463,
+          "n_copies": 1,
+          "copy_segments": "1-60",
+          "n_subthreshold": 0
+        }
+      },
+      "pi_alignment_entries": {
+        "A0A915WSW2_DPANN/1-53": {
+          "hit": "",
+          "match": "segment in no scan-set hit"
+        },
+        "UPI00424C084F_DPANN/1-48": {
+          "hit": "UPI00424C084F",
+          "match": "segment in 1 scan-set hit(s)",
+          "n_copies": 1,
+          "n_subthreshold": 0,
+          "length": 190
+        },
+        "FLGA1_HALVD_Euryarchaeota/1-59": {
+          "hit": "ELK54519.1;WP_004043732.1;WP_004063740.1;WP_004970805.1;WP_007273512.1",
+          "match": "segment in 9 scan-set hit(s)",
+          "n_copies": 1,
+          "n_subthreshold": 0,
+          "length": 219
+        },
+        "9EQ7_Euryarchaeota/1-61": {
+          "hit": "UPI001F209E7E;UPI0025572C65;UPI002E1BECAA;UPI002E1D9F67;WP_010902680.1",
+          "match": "segment in 19 scan-set hit(s)",
+          "n_copies": 1,
+          "n_subthreshold": 0,
+          "length": 159
+        },
+        "A0A7D5T8Y5_Euryarchaeota/1-61": {
+          "hit": "WP_135362732.1;WP_179909222.1;WP_179919374.1;WP_436906980.1",
+          "match": "segment in 4 scan-set hit(s)",
+          "n_copies": 1,
+          "n_subthreshold": 0,
+          "length": 225
+        },
+        "UPI00239E0ABB_DPANN/1-54": {
+          "hit": "UPI00239E0ABB",
+          "match": "segment in 1 scan-set hit(s)",
+          "n_copies": 1,
+          "n_subthreshold": 0,
+          "length": 194
+        },
+        "8rh5_Euryarchaeota/1-49": {
+          "hit": "UPI00179DDF5C;WP_393971826.1",
+          "match": "segment in 2 scan-set hit(s)",
+          "n_copies": 1,
+          "n_subthreshold": 0,
+          "length": 251
+        },
+        "5o4u_Euryarchaeota/1-54": {
+          "hit": "WP_149586322.1;WP_430515241.1",
+          "match": "segment in 2 scan-set hit(s)",
+          "n_copies": 1,
+          "n_subthreshold": 0,
+          "length": 212
+        },
+        "Q9UYL3_Euryarchaeota/1-54": {
+          "hit": "WP_010868612.1",
+          "match": "segment in 1 scan-set hit(s)",
+          "n_copies": 1,
+          "n_subthreshold": 0,
+          "length": 219
+        },
+        "5z1l_Euryarchaeota/1-61": {
+          "hit": "CAF31222.1;WP_048064123.1;WP_146778491.1",
+          "match": "segment in 3 scan-set hit(s)",
+          "n_copies": 1,
+          "n_subthreshold": 0,
+          "length": 263
+        },
+        "7ofq_Euryarchaeota/1-49": {
+          "hit": "7OFQ_A;CAB3288794.1;CAB3288796.1;WP_017981126.1;WP_017981127.1",
+          "match": "segment in 7 scan-set hit(s)",
+          "n_copies": 1,
+          "n_subthreshold": 0,
+          "length": 209
+        },
+        "Q9C4Q0_Euryarchaeota/1-61": {
+          "hit": "WP_018154256.1",
+          "match": "segment in 1 scan-set hit(s)",
+          "n_copies": 1,
+          "n_subthreshold": 0,
+          "length": 216
+        },
+        "8qx4_TACK/1-49": {
+          "hit": "UPI0026B32353;WP_011278027.1",
+          "match": "segment in 2 scan-set hit(s)",
+          "n_copies": 1,
+          "n_subthreshold": 0,
+          "length": 301
+        },
+        "8cwm_TACK/1-67": {
+          "hit": "ACP34275.1;ACP37014.1;ADX84219.1;UPI00048D96BB",
+          "match": "segment in 4 scan-set hit(s)",
+          "n_copies": 1,
+          "n_subthreshold": 0,
+          "length": 306
+        },
+        "UPI00049A3B6C_TACK/1-67": {
+          "hit": "WP_075054281.1",
+          "match": "segment in 1 scan-set hit(s)",
+          "n_copies": 1,
+          "n_subthreshold": 0,
+          "length": 230
+        },
+        "Q8TLF9_Euryarchaeota/1-63": {
+          "hit": "TAH64098.1;UPI000A6E3DA8;UPI0027B672E6;UPI002C974D1D;UPI00315B86CC",
+          "match": "segment in 16 scan-set hit(s)",
+          "n_copies": 1,
+          "n_subthreshold": 0,
+          "length": 197
+        },
+        "5TFY_Euryarchaeota/1-49": {
+          "hit": "WP_011450070.1",
+          "match": "segment in 1 scan-set hit(s)",
+          "n_copies": 1,
+          "n_subthreshold": 0,
+          "length": 170
+        },
+        "FLAB1_ARCFU_Euryarchaeota/1-60": {
+          "hit": "WP_010878554.1",
+          "match": "segment in 1 scan-set hit(s)",
+          "n_copies": 1,
+          "n_subthreshold": 0,
+          "length": 203
+        }
+      },
+      "reference_structures_not_1_copy": [],
+      "pi_entries_not_1_copy": [],
+      "positive_control": {
+        "n_tandem_pairs": 3149,
+        "detector_B": {
+          "n_query_tail_pairs": 6380,
+          "n_pairs_anchored_at_first_copy": 82,
+          "tails_db_residues": 2366869,
+          "n_hsps_all_pairs": 1007503,
+          "n_hsps_self_pairs": 6367,
+          "blastp_seconds": 138.3,
+          "dbsize_used": 1099922,
+          "n_batches": 32,
+          "batch_size": 200
+        },
+        "by_variant": {
+          "both signal peptides": {
+            "n_fusions": 3149,
+            "n_both_parts_single_copy": 3148,
+            "frac_two_or_more_copies": 1.0,
+            "frac_copy_at_junction": 1.0,
+            "frac_second_copy_strong_full": 0.9997,
+            "frac_second_copy_fusion_like": 0.9876,
+            "frac_second_copy_cleavage_like": 0.9501,
+            "frac_second_copy_identity_ge_0.5": 0.9307,
+            "frac_motif_or_identity": 0.9946,
+            "second_copy_detectors": {
+              "A+B": 3142,
+              "B": 6
+            }
+          },
+          "second protein from its mature start": {
+            "n_fusions": 3149,
+            "n_both_parts_single_copy": 3148,
+            "frac_two_or_more_copies": 1.0,
+            "frac_copy_at_junction": 0.999,
+            "frac_second_copy_strong_full": 0.9968,
+            "frac_second_copy_fusion_like": 0.9851,
+            "frac_second_copy_cleavage_like": 0.0788,
+            "frac_second_copy_identity_ge_0.5": 0.9171,
+            "frac_motif_or_identity": 0.9314,
+            "second_copy_detectors": {
+              "A+B": 3142,
+              "": 3,
+              "B": 2,
+              "A": 1
+            }
+          }
+        }
+      }
+    },
+    "processing_sites": {
+      "pi_alignment": "NRHNNRRG|VVGIESAIVL"
+    },
+    "runtime_s": 282.9
+  },
+  "notes": [
+    "Production step (USER 2026-11-15): multi_copy_hits.tsv is read by step 07 (stage exclude_multi_copy_helix); the review tables are for the reader. Runs before step 07, so no funnel, tree or motility-list output is read (no tree columns).",
+    "Work files (regenerated at every run): data/interim/fused_tandem_archaellins/ (scan_set.fasta, BLAST databases, profile_hsps.tsv, self_hsps.tsv, copy_summary_all_hits.tsv, split_match_hits.tsv, positive_control_synthetic_fusions.tsv).",
+    "Detector B cross pairs between different proteins (the bulk of the blastp output) are discarded while reading; only self pairs are kept.",
+    "Synthetic positive control: detector B in batches of 200 pairs with -dbsize = residues of the scan's tails database (E-values on the scan scale; the number of sequences in the length adjustment differs slightly)."
+  ]
+}

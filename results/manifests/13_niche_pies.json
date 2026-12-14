@@ -1,0 +1,467 @@
+{
+  "step": "13_niche_pies",
+  "run_utc": "2026-12-08T12:21:28+00:00",
+  "python": "3.11.3",
+  "params": {
+    "tree": "archaellin",
+    "cutoff_aa": 280,
+    "charts": [
+      "niche",
+      "kingdom"
+    ],
+    "colours": {
+      "niche": {
+        "Thermophile": "#FD88D9",
+        "Halophile": "#1505EB",
+        "Mesophile": "#036946",
+        "Unknown": "#A4A4A4"
+      },
+      "kingdom": {
+        "Methanobacteriati": "#2A78D6",
+        "Thermoproteati": "#D55E00",
+        "Nanobdellati": "#009E73",
+        "Promethearchaeati": "#AA4499",
+        "no data": "#E0E0E0"
+      }
+    },
+    "slice_order": {
+      "niche": [
+        "Thermophile",
+        "Halophile",
+        "Mesophile",
+        "Unknown"
+      ],
+      "kingdom": [
+        "Methanobacteriati",
+        "Thermoproteati",
+        "Nanobdellati",
+        "Promethearchaeati",
+        "no data"
+      ]
+    },
+    "area_proportional": true,
+    "views": [
+      "motility",
+      "all"
+    ],
+    "default_view": "motility",
+    "motility_selection": "any of ['has_FlaH_locus', 'has_tandem_archaellin', 'has_chemotaxis_gene'] = True in the leaf table",
+    "small_pie": {
+      "id": "cut_domain_list",
+      "id_until_2026_12_08": "ge280",
+      "heading": "≥ 280 aa with a cut domain (lab list)",
+      "set": "members of config inputs.structure_clusters (lab list of long archaellins with a hand-cut extra domain) within the view; until 2026-12-08 the view's leaves >= cutoff_aa",
+      "list": "input/archellins_280plus_table_filtered.xlsx",
+      "loader": "lib.cluster_list.load_cluster_list",
+      "member_to_leaf": "results/tables/structural_cluster_members_on_trees.csv (leaf_archaellin)"
+    },
+    "svg_export": {
+      "writer": "plotly fig.write_image(format='svg') -> kaleido (Chrome)",
+      "width_px": 1000,
+      "height_px": 660,
+      "scale": 1,
+      "background": "#ffffff",
+      "theme": "light",
+      "title": "none (in legend)",
+      "font_stack": "Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif",
+      "font_first_available": "Arial",
+      "package_versions": {
+        "plotly": "7.1.0",
+        "kaleido": "1.5.0",
+        "choreographer": "1.4.0",
+        "logistro": "2.0.1",
+        "simplejson": "4.2.0"
+      },
+      "note": "USER 2026-12-06 'the new plotly doesn't need kaleido'; plotly 7.1.0 write_image raises RuntimeError(KALEIDO_REQUIRED_MSG) unless kaleido_available() (kaleido >= 1.0.0); kaleido 1.5.0 was already in env/ (installed 2026-10-20), nothing installed"
+    }
+  },
+  "inputs": [
+    {
+      "path": "results\\tables\\tree_leaf_annotations.csv",
+      "sha256": "5e9a19c834ea4a29e3fc815a8350fef357ba5b7fa5d2d58bf5f1d48c4c0390cf",
+      "bytes": 4482495,
+      "lines": 6944
+    },
+    {
+      "path": "results\\tables\\archaellins_FlaH_tandem_chemotaxis.csv",
+      "sha256": "bceb964cc3d29dea3627dc2eb6f992a7b20fb9147a3ed10d21cd1444802115f4",
+      "bytes": 2809417,
+      "lines": 4997
+    },
+    {
+      "path": "results\\tree\\archaellin\\archaellins_full.nwk",
+      "sha256": "0eebda4e01aa91bdd95ab06c78522486625642f8797eea6c30015cdf4fb7c827",
+      "bytes": 310941
+    },
+    {
+      "path": "results\\tree\\archaellin\\archaellins_full.fasta",
+      "sha256": "2ca83beeef8a57e25bae00ebe6db57f6dd534e906fa22afd18584d9faa46181b",
+      "bytes": 1641363,
+      "n_sequences": 6943
+    },
+    {
+      "path": "input\\archellins_280plus_table_filtered.xlsx",
+      "sha256": "f5cfe24d5eff885f9c1bac243a5930fe66d246ae3c992eacbbde3d4dcfe50544",
+      "bytes": 49671
+    },
+    {
+      "path": "results\\tables\\structural_cluster_members_on_trees.csv",
+      "sha256": "c1caa9a60c064fcdcdab99bf6c5993b86355a2ff82baaeb669cec072c37cffeb",
+      "bytes": 62017,
+      "lines": 431
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results\\tables\\archaellins_niche_pies.html",
+      "sha256": "8d82ccd3d44bcd8be18be9255d930c3cea96c3955c11f68fada0ec46916d175d",
+      "bytes": 4884780
+    },
+    {
+      "path": "results\\tables\\archaellins_niche_pies_counts.csv",
+      "sha256": "c8ba626c6a02f45d8f1eacf99fedd56e2c56c8c9ced86c4a857f965f3e2804d4",
+      "bytes": 706,
+      "lines": 17
+    },
+    {
+      "path": "results\\figures\\Fig_niche_pies_motility.svg",
+      "sha256": "b301d837dc63c6a18ac62a11f6b98beced29654badd023591beec1c92cb64650",
+      "bytes": 21183
+    },
+    {
+      "path": "results\\figures\\Fig_niche_pies_motility_legend.txt",
+      "sha256": "74a36d9edab7dda9e3b2f0d4b81101d11831407606c0515ff78b49aee5fdf228",
+      "bytes": 3461,
+      "lines": 15
+    },
+    {
+      "path": "results\\figures\\Fig_niche_pies_all.svg",
+      "sha256": "fdffb85994798132205c4dda2ef8a5169a903bacfdd1908780a208338231152a",
+      "bytes": 21487
+    },
+    {
+      "path": "results\\figures\\Fig_niche_pies_all_legend.txt",
+      "sha256": "26ba825d476e01f444086e1b1e5aca7e6796dfa22b2c680c0d9eac81775e0339",
+      "bytes": 2874,
+      "lines": 15
+    },
+    {
+      "path": "results\\tables\\archaellins_kingdom_pies.html",
+      "sha256": "80e15d40504e92cce95951bcd4374377680d2bda1df5d642c70ac0e36e219d51",
+      "bytes": 4888588
+    },
+    {
+      "path": "results\\tables\\archaellins_kingdom_pies_counts.csv",
+      "sha256": "fcfebf9077f657291135a928885e3a4cad01510c58254a4b288b0d0532f5005d",
+      "bytes": 933,
+      "lines": 21
+    },
+    {
+      "path": "results\\figures\\Fig_kingdom_pies_motility.svg",
+      "sha256": "3ec98c58e69dde4b8429a223e074aa3937b9e584c07ef80234985f380196ab3e",
+      "bytes": 24465
+    },
+    {
+      "path": "results\\figures\\Fig_kingdom_pies_motility_legend.txt",
+      "sha256": "05be5c07f07915a43a9a00bc8692be928d838bea0ee7c6a347e10d0b65698029",
+      "bytes": 3469,
+      "lines": 15
+    },
+    {
+      "path": "results\\figures\\Fig_kingdom_pies_all.svg",
+      "sha256": "af64ec4ba7a61910168d7dac1e23456d18b73306cdc0db42b1e79473c53f1804",
+      "bytes": 24357
+    },
+    {
+      "path": "results\\figures\\Fig_kingdom_pies_all_legend.txt",
+      "sha256": "7c293891dfaf9fcac07ae361fbd41200ccf41aaa7805fa8c5e16aed9e78d11b2",
+      "bytes": 2879,
+      "lines": 15
+    }
+  ],
+  "stats": {
+    "niche": {
+      "motility": {
+        "n_all": 4996,
+        "n_cut_domain_list": 322,
+        "n_list_on_tree": 430,
+        "n_list_not_in_view": 108,
+        "n_ge_280_in_view": 432,
+        "small_pie_radius": 0.254,
+        "n_no_data": 0,
+        "n_unknown_without_ncbi_record": 0,
+        "small_pie_labels_moved_out": [
+          {
+            "pie": "cut_domain_list",
+            "niche": "Unknown",
+            "radius_over_pie": 0.28
+          }
+        ],
+        "list_length_aa_range": [
+          280,
+          742
+        ],
+        "counts": {
+          "all": {
+            "Thermophile": 970,
+            "Halophile": 1737,
+            "Mesophile": 1156,
+            "Unknown": 1133
+          },
+          "cut_domain_list": {
+            "Thermophile": 117,
+            "Halophile": 155,
+            "Mesophile": 17,
+            "Unknown": 33
+          }
+        }
+      },
+      "all": {
+        "n_all": 6943,
+        "n_cut_domain_list": 430,
+        "n_list_on_tree": 430,
+        "n_list_not_in_view": 0,
+        "n_ge_280_in_view": 719,
+        "small_pie_radius": 0.249,
+        "n_no_data": 0,
+        "n_unknown_without_ncbi_record": 152,
+        "small_pie_labels_moved_out": [
+          {
+            "pie": "cut_domain_list",
+            "niche": "Halophile",
+            "radius_over_pie": 0.18
+          },
+          {
+            "pie": "cut_domain_list",
+            "niche": "Unknown",
+            "radius_over_pie": 0.44
+          }
+        ],
+        "list_length_aa_range": [
+          280,
+          742
+        ],
+        "counts": {
+          "all": {
+            "Thermophile": 1353,
+            "Halophile": 2334,
+            "Mesophile": 1577,
+            "Unknown": 1679
+          },
+          "cut_domain_list": {
+            "Thermophile": 136,
+            "Halophile": 191,
+            "Mesophile": 26,
+            "Unknown": 77
+          }
+        }
+      }
+    },
+    "niche_svg": {
+      "motility": {
+        "file": "results/figures/Fig_niche_pies_motility.svg",
+        "width_px": 1000.0,
+        "height_px": 660.0,
+        "n_text_elements": 14,
+        "n_expected_strings_found": 14,
+        "font_family": [
+          "Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif"
+        ],
+        "n_glyph_paths": 0,
+        "bytes": 21183
+      },
+      "all": {
+        "file": "results/figures/Fig_niche_pies_all.svg",
+        "width_px": 1000.0,
+        "height_px": 660.0,
+        "n_text_elements": 14,
+        "n_expected_strings_found": 14,
+        "font_family": [
+          "Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif"
+        ],
+        "n_glyph_paths": 0,
+        "bytes": 21487
+      }
+    },
+    "kingdom": {
+      "motility": {
+        "n_all": 4996,
+        "n_cut_domain_list": 322,
+        "n_list_on_tree": 430,
+        "n_list_not_in_view": 108,
+        "n_ge_280_in_view": 432,
+        "small_pie_radius": 0.254,
+        "n_no_data": 36,
+        "n_unknown_without_ncbi_record": null,
+        "small_pie_labels_moved_out": [
+          {
+            "pie": "cut_domain_list",
+            "kingdom": "Nanobdellati",
+            "radius_over_pie": 0.26
+          }
+        ],
+        "label_columns": [
+          {
+            "pie": "all",
+            "kingdom": "Nanobdellati"
+          },
+          {
+            "pie": "all",
+            "kingdom": "Promethearchaeati"
+          },
+          {
+            "pie": "all",
+            "kingdom": "no data"
+          },
+          {
+            "pie": "cut_domain_list",
+            "kingdom": "no data"
+          }
+        ],
+        "list_length_aa_range": [
+          280,
+          742
+        ],
+        "counts": {
+          "all": {
+            "Methanobacteriati": 4130,
+            "Thermoproteati": 650,
+            "Nanobdellati": 173,
+            "Promethearchaeati": 7,
+            "no data": 36
+          },
+          "cut_domain_list": {
+            "Methanobacteriati": 253,
+            "Thermoproteati": 37,
+            "Nanobdellati": 31,
+            "Promethearchaeati": 0,
+            "no data": 1
+          }
+        }
+      },
+      "all": {
+        "n_all": 6943,
+        "n_cut_domain_list": 430,
+        "n_list_on_tree": 430,
+        "n_list_not_in_view": 0,
+        "n_ge_280_in_view": 719,
+        "small_pie_radius": 0.249,
+        "n_no_data": 48,
+        "n_unknown_without_ncbi_record": null,
+        "small_pie_labels_moved_out": [
+          {
+            "pie": "cut_domain_list",
+            "kingdom": "Nanobdellati",
+            "radius_over_pie": 0.4
+          }
+        ],
+        "label_columns": [
+          {
+            "pie": "all",
+            "kingdom": "Nanobdellati"
+          },
+          {
+            "pie": "all",
+            "kingdom": "Promethearchaeati"
+          },
+          {
+            "pie": "all",
+            "kingdom": "no data"
+          },
+          {
+            "pie": "cut_domain_list",
+            "kingdom": "no data"
+          }
+        ],
+        "list_length_aa_range": [
+          280,
+          742
+        ],
+        "counts": {
+          "all": {
+            "Methanobacteriati": 5571,
+            "Thermoproteati": 1017,
+            "Nanobdellati": 294,
+            "Promethearchaeati": 13,
+            "no data": 48
+          },
+          "cut_domain_list": {
+            "Methanobacteriati": 322,
+            "Thermoproteati": 40,
+            "Nanobdellati": 66,
+            "Promethearchaeati": 0,
+            "no data": 2
+          }
+        }
+      }
+    },
+    "kingdom_svg": {
+      "motility": {
+        "file": "results/figures/Fig_kingdom_pies_motility.svg",
+        "width_px": 1000.0,
+        "height_px": 660.0,
+        "n_text_elements": 16,
+        "n_expected_strings_found": 16,
+        "font_family": [
+          "Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif"
+        ],
+        "n_glyph_paths": 0,
+        "bytes": 24465
+      },
+      "all": {
+        "file": "results/figures/Fig_kingdom_pies_all.svg",
+        "width_px": 1000.0,
+        "height_px": 660.0,
+        "n_text_elements": 16,
+        "n_expected_strings_found": 16,
+        "font_family": [
+          "Arial, 'Liberation Sans', 'DejaVu Sans', sans-serif"
+        ],
+        "n_glyph_paths": 0,
+        "bytes": 24357
+      }
+    },
+    "checks": {
+      "tree_newick": "results/tree/archaellin/archaellins_full.nwk",
+      "tree_fasta": "results/tree/archaellin/archaellins_full.fasta",
+      "expected_n_leaves": 6943,
+      "n_tree_leaves": 6943,
+      "n_tree_leaves_ge_280": 719,
+      "length_ge_280_yes": 719,
+      "table_leaves_equal_tree_leaves": true,
+      "length_aa_equals_fasta_length": true,
+      "labels_have_tree_figure_colours": true,
+      "motility_csv": "results/tables/archaellins_FlaH_tandem_chemotaxis.csv",
+      "n_motility_csv_records": 4996,
+      "n_leaves_ge1_criterion": 4996,
+      "selection_equals_motility_csv": true,
+      "n_motility_csv_ge_280": 432,
+      "n_motility_leaves_ge_280_tree_fasta": 432
+    },
+    "cut_domain_list_checks": {
+      "cluster_list": "input/archellins_280plus_table_filtered.xlsx",
+      "cluster_list_sha256": "f5cfe24d5eff885f9c1bac243a5930fe66d246ae3c992eacbbde3d4dcfe50544",
+      "cluster_list_loader": "lib.cluster_list.load_cluster_list",
+      "member_table": "results/tables/structural_cluster_members_on_trees.csv",
+      "n_list_members": 430,
+      "n_list_clusters": 96,
+      "n_list_members_on_tree": 430,
+      "config_members_on_tree": 430,
+      "list_equals_member_table": true,
+      "member_leaves_equal_leaf_table_structural_clusters": true,
+      "list_all_ge_280_tree_fasta_and_length_ge_280_yes": true,
+      "list_length_aa_range": [
+        280,
+        742
+      ],
+      "n_list_with_ge1_criterion": 322,
+      "n_list_in_motility_csv": 322,
+      "n_list_without_criterion": 108
+    }
+  },
+  "notes": [
+    "USER 2026-11-29: \"keep the pie analysis, just run it with the new dataset\"; then \"Both views, with the motility set as the default\" (the default view = the set of the step-12b length histogram); then \"I want another pie, same as the one now but with kingdom coloring\" (the kingdom chart). Retired 2026-11-26, reinstated 2026-11-29.",
+    "USER 2026-12-06: \"extract the pie plots to SVG files\" -> one static SVG + legend per chart and view in results/figures/.",
+    "USER 2026-12-08: \"the pie charts should have the 430 proteins in the >=280aa not the 719 list\" -> small pie = the lab list members in the view (all: 430; motility: the 322 with >= 1 criterion, the other 108 named in the subtitle, heading and legend); pie ID 'cut_domain_list' (was 'ge280')."
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "step": "08_msa_tree_archaellin",
+  "run_utc": "2026-11-24T14:52:35+00:00",
+  "python": "3.11.3",
+  "params": {
+    "muscle": "muscle 5.3.win64 [d9725ac]",
+    "muscle_align_max_n": 300,
+    "muscle_mode_option": "auto",
+    "muscle_command": "muscle -super5 archaellins_full.fasta -output archaellins_full.afa -threads 20",
+    "trim": {
+      "enabled": true,
+      "max_gap_fraction": 0.9
+    },
+    "fasttree": "Detailed usage for FastTree 2.2.0 Double precision:",
+    "fasttree_args": [
+      "-lg",
+      "-gamma"
+    ],
+    "fasttree_command": "FastTree -lg -gamma -log archaellins_full.fasttree.log -out archaellins_full.nwk archaellins_full.trimmed.afa",
+    "support": "FastTree SH-like local supports (default, 1,000 resamples)",
+    "dedupe_identical": true,
+    "leaf_id_rule": "protein_acc with characters outside [A-Za-z0-9_.-] replaced by '_' (unique)",
+    "tree": "archaellin",
+    "test_dir": null,
+    "seed": null,
+    "leaf_qc": "long_branch: terminal branch > Q3 + 3.0 x IQR; low_core_occupancy: < 50% of trimmed columns are residues"
+  },
+  "inputs": [
+    {
+      "path": "data\\interim\\tree_set_archaellin.tsv",
+      "sha256": "a5df93f303ca768815efb2419fa1524a0915327b90db2a5797e5045360ac9e5d",
+      "bytes": 2944157,
+      "lines": 6944
+    },
+    {
+      "path": "data\\interim\\tree_set_archaellin.fasta",
+      "sha256": "2ca83beeef8a57e25bae00ebe6db57f6dd534e906fa22afd18584d9faa46181b",
+      "bytes": 1641363,
+      "n_sequences": 6943
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results\\tree\\archaellin\\archaellins_full.fasta",
+      "sha256": "2ca83beeef8a57e25bae00ebe6db57f6dd534e906fa22afd18584d9faa46181b",
+      "bytes": 1641363,
+      "n_sequences": 6943
+    },
+    {
+      "path": "results\\tree\\archaellin\\archaellins_full.afa",
+      "sha256": "4277b52973646d6bf85d5f7dfb0d4b76bcdb8c58d90710f76e6284cc01641f12",
+      "bytes": 57863876,
+      "n_sequences": 6943
+    },
+    {
+      "path": "results\\tree\\archaellin\\archaellins_full.trimmed.afa",
+      "sha256": "541272b994e7b7df01b16af2b38e8b1e01b9a04379e71e21a66d20c113e1ea14",
+      "bytes": 1868581,
+      "n_sequences": 6943
+    },
+    {
+      "path": "results\\tree\\archaellin\\archaellins_full.nwk",
+      "sha256": "0eebda4e01aa91bdd95ab06c78522486625642f8797eea6c30015cdf4fb7c827",
+      "bytes": 310941
+    },
+    {
+      "path": "results\\tree\\archaellin\\archaellins_full.midpoint.nwk",
+      "sha256": "5ebb0678b6b082c72b57c15154d95bdae95c276d29fd563dee15c88364500970",
+      "bytes": 298830
+    },
+    {
+      "path": "results\\tree\\archaellin\\leaf_map.tsv",
+      "sha256": "77e54011661218f19b7a686492e59589d42e09dc6714edaa323f32615db9aad1",
+      "bytes": 651042,
+      "lines": 6944
+    },
+    {
+      "path": "results\\tree\\archaellin\\dedup_map.tsv",
+      "sha256": "67e65d9f89ca634bf7e74340c227fd73e524b0204883be7fdbb6e5b45a8729cb",
+      "bytes": 50,
+      "lines": 1
+    },
+    {
+      "path": "results\\tree\\archaellin\\leaf_qc.tsv",
+      "sha256": "b5c99d444f14cd161f9f6d6e2a2b954ee41402d6ef6b7c431a536f617f34bae0",
+      "bytes": 438440,
+      "lines": 6944
+    },
+    {
+      "path": "results\\tree\\archaellin\\archaellins_full.fasttree.log",
+      "sha256": "adc7812d703463f3a0ed0db1562fa8fd504dba05db868b8bc97f6c42372f3720",
+      "bytes": 13086320
+    }
+  ],
+  "stats": {
+    "tree": "archaellin",
+    "leaf_qc": {
+      "long_branch_cutoff": 0.6629,
+      "terminal_branch_median": 0.056,
+      "n_long_branch": 225,
+      "n_low_core_occupancy": 291,
+      "flagged_top": [
+        {
+          "leaf_id": "UPI00267A1E27",
+          "length_aa": 82,
+          "terminal_branch_length": 4.53122,
+          "core_occupancy": 0.328,
+          "qc_flags": "long_branch;low_core_occupancy"
+        },
+        {
+          "leaf_id": "UPI0043CBCC7C",
+          "length_aa": 198,
+          "terminal_branch_length": 4.26353,
+          "core_occupancy": 0.74,
+          "qc_flags": "long_branch"
+        },
+        {
+          "leaf_id": "CAD6492277.1",
+          "length_aa": 140,
+          "terminal_branch_length": 3.98331,
+          "core_occupancy": 0.476,
+          "qc_flags": "long_branch;low_core_occupancy"
+        },
+        {
+          "leaf_id": "GIQ99408.1",
+          "length_aa": 82,
+          "terminal_branch_length": 3.29789,
+          "core_occupancy": 0.328,
+          "qc_flags": "long_branch;low_core_occupancy"
+        },
+        {
+          "leaf_id": "BEU38452.1",
+          "length_aa": 226,
+          "terminal_branch_length": 2.97696,
+          "core_occupancy": 0.868,
+          "qc_flags": "long_branch"
+        },
+        {
+          "leaf_id": "UPI00302E5C07",
+          "length_aa": 51,
+          "terminal_branch_length": 2.91902,
+          "core_occupancy": 0.204,
+          "qc_flags": "long_branch;low_core_occupancy"
+        },
+        {
+          "leaf_id": "UPI0044DB7C6E",
+          "length_aa": 62,
+          "terminal_branch_length": 2.90412,
+          "core_occupancy": 0.248,
+          "qc_flags": "long_branch;low_core_occupancy"
+        },
+        {
+          "leaf_id": "UPI00375CE845",
+          "length_aa": 194,
+          "terminal_branch_length": 2.86665,
+          "core_occupancy": 0.752,
+          "qc_flags": "long_branch"
+        },
+        {
+          "leaf_id": "UPI002654DE37",
+          "length_aa": 216,
+          "terminal_branch_length": 2.7668,
+          "core_occupancy": 0.776,
+          "qc_flags": "long_branch"
+        },
+        {
+          "leaf_id": "UPI0035E4F687",
+          "length_aa": 175,
+          "terminal_branch_length": 2.6708,
+          "core_occupancy": 0.676,
+          "qc_flags": "long_branch"
+        },
+        {
+          "leaf_id": "UPI003EDC1AE4",
+          "length_aa": 270,
+          "terminal_branch_length": 2.60285,
+          "core_occupancy": 0.836,
+          "qc_flags": "long_branch"
+        },
+        {
+          "leaf_id": "OPY33268.1",
+          "length_aa": 381,
+          "terminal_branch_length": 2.52455,
+          "core_occupancy": 0.8,
+          "qc_flags": "long_branch"
+        },
+        {
+          "leaf_id": "UPI0031783374",
+          "length_aa": 316,
+          "terminal_branch_length": 2.43248,
+          "core_occupancy": 0.832,
+          "qc_flags": "long_branch"
+        },
+        {
+          "leaf_id": "RZD45113.1",
+          "length_aa": 186,
+          "terminal_branch_length": 2.43116,
+          "core_occupancy": 0.732,
+          "qc_flags": "long_branch"
+        },
+        {
+          "leaf_id": "UPI002A73D4BB",
+          "length_aa": 192,
+          "terminal_branch_length": 2.41226,
+          "core_occupancy": 0.756,
+          "qc_flags": "long_branch"
+        },
+        {
+          "leaf_id": "UPI0038F8DB71",
+          "length_aa": 56,
+          "terminal_branch_length": 2.40543,
+          "core_occupancy": 0.224,
+          "qc_flags": "long_branch;low_core_occupancy"
+        },
+        {
+          "leaf_id": "UPI002A0EAC82",
+          "length_aa": 197,
+          "terminal_branch_length": 2.34667,
+          "core_occupancy": 0.768,
+          "qc_flags": "long_branch"
+        },
+        {
+          "leaf_id": "WP_371803737.1",
+          "length_aa": 214,
+          "terminal_branch_length": 2.27056,
+          "core_occupancy": 0.824,
+          "qc_flags": "long_branch"
+        },
+        {
+          "leaf_id": "UPI00361B05C1",
+          "length_aa": 101,
+          "terminal_branch_length": 2.25809,
+          "core_occupancy": 0.404,
+          "qc_flags": "long_branch;low_core_occupancy"
+        },
+        {
+          "leaf_id": "UPI00236D36D0",
+          "length_aa": 82,
+          "terminal_branch_length": 2.21375,
+          "core_occupancy": 0.328,
+          "qc_flags": "long_branch;low_core_occupancy"
+        },
+        {
+          "leaf_id": "UPI0017985E2C",
+          "length_aa": 199,
+          "terminal_branch_length": 2.18841,
+          "core_occupancy": 0.776,
+          "qc_flags": "long_branch"
+        },
+        {
+          "leaf_id": "UPI003177CBC8",
+          "length_aa": 203,
+          "terminal_branch_length": 2.07762,
+          "core_occupancy": 0.812,
+          "qc_flags": "long_branch"
+        },
+        {
+          "leaf_id": "UPI003173FEC4",
+          "length_aa": 207,
+          "terminal_branch_length": 2.05067,
+          "core_occupancy": 0.828,
+          "qc_flags": "long_branch"
+        },
+        {
+          "leaf_id": "UPI0019FC55C9",
+          "length_aa": 200,
+          "terminal_branch_length": 2.00945,
+          "core_occupancy": 0.78,
+          "qc_flags": "long_branch"
+        },
+        {
+          "leaf_id": "UPI002845A590",
+          "length_aa": 194,
+          "terminal_branch_length": 1.99699,
+          "core_occupancy": 0.764,
+          "qc_flags": "long_branch"
+        }
+      ]
+    },
+    "n_tree_set": 6943,
+    "subsample": null,
+    "n_leaves": 6943,
+    "expected_n_leaves": 6943,
+    "n_identical_collapsed": 0,
+    "length_min_median_max": [
+      37,
+      208,
+      742
+    ],
+    "muscle_mode": "-super5",
+    "muscle_threads": 20,
+    "muscle_seconds": 616.5,
+    "alignment_columns": 8216,
+    "trimming": {
+      "enabled": true,
+      "columns_before": 8216,
+      "columns_after": 250,
+      "columns_removed": 7966,
+      "max_gap_fraction": 0.9,
+      "rows_all_gap_after_trim": []
+    },
+    "fasttree_seconds": 243.7,
+    "fasttree": {
+      "gamma20_loglk": -964697.007,
+      "gamma_alpha": 1.094,
+      "gamma_length_rescale": 1.053,
+      "model_line": "ML Model: Le-Gascuel 2008, CAT approximation with 20 rate categories",
+      "cat_line": "ML Model: Le-Gascuel 2008, CAT approximation with 20 rate categories",
+      "support_line": "Amino acid distances: BLOSUM45 Joins: balanced Support: SH-like 1000",
+      "total_time": "242.68",
+      "last_ml_nni_loglk_cat": -964354.107
+    },
+    "supports": {
+      "n_internal_with_support": 6829,
+      "median": 0.901,
+      "fraction_ge_0.9": 0.503,
+      "fraction_ge_0.7": 0.785,
+      "type": "FastTree SH-like local support (0-1), 1,000 resamples"
+    },
+    "total_seconds": 1006.6,
+    "primary_tree": "results/tree/archaellin/archaellins_full.nwk (UNROOTED as inferred by FastTree)",
+    "midpoint_tree": "results/tree/archaellin/archaellins_full.midpoint.nwk (midpoint-rooted copy for display; Biopython root_at_midpoint)"
+  },
+  "notes": [
+    "The primary tree (.nwk) is unrooted; the midpoint-rooted copy is for display. After midpoint rooting, the support value of the branch that is split by the root applies to both new root branches (Biopython keeps node labels on clades), so read supports from the unrooted tree.",
+    "Supports are SH-like local supports, not bootstrap proportions."
+  ]
+}

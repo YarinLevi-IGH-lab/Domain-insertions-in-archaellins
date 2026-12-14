@@ -1,0 +1,2 @@
+protein_acc	other_ids	organism	length	reason_short	evidence	source	decided_by	date
+# EMPTY (USER 2026-11-15, standalone rebase on the Alignment.aln seed): the 3 proteins excluded on the OLD hit set do not carry over. Multi-copy records are now removed by the rule stage exclude_multi_copy_helix (step 17). Add one row per protein (tab-separated, columns above) for future manual decisions on the new run; lines starting with '#' are comments.

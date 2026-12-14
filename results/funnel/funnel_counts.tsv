@@ -1,0 +1,21 @@
+stage	n_sequences	definition	script
+database_sequences	24206510	non-redundant sequences searched (NCBI txid2157 snapshot + UniParc active, identical sequences collapsed)	03b_local_psiblast.py build
+psiblast_reported_any_iteration	7526	reported (E <= 0.001) in any iteration of the PSI-BLAST seeded with the PI's alignment (input/Alignment.aln, master #15 UPI00049A3B6C_TACK/1-67)	03b_local_psiblast.py
+psiblast_included_any_iteration	7171	included (E <= 0.0001) in any iteration	03b_local_psiblast.py
+psiblast_included_final_iteration	7013	included in the final iteration	03b_local_psiblast.py
+included_any_iteration_with_archaeal_xref	7171	included in any iteration and >= 1 active archaeal cross-reference (= data/interim/hits.tsv)	03b_local_psiblast.py
+included_final_iteration_with_archaeal_xref	7013	subset of hits.tsv included in the final iteration	03b_local_psiblast.py
+excluded_no_archaeal_xref	0	included but failing the archaeal definition: none	03b_local_psiblast.py
+funnel_input	7171	sequences with a full-length sequence in data/interim/hits.tsv (step-07 input; equals the last step-03b hits.tsv row unless sequences are missing)	07_funnel_filter.py
+filter_exclude_incomplete_sequences	7020	sequence quality (step 04a, data/interim/hits_sequence_qc.tsv): no X or other non-standard letter in the signal peptide + helix region, no X run >= 5, X < 5%, and, for a protein not starting with Met, an N-terminus truncated by < 3 aa relative to its closest M-starting relative (no estimate: excluded; an upstream extension is kept only if the relative's start is aligned)	07_funnel_filter.py
+filter_exclude_incomplete_sequences_removed	151	of the sequences entering filter exclude_incomplete_sequences: removed (sequence_qc_call = exclude): 5TFY_A, 7OFQ_B, 8QX4_A, 8RH5_A, 9EQ7_A, AAB32838.1, CAA28975.1, ELY70779.1, EMA34408.1, ERH00312.1, ERH01445.1, ESS02776.1, KAA0004699.1, KAA0015237.1, KUL00951.1, PBO84724.1, PKL54918.1, RLF51632.1, RLF85343.1, RLF86736.1 ...	07_funnel_filter.py
+filter_exclude_incomplete_sequences_removed_by_rule	151	of the sequences removed by filter exclude_incomplete_sequences, per rule (a sequence can fail several): non-standard letter (X) in the signal-peptide + helix region: 18; X run of >= 5: 5; >= 5% X: 4; non-Met start, >= 3 aa missing at the N-terminus: 126; non-Met start, missing length not estimable (no M-starting relative): 1; non-Met start extending upstream of its relative, relative's start not aligned: 3	07_funnel_filter.py
+filter_exclude_multi_copy_helix	7019	fewer than 2 counted copies of the base helix (step 17, data/interim/fused_tandem_archaellins/multi_copy_hits.tsv: a copy = an HSP of the final PI-seed PSSM at E <= 1 on the search scale or a self match of the hit's own first 67 aa at E <= 0.01, overlapping HSPs merged); hits with >= 2 copies are removed (USER 2026-11-15: the rule that replaces the curated list of the old run)	07_funnel_filter.py
+filter_exclude_multi_copy_helix_removed	1	of the sequences entering filter exclude_multi_copy_helix: removed (protein_acc = UPI003615F495): UPI003615F495	07_funnel_filter.py
+filter_exclude_curated_artefacts	7019	not a curated protein-record artefact (protein_acc is not ; config/curated_exclusions.tsv): manual exclusions after review of the new run (none so far)	07_funnel_filter.py
+filter_exclude_curated_artefacts_removed	0	of the sequences entering filter exclude_curated_artefacts: removed (protein_acc = ): 	07_funnel_filter.py
+filter_helix_coverage	7017	best included HSP covers >= 50% of the seed's master sequence (signal peptide + alpha1; 67 aa)	07_funnel_filter.py
+filter_reference_class	6943	best full-length BLASTP reference hit is archaellin	07_funnel_filter.py
+tree_archaellin_passing_filters	6943	archaellin tree: passing only the filter(s) exclude_incomplete_sequences, exclude_multi_copy_helix, exclude_curated_artefacts, helix_coverage; best_ref_class archaellin; locus is an annotation only	07_funnel_filter.py
+tree_archaellin_set	6943	archaellin tree set before redundancy reduction: 6943 passing the tree's filters + 0 force-included reference structures	07_funnel_filter.py
+tree_archaellin_leaves	6943	archaellin tree leaves: every sequence of the tree set is a leaf (no redundancy reduction; config funnel.trees.archaellin.redundancy: false)	07_funnel_filter.py

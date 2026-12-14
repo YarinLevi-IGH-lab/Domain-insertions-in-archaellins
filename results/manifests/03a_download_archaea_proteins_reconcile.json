@@ -1,0 +1,31 @@
+{
+  "step": "03a_download_archaea_proteins_reconcile",
+  "run_utc": "2026-10-19T08:52:29+00:00",
+  "python": "3.11.3",
+  "params": {
+    "db": "protein",
+    "term": "txid2157[ORGN]",
+    "block": 9999
+  },
+  "inputs": [],
+  "outputs": [
+    {
+      "path": "data\\raw\\archaea_protein\\snapshot.json",
+      "sha256": "0f44a692558b13ec7a6128dc23684e8ff82d129ed6607abe035434c79638e502",
+      "bytes": 1302
+    },
+    {
+      "path": "data\\raw\\archaea_protein\\accessions_snapshot.txt.gz",
+      "sha256": "c839417377d2d47405bfb4dd6e63a70259ea9e052a83135e43c69400fa7052da",
+      "bytes": 31892365
+    }
+  ],
+  "stats": {
+    "count_reconciled": 11634351,
+    "n_listed_unique": 11634351,
+    "n_missing_fetched": 9031,
+    "n_still_missing": 339,
+    "n_downloaded_not_listed": 4517
+  },
+  "notes": []
+}

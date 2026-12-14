@@ -1,0 +1,398 @@
+# Central configuration for the archaellin phylogeny pipeline.
+# Every parameter that appears in Materials & Methods lives here; scripts read
+# it via scripts/lib/common.py:load_config(). Changing a value here and
+# re-running is the only supported way to change the analysis.
+
+project: archaellin_phylogeny
+
+ncbi:
+  # Supply via environment variables NCBI_EMAIL / NCBI_API_KEY (preferred) or here.
+  email: ""
+  api_key: ""
+  tool: archaellin_pipeline_bgu
+  # requests per second; raised automatically to 9 when an API key is present
+  rate_limit_no_key: 2.5
+  rate_limit_with_key: 9
+
+inputs:
+  # LEGACY / optional only (USER 2026-11-15, standalone rebase): the lab list plays NO part in the production chain.
+  # Read only by the legacy scripts 01 (full mode), 02, 05v, 06b, 07b.
+  source_data: input/Source_data.xlsx
+  source_data_niche: input/Source_data_niche.xlsx
+  pi_alignment: input/Alignment.aln     # the PSI-BLAST seed (psiblast.seed)
+  flaHIJ_refs: input/flaH_I_J.xlsx
+  walkerA_motif_file: input/Walker A motif flaI.txt
+  operon_list: input/operons.txt
+  # Foldseek clusters of the hand-cut extra domains (lab; read only; .xlsx or .csv). Every step reads it through ONE
+  # loader, scripts/lib/cluster_list.py (load_cluster_list): steps 09 (member -> hit -> leaf table), 14b/14c/14d, 15,
+  # 18-21 and 25-28.
+  # USER 2026-12-02: "please remove all analysis based on the cut domains. we now have a new list with clusters:
+  # archellins_280plus_table_filtered.xlsx and filtered list of cut domains in a folder called cut_domains_filtered. I
+  # need you to rerun the scripts with the new cluster list." New layout: ONE ROW PER PROTEIN, columns `upi` (member
+  # ID: UniParc ID, or NCBI accession without version, e.g. BHU16904, WP_505377257) and `Cluster_ID` (96 clusters, 430
+  # members; the lab's other columns are not read). It has no Representative / Count: a cluster's size is its number of
+  # rows; a representative label (step 18) = the first member of the cluster in file order. Everything made from the
+  # old file and models was deleted (scripts/cleanup_20261202_cut_domain_analyses.py).
+  # Until 2026-12-02: input/clusters_with_ids_updated.xlsx (one row per cluster: Cluster_ID, Representative, Count,
+  # Members; 117 clusters, 473 members); until 2026-11-29: input/stracture_clusters/clusters_with_ids_updated0911.csv
+  # (102 clusters, 353 members). Cluster numbers are not comparable between the files.
+  structure_clusters: input/archellins_280plus_table_filtered.xlsx
+  structure_clusters_expected: {n_members: 430, n_clusters: 96, members_on_tree: 430}   # CHECK only (loader, step 09)
+  structure_clusters_label: "Lab list (2026-12-02)"   # display label of this clustering (key 'lab'; added 2026-12-08)
+  # Two ALTERNATIVE clusterings of the same cut domains (lab; read only; added 2026-12-08). USER 2026-12-08: "there's
+  # are new strucutre domain cluster files: 1 that did mmseq then foldseq clustring the other is foldseq then mmseq. I
+  # want to add these to the interactive tree, with also the ability to filter clusters by their N (so I can see
+  # cluster above 2 proteins for example)". Layout: ONE ROW PER CLUSTER (Cluster_ID, a representative column, Count,
+  # Members = comma-separated member IDs, mixed case). Read by lib.cluster_list.load_clustering(key) (the same
+  # ClusterList as the lab list, key 'lab'); every member must be a member of structure_clusters (compared
+  # case-insensitively). Both files hold the same 389 members; 41 of the 430 lab members are in neither. Cluster numbers
+  # are not comparable between the files or with the lab list. Parameters of the runs are not known yet ([TBD]).
+  #   key: {file, sheet, representative_column, label (display), method (text), expected: CHECK only}
+  structure_clusterings_alternative:
+    first_foldseek:
+      file: input/first_foldseek.xlsx
+      sheet: Clusters
+      representative_column: Representative
+      label: "Foldseek → MMseqs2"
+      method: "Foldseek (structure) clustering first, then MMseqs2 (sequence) clustering (lab; USER 2026-12-08: 'foldseq then mmseq'); parameters [TBD]"
+      expected: {n_clusters: 54, n_members: 389}
+    first_seq:
+      file: input/first_seq.xlsx
+      sheet: final_merged_clusters_all_389
+      representative_column: Foldseek_Rep
+      label: "MMseqs2 → Foldseek"
+      method: "MMseqs2 (sequence) clustering first, then Foldseek (structure) clustering (lab; USER 2026-12-08: 'mmseq then foldseq'); parameters [TBD]"
+      expected: {n_clusters: 61, n_members: 389}
+  structure_clusterings_same_members: true   # CHECK only: all alternative clusterings hold the same member set
+  # Cut-domain models in which the inserted domain is present twice (lab; read only; added 2026-12-08; step 31).
+  # USER 2026-12-08: "there are several model that have the same cut domain duplicated". Columns Session_File (the lab's
+  # ChimeraX session, gN.cxs = first_foldseek cluster N, g_singels.cxs = its singletons) and Model_Name (member ID, or
+  # "missing structure"). The list is the source; step 31 only adds pointers and changes nothing in it.
+  structure_cluster_duplications: input/duplication_models.csv
+  # The hand-cut extra-domain models (lab; read only; one .pdb per member of structure_clusters, file stem = member ID,
+  # compared case-insensitively; matched by lib.cluster_list.match_cut_domain_files). Read by steps 15 (ID map; the zip
+  # is only indexed and compared, never extracted), 18 (and 20/21 through step 18's table) and 25 (via step 15's tables).
+  # USER 2026-12-02: the 430 models of the new list (input/cut_domains_filtered/cut_domains_filtered/, zip
+  # input/cut_domains_filtered.zip). Until 2026-12-02: input/cut_domains/cut_domains_all/ (473 models, folder gone) and
+  # input/cut_domains_all.zip; until 2026-11-29: input/cut_domains/ (353 models).
+  cut_domains_dir: input/cut_domains_filtered/cut_domains_filtered
+  cut_domains_zip: input/cut_domains_filtered.zip       # optional (steps 15 and 18 compare its index with the folder)
+
+# LEGACY (USER 2026-11-15): the lab structural groups of input/Source_data.xlsx were the seeds of the old search
+# (one PSI-BLAST per group). They are NOT read by the production chain (former key `subsets`, renamed so that any
+# production code still reading it fails). Read only by the legacy scripts 01 (full mode), 02 and 03.
+legacy_lab_list:
+  subsets:
+    min_members: 2
+    map:
+      "One additional beta-sandwich domain": 1BS
+      "Two additional beta-sandwich domains": 2BS
+      "Three additional beta-sandwich domains": 3BS
+      "DUF7305 domain-containing protein": DUF7305
+      "DUF7308 domain-containing protein": DUF7308
+      "1 Beta propelor": BPROP
+      "One additional domain (beta-sheet and helices)": BSH
+    searched: [1BS, 2BS, 3BS, DUF7305, DUF7308]
+
+nterm_region:
+  # The PSI-BLAST query is the N-terminal class III signal peptide plus the alpha1 helix. USER 2026-11-16: its length
+  # is NOT set here; it is the length of the seed's master sequence (data/interim/seeds/<psiblast.seed.name>.seed_info.json,
+  # master_length, written by 03b seed; UPI00049A3B6C, 67 aa), read by lib.common.nterm_region_length and used by
+  # 03b (helix coverage), 04a (minimum QC region, query length), 05 (N-terminal archaellin test), 07, 11, 14, 17, 24.
+  # (Until 2026-11-16 a fixed 65 = the length of the old lab seeds' window.)
+  length_source: seed_master_length   # pointer (documentation)
+  expected_length_aa: 67              # CHECK only: steps stop if the seed's master length differs
+
+psiblast:
+  # USER 2026-11-15 (standalone rebase): ONE search, seeded with the PI's alignment input/Alignment.aln (18 N-terminal
+  # segments of classic archaellins, CLUSTAL, used as given). The original subset-seeded searches "were using the wrong
+  # seed". psiblast builds the PSSM only over the master's residue columns, so the master is chosen explicitly
+  # (-msa_master_idx): fewest gap columns (all-gap columns ignored), then the highest mean identity to the other entries
+  # (identical aligned positions / shorter ungapped length), then the lowest index -> #15 UPI00049A3B6C (TACK, 67 aa).
+  # helix_coverage of a hit = (qend - qstart + 1) / master length of its best included HSP (step 03b).
+  seed:
+    name: pi_alignment                 # search name: data/interim/seeds/<name>.afa, data/raw/psiblast_local/<name>/
+    alignment: input/Alignment.aln
+    master_rule: "fewest gap columns, then highest mean identity to the other entries, then lowest index"
+  db: nr                              # superseded remote search (legacy 03) only
+  entrez_query: "txid2157[ORGN]"     # Archaea; superseded remote search (legacy 03) only
+  num_iterations: 5                   # remote baseline only (superseded)
+  # Final local search (user decision 2026-10-19): iterate until convergence
+  # (psiblast -num_iterations 0), with a safety cap; non-converged subsets are reported.
+  iterate_to_convergence: true
+  max_iterations_safety_cap: 20
+  evalue: 1.0e-3                      # reporting threshold
+  inclusion_ethresh: 1.0e-4           # PSSM inclusion threshold
+  max_target_seqs: 5000               # superseded remote search only; the local search has no cap (= database size)
+  comp_based_stats: 1
+  outfmt_fields: >-
+    qseqid sacc sseqid evalue bitscore pident length qstart qend sstart send
+    slen staxids sscinames sskingdoms stitle
+
+hits:
+  taxonomy_filter_taxid: 2157  # Archaea; double-checked against NCBI taxonomy
+  min_length_aa: 0             # all lengths kept (user decision 2026-10-18)
+  long_length_flag_aa: 280     # PI heuristic: >= 280 aa likely carries extra domain(s)
+
+genomic_context:
+  window_bp: 20000           # flank fetched on each side of the archaellin CDS
+  report_max_distance_bp: 20000
+  homology_evalue: 1.0e-5
+  homology_min_query_cov: 0.5
+  archaellin_nterm_evalue: 1.0e-3
+  walkerA_regex: "G.{4}GK[ST]"   # generic Walker A (P-loop); exact PI motif read from input file
+  archaellin_cluster_max_gap_genes: 2   # consecutive archaellins separated by <= 2 other CDS form one cluster
+  region_grid_bp: 10000                 # region downloads snapped to this grid so neighbouring hits share fetches
+  chey_min_query_cov: 0.8               # CheY calls need >= 80% query coverage (avoids generic response regulators)
+  archaellin_nterm_high_conf_evalue: 1.0e-10  # N-terminal-only archaellin calls above this E are 'low' confidence
+  near_tie_fraction: 0.95               # best vs 2nd-best category within 5% bitscore -> flagged near_tie
+
+tree:
+  muscle_align_max_n: 300      # above this, MUSCLE -super5 is used (-align: 400 seqs took 99 min, 2026-10-19)
+  fasttree_args: ["-lg", "-gamma"]
+  dedupe_identical: true
+
+# --------------------------------------------------------------------------- #
+# Step 07 funnel (added 2026-10-19). ALL enabled flags and thresholds below are
+# PROVISIONAL suggestions of the bioinformatics lead; the user decides.
+# Stages are applied in the listed order to data/interim/hits.tsv. Each enabled
+# stage appends one row to results/funnel/funnel_counts.tsv.
+#   test: truthy     -> value non-empty and not False/0
+#         min        -> float(value) >= min          (value missing -> on_missing)
+#         range      -> min <= float(value) <= max
+#         in_set     -> value in allowed
+#         not_in_set -> value not in excluded (an exclusion rule; adds a filter_<name>_removed row
+#                       listing the removed accessions)
+#   on_missing: fail | pass   (row has no value, e.g. no genomic context)
+#   all_trees: true -> the stage is also required by trees with their own `stages` list
+#   exclude_from_annotation: true -> (all_trees not_in_set stages only; default false) the removed hits are
+#                    also left out of the annotation side: annotation input (04b), step-05 N-terminal DB and hit
+#                    evidence, step-09 tandem-table hit set (lib.common.all_trees_excluded / annotation_excluded_stages)
+#   excluded_file: <tsv> -> (not_in_set) values are also read from this TSV, column excluded_file_column
+#                    (default protein_acc); path relative to the project root; lines starting with '#' are comments,
+#                    a file with only the header excludes nothing
+#   excluded_file_manifest: <json> -> (with excluded_file written by a pipeline step) step 07 refuses the file unless
+#                    this step manifest lists it as an output with its current sha256 AND lists data/interim/hits.tsv as
+#                    an input with the sha256 of the hits table read by step 07 (no stale list from another hit set)
+#   qc_file: <tsv>   -> (USER 2026-11-15) the stage's column is not in hits.tsv but computed per hit from this
+#                    per-hit sequence-QC table (step 04a) with the stage's `qc_rules` (lib/sequence_qc.py); step 07
+#                    and lib.common.all_trees_excluded refuse the table if it does not belong to the current hits
+#                    table / sequences / rules (sha256 recorded in results/manifests/04a_sequence_qc.json)
+# Annotation-excluded stages must come before the other all-trees stages (step 07 checks that its removed_at_stage
+# agrees with lib.common.all_trees_excluded).
+# A stage whose column is absent from the input is skipped with a warning
+# (recorded in the manifest), unless missing_column: fail.
+# --------------------------------------------------------------------------- #
+funnel:
+  # User decisions 2026-10-19: helix + reference class + archaellum locus (FlaH) filters;
+  # no length or converged-set filter; 90% identity clustering.
+  # USER 2026-11-15 (standalone rebase on the Alignment.aln seed): the lab list (input/Source_data.xlsx) plays NO part:
+  # no lab seeds, no lab supplement in the search database (stage exclude_lab_supplement removed), no lab DUF7305/7308
+  # class references (so no DUF7305/7308 class and no duf tree). The published reference structures are still
+  # force-included (force_include.reference_structures).
+  # USER 2026-11-24: the archaellum-locus (FlaH) filter is switched off: one tree of all archaellin-class sequences,
+  # locus / tandem / chemotaxis are annotations (see trees and motility_annotation below).
+  missing_column: skip
+  stages:
+    - name: exclude_incomplete_sequences
+      # USER 2026-11-15 (answering the step-24 review; ANALYSIS_LOG sections 19 and 22):
+      #   "Strict: intact N-terminus" (the user wants an intact signal peptide) and "the X and no start MET should be
+      #   an additional data filter on the output of the PSI blast": the sequence-quality filter, applied to the
+      #   PSI-BLAST hit table before helix coverage, class and locus. Published reference structures are still
+      #   force-included (force_include.reference_structures).
+      enabled: true
+      all_trees: true
+      exclude_from_annotation: true  # USER 2026-11-15: removed from everything downstream, incl. annotation (04b/05/09/17)
+      column: sequence_qc_call       # 'pass' / 'exclude', computed by step 07 from qc_file with qc_rules
+      test: not_in_set
+      excluded: [exclude]
+      qc_file: data/interim/hits_sequence_qc.tsv   # step 04a, one row per hit (all hits)
+      qc_rules:                      # USER 2026-11-15 "Strict: intact N-terminus"
+        max_nonstandard_in_nterm_region: 0  # any X / non-standard letter in the signal-peptide + helix region excludes
+        x_run_exclude: 5             # longest X run >= 5 (an unsequenced gap)
+        x_fraction_exclude: 0.05     # X >= 5% of the sequence
+        nterm_missing_exclude: 3     # non-Met start: >= 3 aa missing at the N-terminus (replaces step 24's 12 aa)
+        nterm_no_estimate: exclude   # non-Met start, no M-starting relative: the N-terminus cannot be shown intact
+        upstream_max_relative_start: 1  # non-Met start extending upstream of its relative's start Met: kept only if
+                                        # the relative's alignment starts at its residue 1 (start Met and the whole
+                                        # signal peptide aligned); otherwise excluded (PROPOSED 2026-11-15 from the data, section 22; user to confirm)
+        exempt_reference_structures: true  # hits identical to a published reference structure stay (user: "published
+                                           # reference structures stay"; e.g. the PDB construct 7OFQ_A = mature protein; PROPOSED, user to confirm)
+      on_missing: fail
+      definition: "sequence quality (step 04a, {qc_file}): no X or other non-standard letter in the signal peptide + helix region, no X run >= {qc_rules[x_run_exclude]}, X < {qc_rules[x_fraction_exclude]:.0%}, and, for a protein not starting with Met, an N-terminus truncated by < {qc_rules[nterm_missing_exclude]} aa relative to its closest M-starting relative (no estimate: excluded; an upstream extension is kept only if the relative's start is aligned)"
+    - name: exclude_multi_copy_helix
+      # USER 2026-11-15 (standalone rebase): the old curated list (3 proteins found by step 17 on the OLD hit set) is
+      # replaced by a RULE on the new run: every hit in which step 17 counts >= 2 copies of the base helix (class III
+      # signal peptide + alpha1, the search query region) is removed. On the old hit set all such proteins were
+      # protein-record artefacts after review (a probable fusion of two tandem archaellins, a duplication inside the
+      # alpha1 helix, a mis-joined gene model; ANALYSIS_LOG sections 17 and 20), so a second copy marks a record that
+      # does not describe one archaellin.
+      enabled: true
+      all_trees: true                # removed from every tree
+      exclude_from_annotation: false # the genes exist; only their protein records are suspect: genomic context and
+                                     # their role as neighbour archaellins in other proteins' tandem calls stay valid
+      column: protein_acc
+      test: not_in_set
+      excluded: []
+      excluded_file: data/interim/fused_tandem_archaellins/multi_copy_hits.tsv   # step 17: hits with >= 2 counted copies
+      excluded_file_manifest: results/manifests/17_fused_tandem_archaellins.json # guard: list made from this hits.tsv
+      on_missing: pass
+      definition: "fewer than 2 counted copies of the base helix (step 17, {excluded_file}: a copy = an HSP of the final PI-seed PSSM at E <= 1 on the search scale or a self match of the hit's own first {nterm_len} aa at E <= 0.01, overlapping HSPs merged); hits with >= 2 copies are removed (USER 2026-11-15: the rule that replaces the curated list of the old run)"
+    - name: exclude_curated_artefacts
+      enabled: true                  # USER 2026-11-15: kept for future manual decisions on the new run; the list is
+      all_trees: true                # EMPTY (header + comment) - the 3 proteins of the old run do not carry over
+      exclude_from_annotation: false # the genes exist; only their protein records would be artefacts
+      column: protein_acc            # keyed on the accession: excluded from any hit set in which it appears
+      test: not_in_set
+      excluded: []
+      excluded_file: config/curated_exclusions.tsv   # one row per protein: reason, evidence, decision (empty)
+      on_missing: pass
+      definition: "not a curated protein-record artefact (protein_acc is not {excluded}; {excluded_file}): manual exclusions after review of the new run (none so far)"
+    - name: converged_set
+      enabled: false                  # USER 2026-10-19
+      column: included_final_iteration
+      test: truthy
+      on_missing: fail
+      definition: "included in the final (converged) PSI-BLAST iteration of >= 1 subset"
+    - name: helix_coverage
+      enabled: true                  # USER 2026-10-19
+      column: helix_coverage
+      test: min
+      min: 0.5                       # USER 2026-10-19
+      on_missing: fail
+      definition: "best included HSP covers >= {min:.0%} of the seed's master sequence (signal peptide + alpha1; {nterm_len} aa)"
+    - name: reference_class
+      enabled: true                  # USER 2026-10-19
+      column: best_ref_class
+      test: in_set
+      allowed: [archaellin]          # USER 2026-11-15: DUF7305/7308 removed (no lab class references; DUF tree dropped)
+      on_missing: fail
+      definition: "best full-length BLASTP reference hit is {allowed}"
+    - name: length_range
+      enabled: false                  # USER 2026-10-19
+      column: length
+      test: range
+      min: 0
+      max: 100000
+      on_missing: fail
+      definition: "full-length protein {min}-{max} aa"
+    - name: archaellum_locus
+      # USER 2026-11-24: no longer a filter. "the 'motility' annotation is just annotation on top of that tree": the
+      # FlaH-locus call stays an annotation (step 05 -> step 11 -> step 09), it removes nothing. (enabled 2026-10-19 to
+      # 2026-11-24, when it defined the former FlaH-locus archaellin tree.)
+      enabled: false
+      column: archaellum_locus_call  # joined from results/annotation/genomic_context.tsv
+      test: in_set
+      allowed: [complete_core, partial_with_H]
+      on_missing: fail
+      definition: "genomic locus call is {allowed} (FlaH present)"
+  # Trees built by step 07 (each gets its own forced inclusion and clustering). Steps 08, 09, 14b and 14c take
+  # their --tree choices from this list. Per tree:
+  #   stages:          names from `stages:` above that this tree requires (plus the all_trees stages);
+  #                    omitted = all globally enabled stages (the funnel rows filter_* describe these).
+  #                    A tree may list a stage that is disabled globally.
+  #   best_ref_class:  list of classes, or `any` (no reference-class requirement)
+  #   references:      force-include the reference structures (the only forced inclusion)
+  #   redundancy:      false = no redundancy reduction for this tree (every sequence is a leaf); omitted = the
+  #                    global funnel.redundancy.enabled (added 2026-11-24)
+  #   expected_n_leaves: CHECK only: steps 07 and 08 stop if the tree has another number of leaves (added 2026-11-24)
+  #   membership_file / membership_column: the tree is EXACTLY the listed records (protein_acc of the
+  #                    step-07 universe); stages, best_ref_class and references are then not used and
+  #                    nothing is force-included. Listed records that are not in the universe or are
+  #                    removed by an all_trees stage are dropped with a STALE warning (re-run 11, then 07).
+  #                    (No tree uses it since 2026-11-24; kept so that a subset tree can come back.)
+  # USER 2026-11-01: no lab proteins are force-included in any tree (former `source_subsets` key removed).
+  # USER 2026-11-15 (standalone rebase): 4 trees (archaellin with FlaH locus, helix_all, archaellin_all,
+  # archaellin_motility); the duf tree is dropped (no DUF7305/7308 class without the lab references).
+  # USER 2026-11-24 (supersedes the 4 trees): "the tree should have 6943 leaves. the 'motility' annotation is just
+  # annotation on top of that tree. there's no justification of having trees per subset for now" -> ONE tree of every
+  # archaellin-class sequence (the all_trees stages + helix coverage + reference class archaellin), no 90% clustering.
+  # FlaH locus, tandem archaellin and chemotaxis gene are per-leaf annotations (step 11 -> step 09; config
+  # motility_annotation). The outputs of the 4 former trees were deleted (logs/single_tree_2026-11-24_deleted_paths.tsv).
+  trees:
+    archaellin:                      # USER 2026-11-24: all archaellin-class sequences (6,943 on the 2026-11-16 run)
+      stages: [helix_coverage]       # + the all_trees stages (sequence QC, multi-copy helix, curated exclusions)
+      best_ref_class: [archaellin]   # no FlaH-locus filter (the locus call is an annotation only)
+      references: true               # the 12 solved structures are all archaellin-class hits (none is forced in)
+      redundancy: false              # USER 2026-11-24: no redundancy reduction -> one leaf per sequence
+      expected_n_leaves: 6943        # USER 2026-11-24 "the tree should have 6943 leaves" (check)
+  force_include:
+    reference_structures: true       # data/interim/reference_structures.tsv (published/solved structures)
+  # USER 2026-11-01: lab proteins are no longer force-included (former `source_members`) and the former
+  # `taxonomy_overrides` entry (RLC33219.1, a lab protein) was removed.
+  # Evidence check for every force-included protein whose NCBI taxonomy is not Archaea:
+  # proteins of its contig (CDS within +/- window_bp, NCBI efetch fasta_cds_aa) are searched by
+  # BLASTP against the local archaeal DB; top hits -> results/validation/taxonomy_conflicts.tsv.
+  # The hits' taxonomy is looked up by NCBI protein accession, so the database must hold NCBI records only (a
+  # UniParc-only best hit would carry no taxonomy): the NCBI-only database, rebuilt fresh from the raw NCBI
+  # download in the 2026-11-15 rebase (03b build --no-uniparc --dbdir data/interim/blastdb_archaea_ncbi_only).
+  taxonomy_evidence:
+    blastdb: data/interim/blastdb_archaea_ncbi_only   # folder holding archaea_nr (NCBI txid2157 snapshot only)
+    window_bp: 20000
+    evalue: 1.0e-5
+    max_target_seqs: 5
+  redundancy:
+    # Default for trees without their own `redundancy:` key. USER 2026-11-24: the one tree (archaellin) has
+    # `redundancy: false`, so NO tree is clustered at present; the parameters below are kept for a future subset tree.
+    enabled: true                    # USER 2026-10-19; tree only (annotations are summarised per cluster)
+    method: mmseqs2                  # mmseqs2 | blast (greedy clustering on BLASTP pairs)
+    min_seq_id: 0.9                  # USER 2026-10-19; identical residues / alignment length
+    coverage: 0.8                    # alignment covers >= 80% of BOTH sequences
+    mmseqs_sensitivity: 5.7
+    mmseqs_max_seqs: 2000
+    blast_evalue: 1.0e-10
+    # Members that always stay as their own leaf, even inside a cluster (PROVISIONAL).
+    always_own_leaf: [reference]     # reference (the only supported value; USER 2026-11-01)
+    # Representative priority (deterministic; USER 2026-11-01, lab proteins no longer preferred; USER 2026-11-15
+    # "Prefer complete": complete = starts with M and has no non-standard letter, preferred before RefSeq):
+    # forced-in reference structures > other reference structures > complete > RefSeq > longest > accession.
+
+# Step 04a (sequence-quality table for the funnel stage exclude_incomplete_sequences; USER 2026-11-15): estimation of
+# the missing N-terminus of non-Met hits. blastp of residues 1..query_aa against "relatives" = hits of the same
+# best_ref_class that start with M, have no non-standard letter and whose best search HSP starts within the first
+# relative_max_hsp_start residues; HSPs must start within the relative's first relative_max_sstart residues; E <= evalue;
+# the best HSP by bit score gives the estimate, the top_n are reported as a check.
+sequence_qc:
+  query_aa: 80
+  evalue: 1.0e-3
+  relative_max_hsp_start: 20
+  relative_max_sstart: 100
+  top_n: 5
+
+# Motility-context annotation (USER 2026-11-24: "the 'motility' annotation is just annotation on top of that tree").
+# Step 11 evaluates the three criteria (FlaH within +/- window_bp, tandem archaellin, chemotaxis gene within
+# +/- window_bp) for every sequence of `tree` and writes one row per sequence to `table`; step 09 turns that table into
+# the per-leaf iTOL datasets (each criterion and their combination; an absence in a window cut by a contig end, or
+# without a genome location, is shown apart from an absence in the full window). Not a tree filter.
+motility_annotation:
+  tree: archaellin
+  table: data/interim/archaellin_records_all.tsv
+
+# Step 08 additions (2026-10-19; existing tree keys above unchanged)
+tree_trim:
+  enabled: true
+  max_gap_fraction: 0.9              # drop alignment columns with > 90% gaps
+tree_threads: 20
+
+# Step 09 (per-leaf tree annotations) and the figure steps 14/14b/14c (lib/leaf_annotations.py).
+# USER 2026-11-24: "if we don't use the itol files anymore you can delete those too" -> no iTOL files; this section was
+# called `itol` until then (its iTOL-only keys unrooted_symbols, structure_highlight and niche_branches.width_factor
+# were removed). Branch colouring by niche/kingdom/phylum (user 2026-10-20): a branch takes a category colour only if
+# all leaves below it share it; Unknown / no data / lumped 'other' are never coloured (lib.leaf_annotations).
+tree_annotation:
+  # Phylum colours (lead 2026-10-23): the 9 most frequent phyla among the tree's leaves get the
+  # 9 colour-blind-safe Tol muted colours; all other phyla = 'other phyla'.
+  # (Optional: phylum_colour_order: [...] fixes the order explicitly; at most 9 entries stay colour-blind safe.)
+  max_phylum_colours: 9
+  # 2026-11-24 (lead): fixed so that every phylum keeps the colour of the figures and iTOL files made so far. Ranked by
+  # frequency, Thermoproteota (344 leaves) and Nitrososphaerota (339) would swap colours: the former rule counted the
+  # ecology table only (334 each, alphabetical tie-break), the leaf table also counts the hits_meta taxonomy fallback.
+  phylum_colour_order: [Methanobacteriota, Thermoplasmatota, Nitrososphaerota, Thermoproteota,
+                        Candidatus Bathyarchaeota, Candidatus Woesearchaeota, Nanobdellota, Halobacteriota, Microcaldota]
+  # Reference structures solved both in this study and independently elsewhere.
+  reference_status_both:
+    Q5V881_Har.marismortui_ArlA2: "this study; also Meshcheryakov et al. 2026 (9V96, 9XTB)"
+
+# Step 12b: supplementary-figure page geometry
+figures:
+  supp_width_mm: 210   # A4 width, user 2026-11-01

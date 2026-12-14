@@ -1,0 +1,4231 @@
+{
+  "step": "14d_annotated_tree_circular",
+  "run_utc": "2026-12-10T11:08:08+00:00",
+  "python": "3.11.3",
+  "params": {
+    "tree": "archaellin",
+    "newick_drawn": "results/tree/archaellin/archaellins_full.midpoint.nwk",
+    "newick_unrooted": "results/tree/archaellin/archaellins_full.nwk",
+    "width_mm": 210.0,
+    "geometry_from": "scripts/14_supp_archaellin_tree_circular.py (init_tree, R_OUTER, TREE_R, START/END_DEG)",
+    "rings_outer_to_inner": {
+      "kingdom": [
+        94.4,
+        97.0
+      ],
+      "niche": [
+        91.0,
+        93.6
+      ],
+      "motility_FlaH": [
+        88.7,
+        90.0
+      ],
+      "motility_tandem": [
+        86.85,
+        88.15
+      ],
+      "motility_Che": [
+        85.0,
+        86.3
+      ]
+    },
+    "ring_order_reason": "tracks next to the tree as in step 14; niche next to the tracks (min normal-vision dE niche vs track colours 24.6; kingdom vs absent red 12.6); niche colours >= 15 normal / >= 8 CVD from kingdom and track colours (niche_ring_checks)",
+    "branch_rule": "STRICT (USER 2026-11-29 'leaves without domain do stop the color'): lib.leaf_annotations.junction_branch_categories on the drawn (midpoint) tree; categories = cluster numbers, 'no cluster' and 'several clusters' uncoloured and blocking",
+    "colour_assignment": {
+      "palette": "lib.leaf_annotations.STRUCT_CLUSTER_COLOURS",
+      "n_coloured_max": 15,
+      "ranking": "domains on tree leaves, then number",
+      "rule": "team lead 2026-11-29 after USER on clusters 2 and 4 'seem like the same cluster. this is too close of a color and distance on the tree' (replaces the close/far rule: close = Hausdorff <= 15 deg, dE >= 8 / CVD >= 4)",
+      "classes": {
+        "interleaved": "arcs covering the two clusters' places overlap (on the circle) or smallest place-to-place gap < 2 deg",
+        "near": "not interleaved, Hausdorff angular distance of the places <= 15 deg",
+        "far": "Hausdorff > 15 deg"
+      },
+      "requirements": {
+        "interleaved": {
+          "dE_normal": 20.0,
+          "dE_cvd": 8.0,
+          "same_hue_family_allowed": false
+        },
+        "near": {
+          "dE_normal": 12.0,
+          "dE_cvd": 6.0,
+          "same_hue_family_allowed": true
+        },
+        "far": {
+          "dE_normal": 15.0,
+          "dE_cvd": 8.0,
+          "same_hue_family_allowed": false
+        }
+      },
+      "objective": "stage 1: worst interleaved-pair score maximised (all pairs >= their requirement); stage 2: worst score over all pairs maximised with the interleaved pairs held at their optimum",
+      "search": "branch and bound, budget 2000000 nodes"
+    },
+    "branch_colours": {
+      "palette": {
+        "salmon/red": [
+          "#E68C78",
+          "#94180D"
+        ],
+        "ochre/khaki": [
+          "#9A6509",
+          "#A9873E"
+        ],
+        "green/olive": [
+          "#66A516",
+          "#5F7D3A"
+        ],
+        "turquoise": [
+          "#22CBB9",
+          "#3BACB6"
+        ],
+        "teal/sky": [
+          "#0B839E",
+          "#37C2EF"
+        ],
+        "blue": [
+          "#60A5FC",
+          "#0F52C4"
+        ],
+        "violet": [
+          "#7D4AF2",
+          "#9475FA"
+        ],
+        "purple": [
+          "#8B1196",
+          "#D252D5"
+        ],
+        "pink": [
+          "#E22E7E",
+          "#A75B69"
+        ]
+      },
+      "neutral": "#52514e",
+      "neutral_pt": 0.12,
+      "coloured_pt": 0.4,
+      "coloured_zorder": 1.5
+    },
+    "labels": {
+      "size_pt": 6.5,
+      "group_mm": 10.0
+    },
+    "structure_markers": {
+      "diameter_mm": 1.2,
+      "halo_pt": 0.5,
+      "edge_pt": {
+        "published": 0.25,
+        "this_study": 0.25,
+        "both": 0.55
+      },
+      "key_diameter_mm": 1.8,
+      "until_2026_11_29": {
+        "diameter_mm": 2.6,
+        "halo_pt": 1.8,
+        "edge_pt": {
+          "published": 0.4,
+          "this_study": 0.4,
+          "both": 1.4
+        }
+      },
+      "reason": "USER 2026-11-29 'the dots for structures (this study etc.) are huge and hide too much data': smallest size in 1.0-1.4 mm at which the three styles read apart at print size (600-dpi test strip over hairline branches); 1.2 mm keeps a 1.0 mm khaki core inside the 0.55-pt ring of 'both' (about twice the 0.25-pt outline of the others); at 1.0-1.1 mm the core is 0.8-0.9 mm and the ring reads almost as a black dot. Area incl. halo 18% of before."
+    },
+    "structure_clusters_file": "input/archellins_280plus_table_filtered.xlsx",
+    "leaf_table": "results/tables/tree_leaf_annotations.csv",
+    "font_family_used": "Arial",
+    "svg_fonttype": "none",
+    "svg_hashsalt": "14d_annotated_tree_circular",
+    "path_simplify": false,
+    "savefig_bbox": "standard",
+    "matplotlib": "3.11.2",
+    "software": {
+      "pycirclize": "1.10.1",
+      "matplotlib": "3.11.2",
+      "numpy": "2.4.6",
+      "pandas": "3.0.6"
+    }
+  },
+  "inputs": [
+    {
+      "path": "results\\tree\\archaellin\\archaellins_full.midpoint.nwk",
+      "sha256": "5ebb0678b6b082c72b57c15154d95bdae95c276d29fd563dee15c88364500970",
+      "bytes": 298830
+    },
+    {
+      "path": "results\\tree\\archaellin\\archaellins_full.nwk",
+      "sha256": "0eebda4e01aa91bdd95ab06c78522486625642f8797eea6c30015cdf4fb7c827",
+      "bytes": 310941
+    },
+    {
+      "path": "results\\tree\\archaellin\\leaf_map.tsv",
+      "sha256": "77e54011661218f19b7a686492e59589d42e09dc6714edaa323f32615db9aad1",
+      "bytes": 651042,
+      "lines": 6944
+    },
+    {
+      "path": "results\\tables\\tree_leaf_annotations.csv",
+      "sha256": "5e9a19c834ea4a29e3fc815a8350fef357ba5b7fa5d2d58bf5f1d48c4c0390cf",
+      "bytes": 4482495,
+      "lines": 6944
+    },
+    {
+      "path": "results\\tables\\structural_cluster_members_on_trees.csv",
+      "sha256": "c1caa9a60c064fcdcdab99bf6c5993b86355a2ff82baaeb669cec072c37cffeb",
+      "bytes": 62017,
+      "lines": 431
+    },
+    {
+      "path": "input\\archellins_280plus_table_filtered.xlsx",
+      "sha256": "f5cfe24d5eff885f9c1bac243a5930fe66d246ae3c992eacbbde3d4dcfe50544",
+      "bytes": 49671
+    },
+    {
+      "path": "data\\interim\\archaellin_records_all.tsv",
+      "sha256": "28da58378f5493fec087bc838964829aa3e9432d1abdba5cc76066956b3ce154",
+      "bytes": 3737415,
+      "lines": 6944
+    },
+    {
+      "path": "results\\annotation\\neighbourhood_genes.tsv",
+      "sha256": "81f7f7b5844a760062d9c09621bb37b60d11674656b8b71332c6e81b4dcbbae6",
+      "bytes": 42690958,
+      "lines": 190864
+    },
+    {
+      "path": "data\\interim\\reference_neighbourhood_proteins.tsv",
+      "sha256": "43db971dd7c792698aa17c944b4821484603c2b9fa7c5bd04dc7dce569b49060",
+      "bytes": 30479,
+      "lines": 138
+    },
+    {
+      "path": "data\\interim\\reference_neighbourhood_proteins.fasta",
+      "sha256": "4f6614bec4863593052009898e05ccdc1e437c9c2d4217bc23b3f3eab40347f1",
+      "bytes": 58216,
+      "n_sequences": 136
+    },
+    {
+      "path": "results\\funnel\\funnel_counts.tsv",
+      "sha256": "17e8c45af685cbec33b666fd6263e780127ca0f63c0d6a7747b87d09c160d474",
+      "bytes": 4326,
+      "lines": 21
+    },
+    {
+      "path": "results\\manifests\\07_funnel_filter.json",
+      "sha256": "70a14e0b0421c9a4ef6980b4e0501cc3b6776d9ce0ee6fb6aafbda1968da0b5b",
+      "bytes": 32724
+    },
+    {
+      "path": "results\\manifests\\08_msa_tree_archaellin.json",
+      "sha256": "a07fa7ad320a58f12e8c8e49955fd2ef71be386a1b5132b0393d3a00ff0d1748",
+      "bytes": 10967
+    },
+    {
+      "path": "results\\manifests\\03b_local_psiblast.json",
+      "sha256": "45b5f62f72f773a77dfc75b1fbab973af8ad1155e3fe8c3090537fc0bc2a2e51",
+      "bytes": 15923
+    },
+    {
+      "path": "results\\manifests\\11_archaellin_motility_table.json",
+      "sha256": "8dee0bd593b768555f3534c9ba939c5a369c292aa75d2d887cb965bf55ebc2f5",
+      "bytes": 6037
+    },
+    {
+      "path": "results\\manifests\\09_tree_annotations_archaellin.json",
+      "sha256": "e762af18e3b00dd2011385f69ed77d3021c0b0cc71bebc07f228ce955f74efce",
+      "bytes": 22755
+    },
+    {
+      "path": "results\\manifests\\14_supp_archaellin_tree_circular.json",
+      "sha256": "67b9354a696de3f05f6f6c5fc4e01efce917c23277c0ef0455ae4cea86bb1f00",
+      "bytes": 24044
+    },
+    {
+      "path": "config\\config.yaml",
+      "sha256": "1d7b0bb55109633c3c98416e8183fb19432a5c51ae0776d925c7b53052921986",
+      "bytes": 29724
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results\\figures\\Fig_archaellin_tree_circular_annotated.svg",
+      "sha256": "89b2ec406bc978b397682edf97202b72e2d877c7110a8e7e4bb93cf068713641",
+      "bytes": 4562012
+    },
+    {
+      "path": "results\\figures\\Fig_archaellin_tree_circular_annotated.png",
+      "sha256": "e4ef8634dd1e83922d32e00497e6f368d285e24a89da868e4e8dfccb4ed125c5",
+      "bytes": 7465328
+    },
+    {
+      "path": "results\\figures\\Fig_archaellin_tree_circular_annotated_legend.txt",
+      "sha256": "abb5e9d2a604a72671468c8f431bd1245fea3e60c8585b7e1e58f4e1936bb4ce",
+      "bytes": 7290,
+      "lines": 21
+    }
+  ],
+  "stats": {
+    "n_leaves": 6943,
+    "layout_fingerprint": {
+      "leaf_order_sha256": "ae7f64a2b2e11ba2f9e6c11b2ae7838fa5022385e4e2f1ca74201922653fc79d",
+      "branch_geometry_sha256": "99a459e441b93f1d35a42637d63969c35c6a8ddce251a6bbea2892a08f156c0d",
+      "n_branch_lines": 27760,
+      "start_end_deg": [
+        -355.0,
+        0.0
+      ],
+      "tree_r_lim": [
+        3.0,
+        84.0
+      ],
+      "r_outer": 97.0,
+      "page_w_pt": 595.275591,
+      "unit_pt": 2.980761425,
+      "centre_pt": [
+        297.637795,
+        297.637795
+      ],
+      "first_leaves": [
+        "CAD6492277.1",
+        "UPI003B4B1EEC",
+        "UPI003B4DA632"
+      ]
+    },
+    "same_picture_as_step14": true,
+    "rings": {
+      "niche": {
+        "rectangles": 1519,
+        "leaves_per_colour": {
+          "#A4A4A4": 1679,
+          "#1505EB": 2334,
+          "#FD88D9": 1353,
+          "#036946": 1577
+        }
+      },
+      "kingdom": {
+        "rectangles": 128,
+        "leaves_per_colour": {
+          "#2A78D6": 5571,
+          "#D55E00": 1017,
+          "#009E73": 294,
+          "#E0E0E0": 48,
+          "#AA4499": 13
+        }
+      }
+    },
+    "tracks": {
+      "FlaH": {
+        "r_lim": [
+          88.7,
+          90.0
+        ],
+        "rectangles": 1357,
+        "leaves_per_state": {
+          "present": 3323,
+          "absent": 874,
+          "not assessable": 2746
+        }
+      },
+      "tandem": {
+        "r_lim": [
+          86.85,
+          88.15
+        ],
+        "rectangles": 1139,
+        "leaves_per_state": {
+          "present": 4096,
+          "absent": 877,
+          "not assessable": 1970
+        }
+      },
+      "Che": {
+        "r_lim": [
+          85.0,
+          86.3
+        ],
+        "rectangles": 1297,
+        "leaves_per_state": {
+          "present": 2062,
+          "absent": 1505,
+          "not assessable": 3376
+        }
+      }
+    },
+    "track_states": {
+      "FlaH": {
+        "present": 3323,
+        "absent": 874,
+        "not assessable": 2746
+      },
+      "tandem": {
+        "present": 4096,
+        "absent": 877,
+        "not assessable": 1970
+      },
+      "Che": {
+        "present": 2062,
+        "absent": 1505,
+        "not assessable": 3376
+      }
+    },
+    "runs": {
+      "FlaH": 1357,
+      "tandem": 1139,
+      "Che": 1297,
+      "niche": 1519,
+      "kingdom": 128
+    },
+    "scale_check": {
+      "drawn_r_root": 3.0,
+      "drawn_r_deepest_leaf": 84.0,
+      "tree_depth_subst": 6.10017839,
+      "radius_units_per_subst": 13.278300210495976,
+      "pt_per_radius_unit_measured": 2.9807614254403787,
+      "pt_per_radius_unit_layout": 2.980761425440377,
+      "pt_per_subst_measured": 39.579445062863265,
+      "pt_per_subst_scalebar": 39.57944506286324,
+      "scalebar_value": 2,
+      "scalebar_length_pt": 79.15889012572643,
+      "scalebar_length_mm": 27.925497349909044
+    },
+    "ring_labels": [
+      {
+        "track": "kingdom",
+        "text": "kingdom",
+        "size_pt": 5.5,
+        "width_pt": 20.79,
+        "opening_pt_at_inner_edge": 24.56,
+        "rotation_deg": -2.5,
+        "centre_angle_deg_from_north": 2.5
+      },
+      {
+        "track": "niche",
+        "text": "niche",
+        "size_pt": 5.5,
+        "width_pt": 13.15,
+        "opening_pt_at_inner_edge": 23.67,
+        "rotation_deg": -2.5,
+        "centre_angle_deg_from_north": 2.5
+      },
+      {
+        "track": "FlaH",
+        "text": "FlaH",
+        "size_pt": 5.5,
+        "width_pt": 11.61,
+        "opening_pt_at_inner_edge": 23.07,
+        "rotation_deg": -2.5,
+        "centre_angle_deg_from_north": 2.5
+      },
+      {
+        "track": "tandem",
+        "text": "tandem",
+        "size_pt": 5.5,
+        "width_pt": 18.34,
+        "opening_pt_at_inner_edge": 22.59,
+        "rotation_deg": -2.5,
+        "centre_angle_deg_from_north": 2.5
+      },
+      {
+        "track": "Che",
+        "text": "Che",
+        "size_pt": 5.5,
+        "width_pt": 10.09,
+        "opening_pt_at_inner_edge": 22.11,
+        "rotation_deg": -2.5,
+        "centre_angle_deg_from_north": 2.5
+      }
+    ],
+    "png_track_check": {
+      "FlaH": {
+        "present": {
+          "n": 251,
+          "contrast_min": 2.267,
+          "contrast_median": 2.267,
+          "centre_pixel_luminance_max": 0.4572
+        },
+        "not assessable": {
+          "n": 1110,
+          "contrast_min": 1.0,
+          "contrast_median": 1.0,
+          "centre_pixel_luminance_max": 1.0
+        },
+        "absent": {
+          "n": 149,
+          "contrast_min": 6.174,
+          "contrast_median": 6.174,
+          "centre_pixel_luminance_max": 0.1375
+        }
+      },
+      "tandem": {
+        "present": {
+          "n": 125,
+          "contrast_min": 2.267,
+          "contrast_median": 2.267,
+          "centre_pixel_luminance_max": 0.4574
+        },
+        "not assessable": {
+          "n": 724,
+          "contrast_min": 1.0,
+          "contrast_median": 1.0,
+          "centre_pixel_luminance_max": 1.0
+        },
+        "absent": {
+          "n": 123,
+          "contrast_min": 6.174,
+          "contrast_median": 6.174,
+          "centre_pixel_luminance_max": 0.1418
+        }
+      },
+      "Che": {
+        "present": {
+          "n": 154,
+          "contrast_min": 2.267,
+          "contrast_median": 2.267,
+          "centre_pixel_luminance_max": 0.4569
+        },
+        "not assessable": {
+          "n": 1827,
+          "contrast_min": 1.0,
+          "contrast_median": 1.0,
+          "centre_pixel_luminance_max": 1.0
+        },
+        "absent": {
+          "n": 293,
+          "contrast_min": 6.174,
+          "contrast_median": 6.174,
+          "centre_pixel_luminance_max": 0.1636
+        }
+      }
+    },
+    "track_colours_vs_adjacent_ring": {
+      "oklch": {
+        "green": [
+          0.722,
+          0.246,
+          142.5
+        ],
+        "red": [
+          0.519,
+          0.213,
+          29.2
+        ]
+      },
+      "contrast_vs_page": {
+        "green": 2.267,
+        "red": 6.174
+      },
+      "red_vs_green": {
+        "normal": 43.4,
+        "protan": 37.4,
+        "deutan": 18.9,
+        "tritan": 38.9
+      },
+      "vs_phylum_ring": {
+        "green": {
+          "Unknown": 24.6,
+          "Mesophile": 30.3,
+          "Thermophile": 41.5,
+          "Halophile": 55.5
+        },
+        "red": {
+          "Unknown": 29.2,
+          "Mesophile": 29.6,
+          "Thermophile": 30.8,
+          "Halophile": 45.3
+        }
+      }
+    },
+    "niche_ring_checks": {
+      "floors": {
+        "normal": 15.0,
+        "cvd": 8.0
+      },
+      "worst_normal": {
+        "niche": "Mesophile",
+        "niche_colour": "#036946",
+        "other": "Nanobdellati",
+        "other_colour": "#009E73",
+        "ring": "kingdom",
+        "normal": 16.2,
+        "protan": 16.9,
+        "deutan": 15.9,
+        "cvd": 15.9
+      },
+      "worst_cvd": {
+        "niche": "Mesophile",
+        "niche_colour": "#036946",
+        "other": "Thermoproteati",
+        "other_colour": "#D55E00",
+        "ring": "kingdom",
+        "normal": 28.1,
+        "protan": 9.1,
+        "deutan": 20.6,
+        "cvd": 9.1
+      },
+      "greys_worst_cvd": {
+        "niche": "Unknown",
+        "niche_colour": "#A4A4A4",
+        "other": "Nanobdellati",
+        "other_colour": "#009E73",
+        "ring": "kingdom",
+        "normal": 16.3,
+        "protan": 7.7,
+        "deutan": 10.3,
+        "cvd": 7.7
+      },
+      "pairs": [
+        {
+          "niche": "Thermophile",
+          "niche_colour": "#FD88D9",
+          "other": "Methanobacteriati",
+          "other_colour": "#2A78D6",
+          "ring": "kingdom",
+          "normal": 30.3,
+          "protan": 13.5,
+          "deutan": 25.8,
+          "cvd": 13.5
+        },
+        {
+          "niche": "Thermophile",
+          "niche_colour": "#FD88D9",
+          "other": "Thermoproteati",
+          "other_colour": "#D55E00",
+          "ring": "kingdom",
+          "normal": 24.7,
+          "protan": 26.5,
+          "deutan": 22.9,
+          "cvd": 22.9
+        },
+        {
+          "niche": "Thermophile",
+          "niche_colour": "#FD88D9",
+          "other": "Nanobdellati",
+          "other_colour": "#009E73",
+          "ring": "kingdom",
+          "normal": 33.9,
+          "protan": 14.8,
+          "deutan": 17.7,
+          "cvd": 14.8
+        },
+        {
+          "niche": "Thermophile",
+          "niche_colour": "#FD88D9",
+          "other": "Promethearchaeati",
+          "other_colour": "#AA4499",
+          "ring": "kingdom",
+          "normal": 22.7,
+          "protan": 22.4,
+          "deutan": 22.9,
+          "cvd": 22.4
+        },
+        {
+          "niche": "Thermophile",
+          "niche_colour": "#FD88D9",
+          "other": "no data",
+          "other_colour": "#E0E0E0",
+          "ring": "kingdom",
+          "normal": 21.2,
+          "protan": 20.2,
+          "deutan": 13.3,
+          "cvd": 13.3
+        },
+        {
+          "niche": "Thermophile",
+          "niche_colour": "#FD88D9",
+          "other": "present",
+          "other_colour": "#00C800",
+          "ring": "motility",
+          "normal": 41.5,
+          "protan": 24.6,
+          "deutan": 19.1,
+          "cvd": 19.1
+        },
+        {
+          "niche": "Thermophile",
+          "niche_colour": "#FD88D9",
+          "other": "absent",
+          "other_colour": "#C60000",
+          "ring": "motility",
+          "normal": 30.8,
+          "protan": 36.4,
+          "deutan": 28.9,
+          "cvd": 28.9
+        },
+        {
+          "niche": "Halophile",
+          "niche_colour": "#1505EB",
+          "other": "Methanobacteriati",
+          "other_colour": "#2A78D6",
+          "ring": "kingdom",
+          "normal": 19.7,
+          "protan": 13.4,
+          "deutan": 12.9,
+          "cvd": 12.9
+        },
+        {
+          "niche": "Halophile",
+          "niche_colour": "#1505EB",
+          "other": "Thermoproteati",
+          "other_colour": "#D55E00",
+          "ring": "kingdom",
+          "normal": 47.7,
+          "protan": 35.7,
+          "deutan": 42.4,
+          "cvd": 35.7
+        },
+        {
+          "niche": "Halophile",
+          "niche_colour": "#1505EB",
+          "other": "Nanobdellati",
+          "other_colour": "#009E73",
+          "ring": "kingdom",
+          "normal": 38.8,
+          "protan": 32.6,
+          "deutan": 32.2,
+          "cvd": 32.2
+        },
+        {
+          "niche": "Halophile",
+          "niche_colour": "#1505EB",
+          "other": "Promethearchaeati",
+          "other_colour": "#AA4499",
+          "ring": "kingdom",
+          "normal": 30.3,
+          "protan": 14.7,
+          "deutan": 21.7,
+          "cvd": 14.7
+        },
+        {
+          "niche": "Halophile",
+          "niche_colour": "#1505EB",
+          "other": "no data",
+          "other_colour": "#E0E0E0",
+          "ring": "kingdom",
+          "normal": 55.8,
+          "protan": 46.3,
+          "deutan": 51.0,
+          "cvd": 46.3
+        },
+        {
+          "niche": "Halophile",
+          "niche_colour": "#1505EB",
+          "other": "present",
+          "other_colour": "#00C800",
+          "ring": "motility",
+          "normal": 55.5,
+          "protan": 47.4,
+          "deutan": 47.1,
+          "cvd": 47.1
+        },
+        {
+          "niche": "Halophile",
+          "niche_colour": "#1505EB",
+          "other": "absent",
+          "other_colour": "#C60000",
+          "ring": "motility",
+          "normal": 45.3,
+          "protan": 34.5,
+          "deutan": 37.5,
+          "cvd": 34.5
+        },
+        {
+          "niche": "Mesophile",
+          "niche_colour": "#036946",
+          "other": "Methanobacteriati",
+          "other_colour": "#2A78D6",
+          "ring": "kingdom",
+          "normal": 22.8,
+          "protan": 22.4,
+          "deutan": 21.7,
+          "cvd": 21.7
+        },
+        {
+          "niche": "Mesophile",
+          "niche_colour": "#036946",
+          "other": "Thermoproteati",
+          "other_colour": "#D55E00",
+          "ring": "kingdom",
+          "normal": 28.1,
+          "protan": 9.1,
+          "deutan": 20.6,
+          "cvd": 9.1
+        },
+        {
+          "niche": "Mesophile",
+          "niche_colour": "#036946",
+          "other": "Nanobdellati",
+          "other_colour": "#009E73",
+          "ring": "kingdom",
+          "normal": 16.2,
+          "protan": 16.9,
+          "deutan": 15.9,
+          "cvd": 15.9
+        },
+        {
+          "niche": "Mesophile",
+          "niche_colour": "#036946",
+          "other": "Promethearchaeati",
+          "other_colour": "#AA4499",
+          "ring": "kingdom",
+          "normal": 28.3,
+          "protan": 14.2,
+          "deutan": 12.6,
+          "cvd": 12.6
+        },
+        {
+          "niche": "Mesophile",
+          "niche_colour": "#036946",
+          "other": "no data",
+          "other_colour": "#E0E0E0",
+          "ring": "kingdom",
+          "normal": 45.7,
+          "protan": 42.0,
+          "deutan": 44.7,
+          "cvd": 42.0
+        },
+        {
+          "niche": "Mesophile",
+          "niche_colour": "#036946",
+          "other": "present",
+          "other_colour": "#00C800",
+          "ring": "motility",
+          "normal": 30.3,
+          "protan": 30.2,
+          "deutan": 28.8,
+          "cvd": 28.8
+        },
+        {
+          "niche": "Mesophile",
+          "niche_colour": "#036946",
+          "other": "absent",
+          "other_colour": "#C60000",
+          "ring": "motility",
+          "normal": 29.6,
+          "protan": 9.7,
+          "deutan": 11.6,
+          "cvd": 9.7
+        },
+        {
+          "niche": "Unknown",
+          "niche_colour": "#A4A4A4",
+          "other": "Methanobacteriati",
+          "other_colour": "#2A78D6",
+          "ring": "kingdom",
+          "normal": 21.7,
+          "protan": 18.7,
+          "deutan": 23.5,
+          "cvd": 18.7
+        },
+        {
+          "niche": "Unknown",
+          "niche_colour": "#A4A4A4",
+          "other": "Thermoproteati",
+          "other_colour": "#D55E00",
+          "ring": "kingdom",
+          "normal": 19.6,
+          "protan": 20.6,
+          "deutan": 15.6,
+          "cvd": 15.6
+        },
+        {
+          "niche": "Unknown",
+          "niche_colour": "#A4A4A4",
+          "other": "Nanobdellati",
+          "other_colour": "#009E73",
+          "ring": "kingdom",
+          "normal": 16.3,
+          "protan": 7.7,
+          "deutan": 10.3,
+          "cvd": 7.7
+        },
+        {
+          "niche": "Unknown",
+          "niche_colour": "#A4A4A4",
+          "other": "Promethearchaeati",
+          "other_colour": "#AA4499",
+          "ring": "kingdom",
+          "normal": 23.6,
+          "protan": 24.0,
+          "deutan": 17.6,
+          "cvd": 17.6
+        },
+        {
+          "niche": "Unknown",
+          "niche_colour": "#A4A4A4",
+          "other": "no data",
+          "other_colour": "#E0E0E0",
+          "ring": "kingdom",
+          "normal": 18.8,
+          "protan": 18.8,
+          "deutan": 18.8,
+          "cvd": 18.8
+        },
+        {
+          "niche": "Unknown",
+          "niche_colour": "#A4A4A4",
+          "other": "present",
+          "other_colour": "#00C800",
+          "ring": "motility",
+          "normal": 24.6,
+          "protan": 16.6,
+          "deutan": 13.8,
+          "cvd": 13.8
+        },
+        {
+          "niche": "Unknown",
+          "niche_colour": "#A4A4A4",
+          "other": "absent",
+          "other_colour": "#C60000",
+          "ring": "motility",
+          "normal": 29.2,
+          "protan": 32.9,
+          "deutan": 21.2,
+          "cvd": 21.2
+        }
+      ]
+    },
+    "colour_dE": {
+      "method": "OKLab dE x100, unsimulated and Machado 2009 protan/deutan at severity 1 (dataviz validator maths; step 14 delta_e)",
+      "order_outer_to_inner": [
+        "kingdom",
+        "niche",
+        "FlaH",
+        "tandem",
+        "Che"
+      ],
+      "motility_vs_niche": {
+        "closest_normal": [
+          {
+            "a": "present",
+            "b": "Unknown",
+            "normal": 24.6,
+            "protan": 16.6,
+            "deutan": 13.8
+          },
+          {
+            "a": "absent",
+            "b": "Unknown",
+            "normal": 29.2,
+            "protan": 32.9,
+            "deutan": 21.2
+          },
+          {
+            "a": "absent",
+            "b": "Mesophile",
+            "normal": 29.6,
+            "protan": 9.7,
+            "deutan": 11.6
+          },
+          {
+            "a": "present",
+            "b": "Mesophile",
+            "normal": 30.3,
+            "protan": 30.2,
+            "deutan": 28.8
+          }
+        ],
+        "closest_cvd": [
+          {
+            "a": "absent",
+            "b": "Mesophile",
+            "normal": 29.6,
+            "protan": 9.7,
+            "deutan": 11.6
+          },
+          {
+            "a": "present",
+            "b": "Unknown",
+            "normal": 24.6,
+            "protan": 16.6,
+            "deutan": 13.8
+          },
+          {
+            "a": "present",
+            "b": "Thermophile",
+            "normal": 41.5,
+            "protan": 24.6,
+            "deutan": 19.1
+          },
+          {
+            "a": "absent",
+            "b": "Unknown",
+            "normal": 29.2,
+            "protan": 32.9,
+            "deutan": 21.2
+          }
+        ]
+      },
+      "motility_vs_kingdom": {
+        "closest_normal": [
+          {
+            "a": "absent",
+            "b": "Thermoproteati",
+            "normal": 12.6,
+            "protan": 14.9,
+            "deutan": 10.0
+          },
+          {
+            "a": "present",
+            "b": "Nanobdellati",
+            "normal": 17.0,
+            "protan": 15.6,
+            "deutan": 15.6
+          },
+          {
+            "a": "absent",
+            "b": "Promethearchaeati",
+            "normal": 18.2,
+            "protan": 20.6,
+            "deutan": 17.2
+          },
+          {
+            "a": "present",
+            "b": "no data",
+            "normal": 30.8,
+            "protan": 21.2,
+            "deutan": 22.7
+          }
+        ],
+        "closest_cvd": [
+          {
+            "a": "present",
+            "b": "Thermoproteati",
+            "normal": 32.7,
+            "protan": 22.5,
+            "deutan": 9.0
+          },
+          {
+            "a": "absent",
+            "b": "Thermoproteati",
+            "normal": 12.6,
+            "protan": 14.9,
+            "deutan": 10.0
+          },
+          {
+            "a": "absent",
+            "b": "Nanobdellati",
+            "normal": 33.5,
+            "protan": 26.0,
+            "deutan": 11.9
+          },
+          {
+            "a": "present",
+            "b": "Nanobdellati",
+            "normal": 17.0,
+            "protan": 15.6,
+            "deutan": 15.6
+          }
+        ]
+      },
+      "niche_vs_kingdom": {
+        "closest_normal": [
+          {
+            "a": "Mesophile",
+            "b": "Nanobdellati",
+            "normal": 16.2,
+            "protan": 16.9,
+            "deutan": 15.9
+          },
+          {
+            "a": "Unknown",
+            "b": "Nanobdellati",
+            "normal": 16.3,
+            "protan": 7.7,
+            "deutan": 10.3
+          },
+          {
+            "a": "Unknown",
+            "b": "no data",
+            "normal": 18.8,
+            "protan": 18.8,
+            "deutan": 18.8
+          },
+          {
+            "a": "Unknown",
+            "b": "Thermoproteati",
+            "normal": 19.6,
+            "protan": 20.6,
+            "deutan": 15.6
+          }
+        ],
+        "closest_cvd": [
+          {
+            "a": "Unknown",
+            "b": "Nanobdellati",
+            "normal": 16.3,
+            "protan": 7.7,
+            "deutan": 10.3
+          },
+          {
+            "a": "Mesophile",
+            "b": "Thermoproteati",
+            "normal": 28.1,
+            "protan": 9.1,
+            "deutan": 20.6
+          },
+          {
+            "a": "Mesophile",
+            "b": "Promethearchaeati",
+            "normal": 28.3,
+            "protan": 14.2,
+            "deutan": 12.6
+          },
+          {
+            "a": "Halophile",
+            "b": "Methanobacteriati",
+            "normal": 19.7,
+            "protan": 13.4,
+            "deutan": 12.9
+          }
+        ]
+      },
+      "branch_vs_neutral": {
+        "closest_normal": [
+          {
+            "a": "cluster 3",
+            "b": "neutral",
+            "normal": 15.8,
+            "protan": 10.8,
+            "deutan": 8.7
+          },
+          {
+            "a": "cluster 5",
+            "b": "neutral",
+            "normal": 16.0,
+            "protan": 13.2,
+            "deutan": 16.4
+          },
+          {
+            "a": "cluster 4",
+            "b": "neutral",
+            "normal": 16.6,
+            "protan": 17.4,
+            "deutan": 14.3
+          },
+          {
+            "a": "cluster 10",
+            "b": "neutral",
+            "normal": 21.0,
+            "protan": 15.3,
+            "deutan": 11.7
+          }
+        ],
+        "closest_cvd": [
+          {
+            "a": "cluster 3",
+            "b": "neutral",
+            "normal": 15.8,
+            "protan": 10.8,
+            "deutan": 8.7
+          },
+          {
+            "a": "cluster 8",
+            "b": "neutral",
+            "normal": 28.1,
+            "protan": 8.8,
+            "deutan": 18.7
+          },
+          {
+            "a": "cluster 10",
+            "b": "neutral",
+            "normal": 21.0,
+            "protan": 15.3,
+            "deutan": 11.7
+          },
+          {
+            "a": "cluster 5",
+            "b": "neutral",
+            "normal": 16.0,
+            "protan": 13.2,
+            "deutan": 16.4
+          }
+        ]
+      },
+      "branch_vs_branch": {
+        "closest_normal": [
+          {
+            "a": "cluster 3",
+            "b": "cluster 5",
+            "normal": 16.1,
+            "protan": 17.7,
+            "deutan": 11.7
+          },
+          {
+            "a": "cluster 2",
+            "b": "cluster 10",
+            "normal": 16.7,
+            "protan": 17.8,
+            "deutan": 14.8
+          },
+          {
+            "a": "cluster 6",
+            "b": "cluster 9",
+            "normal": 16.8,
+            "protan": 15.2,
+            "deutan": 14.3
+          },
+          {
+            "a": "cluster 6",
+            "b": "cluster 7",
+            "normal": 17.3,
+            "protan": 18.3,
+            "deutan": 16.9
+          },
+          {
+            "a": "cluster 4",
+            "b": "cluster 9",
+            "normal": 17.4,
+            "protan": 16.6,
+            "deutan": 16.3
+          },
+          {
+            "a": "cluster 1",
+            "b": "cluster 8",
+            "normal": 18.4,
+            "protan": 19.6,
+            "deutan": 12.8
+          }
+        ],
+        "closest_cvd": [
+          {
+            "a": "cluster 1",
+            "b": "cluster 6",
+            "normal": 23.8,
+            "protan": 13.0,
+            "deutan": 9.0
+          },
+          {
+            "a": "cluster 1",
+            "b": "cluster 7",
+            "normal": 23.5,
+            "protan": 9.2,
+            "deutan": 9.5
+          },
+          {
+            "a": "cluster 4",
+            "b": "cluster 8",
+            "normal": 30.7,
+            "protan": 9.2,
+            "deutan": 11.1
+          },
+          {
+            "a": "cluster 5",
+            "b": "cluster 7",
+            "normal": 18.5,
+            "protan": 16.2,
+            "deutan": 10.0
+          },
+          {
+            "a": "cluster 4",
+            "b": "cluster 10",
+            "normal": 27.1,
+            "protan": 20.8,
+            "deutan": 11.0
+          },
+          {
+            "a": "cluster 7",
+            "b": "cluster 8",
+            "normal": 36.4,
+            "protan": 25.1,
+            "deutan": 11.0
+          }
+        ]
+      },
+      "branch_vs_rings": {
+        "closest_normal": [
+          {
+            "a": "cluster 4",
+            "b": "kingdom Methanobacteriati",
+            "normal": 10.1,
+            "protan": 9.8,
+            "deutan": 10.1
+          },
+          {
+            "a": "cluster 3",
+            "b": "motility absent",
+            "normal": 10.3,
+            "protan": 5.8,
+            "deutan": 9.6
+          },
+          {
+            "a": "cluster 7",
+            "b": "kingdom Nanobdellati",
+            "normal": 10.3,
+            "protan": 9.5,
+            "deutan": 10.6
+          },
+          {
+            "a": "cluster 7",
+            "b": "motility present",
+            "normal": 10.5,
+            "protan": 9.3,
+            "deutan": 6.9
+          },
+          {
+            "a": "cluster 10",
+            "b": "kingdom Promethearchaeati",
+            "normal": 10.6,
+            "protan": 9.9,
+            "deutan": 11.1
+          },
+          {
+            "a": "cluster 5",
+            "b": "kingdom Thermoproteati",
+            "normal": 10.8,
+            "protan": 3.0,
+            "deutan": 7.9
+          },
+          {
+            "a": "cluster 8",
+            "b": "kingdom Promethearchaeati",
+            "normal": 11.4,
+            "protan": 5.4,
+            "deutan": 10.5
+          },
+          {
+            "a": "cluster 1",
+            "b": "niche Unknown",
+            "normal": 11.5,
+            "protan": 6.3,
+            "deutan": 7.4
+          }
+        ],
+        "closest_cvd": [
+          {
+            "a": "cluster 8",
+            "b": "kingdom Nanobdellati",
+            "normal": 34.7,
+            "protan": 17.7,
+            "deutan": 0.6
+          },
+          {
+            "a": "cluster 4",
+            "b": "kingdom Promethearchaeati",
+            "normal": 22.9,
+            "protan": 10.9,
+            "deutan": 1.2
+          },
+          {
+            "a": "cluster 5",
+            "b": "motility absent",
+            "normal": 15.5,
+            "protan": 11.9,
+            "deutan": 2.1
+          },
+          {
+            "a": "cluster 1",
+            "b": "kingdom Nanobdellati",
+            "normal": 24.9,
+            "protan": 2.2,
+            "deutan": 12.9
+          },
+          {
+            "a": "cluster 7",
+            "b": "kingdom Thermoproteati",
+            "normal": 23.4,
+            "protan": 13.3,
+            "deutan": 2.5
+          },
+          {
+            "a": "cluster 5",
+            "b": "kingdom Thermoproteati",
+            "normal": 10.8,
+            "protan": 3.0,
+            "deutan": 7.9
+          },
+          {
+            "a": "cluster 6",
+            "b": "niche Thermophile",
+            "normal": 29.4,
+            "protan": 12.3,
+            "deutan": 3.9
+          },
+          {
+            "a": "cluster 6",
+            "b": "niche Unknown",
+            "normal": 13.6,
+            "protan": 8.5,
+            "deutan": 4.0
+          }
+        ]
+      },
+      "branch_vs_structure_markers": {
+        "closest_normal": [
+          {
+            "a": "cluster 1",
+            "b": "this-study yellow",
+            "normal": 15.2,
+            "protan": 13.3,
+            "deutan": 8.3
+          },
+          {
+            "a": "cluster 7",
+            "b": "this-study yellow",
+            "normal": 15.9,
+            "protan": 9.6,
+            "deutan": 13.5
+          },
+          {
+            "a": "cluster 6",
+            "b": "this-study yellow",
+            "normal": 17.8,
+            "protan": 13.8,
+            "deutan": 15.6
+          },
+          {
+            "a": "cluster 5",
+            "b": "this-study yellow",
+            "normal": 24.3,
+            "protan": 25.8,
+            "deutan": 23.4
+          }
+        ],
+        "closest_cvd": [
+          {
+            "a": "cluster 1",
+            "b": "this-study yellow",
+            "normal": 15.2,
+            "protan": 13.3,
+            "deutan": 8.3
+          },
+          {
+            "a": "cluster 7",
+            "b": "this-study yellow",
+            "normal": 15.9,
+            "protan": 9.6,
+            "deutan": 13.5
+          },
+          {
+            "a": "cluster 6",
+            "b": "this-study yellow",
+            "normal": 17.8,
+            "protan": 13.8,
+            "deutan": 15.6
+          },
+          {
+            "a": "cluster 8",
+            "b": "this-study yellow",
+            "normal": 33.1,
+            "protan": 32.5,
+            "deutan": 20.6
+          }
+        ]
+      }
+    },
+    "structural_clusters": {
+      "file": {
+        "file": "input/archellins_280plus_table_filtered.xlsx",
+        "format": "xlsx",
+        "sheet": "Sheet1",
+        "columns": [
+          "upi",
+          "all_identical_accessions",
+          "Cluster_ID",
+          "length_aa",
+          "organism",
+          "taxid",
+          "kingdom",
+          "phylum",
+          "niche",
+          "nuc_acc",
+          "criteria_met",
+          "flaI_walkerA_exact",
+          "accessory_operon_genes",
+          "tandem_cluster_size",
+          "che_closest_gene",
+          "isoelectric_Point",
+          "acidic_AA_Percent"
+        ],
+        "columns_read": [
+          "upi",
+          "Cluster_ID"
+        ],
+        "columns_not_read": [
+          "all_identical_accessions",
+          "length_aa",
+          "organism",
+          "taxid",
+          "kingdom",
+          "phylum",
+          "niche",
+          "nuc_acc",
+          "criteria_met",
+          "flaI_walkerA_exact",
+          "accessory_operon_genes",
+          "tandem_cluster_size",
+          "che_closest_gene",
+          "isoelectric_Point",
+          "acidic_AA_Percent"
+        ],
+        "n_rows": 430,
+        "n_empty_rows_dropped": 0,
+        "sha256": "f5cfe24d5eff885f9c1bac243a5930fe66d246ae3c992eacbbde3d4dcfe50544",
+        "n_members": 430,
+        "n_clusters": 96,
+        "cluster_ids": "1-96",
+        "cluster_ids_consecutive": true,
+        "numbered_by_size": true,
+        "n_members_per_cluster": {
+          "1": 53,
+          "2": 39,
+          "3": 38,
+          "4": 30,
+          "5": 22,
+          "6": 20,
+          "7": 15,
+          "8": 12,
+          "9": 11,
+          "10": 10,
+          "11": 9,
+          "12": 9,
+          "13": 8,
+          "14": 6,
+          "15": 6,
+          "16": 6,
+          "17": 6,
+          "18": 6,
+          "19": 5,
+          "20": 5,
+          "21": 5,
+          "22": 5,
+          "23": 4,
+          "24": 4,
+          "25": 4,
+          "26": 3,
+          "27": 3,
+          "28": 3,
+          "29": 3,
+          "30": 3,
+          "31": 3,
+          "32": 3,
+          "33": 2,
+          "34": 2,
+          "35": 2,
+          "36": 2,
+          "37": 2,
+          "38": 2,
+          "39": 2,
+          "40": 1,
+          "41": 1,
+          "42": 1,
+          "43": 1,
+          "44": 1,
+          "45": 1,
+          "46": 1,
+          "47": 1,
+          "48": 1,
+          "49": 1,
+          "50": 1,
+          "51": 1,
+          "52": 1,
+          "53": 1,
+          "54": 1,
+          "55": 1,
+          "56": 1,
+          "57": 1,
+          "58": 1,
+          "59": 1,
+          "60": 1,
+          "61": 1,
+          "62": 1,
+          "63": 1,
+          "64": 1,
+          "65": 1,
+          "66": 1,
+          "67": 1,
+          "68": 1,
+          "69": 1,
+          "70": 1,
+          "71": 1,
+          "72": 1,
+          "73": 1,
+          "74": 1,
+          "75": 1,
+          "76": 1,
+          "77": 1,
+          "78": 1,
+          "79": 1,
+          "80": 1,
+          "81": 1,
+          "82": 1,
+          "83": 1,
+          "84": 1,
+          "85": 1,
+          "86": 1,
+          "87": 1,
+          "88": 1,
+          "89": 1,
+          "90": 1,
+          "91": 1,
+          "92": 1,
+          "93": 1,
+          "94": 1,
+          "95": 1,
+          "96": 1
+        },
+        "n_singleton_clusters": 57,
+        "member_id_types": {
+          "uniparc_id": 424,
+          "other": 1,
+          "ncbi_accession_no_version": 5
+        },
+        "member_id_not_upper_case": [],
+        "representative_rule": "first member of the cluster in file order (the list names no representative; label only)",
+        "loader": "lib.cluster_list.load_cluster_list",
+        "expected_checked": {
+          "n_members": 430,
+          "n_clusters": 96
+        }
+      },
+      "member_status": {
+        "leaf_representative": 430
+      },
+      "leaves_with_cluster": 430,
+      "leaves_with_several_clusters": 0,
+      "clusters_on_leaves": 96,
+      "coloured_clusters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "colour_assignment": {
+        "objective": 1.0761,
+        "objective_interleaved": 2.1762,
+        "searches": [
+          {
+            "n_clusters": 15,
+            "feasible": false,
+            "nodes": 768,
+            "budget_exhausted": false
+          },
+          {
+            "n_clusters": 14,
+            "feasible": false,
+            "nodes": 3671,
+            "budget_exhausted": false
+          },
+          {
+            "n_clusters": 13,
+            "feasible": false,
+            "nodes": 15853,
+            "budget_exhausted": false
+          },
+          {
+            "n_clusters": 12,
+            "feasible": false,
+            "nodes": 51283,
+            "budget_exhausted": false
+          },
+          {
+            "n_clusters": 11,
+            "feasible": false,
+            "nodes": 181819,
+            "budget_exhausted": false
+          },
+          {
+            "n_clusters": 10,
+            "feasible": true,
+            "nodes": 144021,
+            "budget_exhausted": false,
+            "stage2_nodes": 80659,
+            "stage2_budget_exhausted": false
+          }
+        ],
+        "colours": {
+          "1": "#E68C78",
+          "2": "#7D4AF2",
+          "3": "#94180D",
+          "4": "#0B839E",
+          "5": "#9A6509",
+          "6": "#22CBB9",
+          "7": "#66A516",
+          "8": "#E22E7E",
+          "9": "#60A5FC",
+          "10": "#8B1196"
+        },
+        "pairs_dE_below_20": [
+          {
+            "a": 1,
+            "b": 5,
+            "class": "far",
+            "gap_deg": 162.48,
+            "hausdorff_deg": 168.6,
+            "hulls_overlap": false,
+            "colour_a": "#E68C78",
+            "colour_b": "#9A6509",
+            "dE_normal": 19.5,
+            "dE_cvd": 17.3,
+            "same_family": false,
+            "required": [
+              15.0,
+              8.0
+            ],
+            "score": 1.299
+          },
+          {
+            "a": 1,
+            "b": 8,
+            "class": "far",
+            "gap_deg": 127.51,
+            "hausdorff_deg": 137.3,
+            "hulls_overlap": false,
+            "colour_a": "#E68C78",
+            "colour_b": "#E22E7E",
+            "dE_normal": 18.4,
+            "dE_cvd": 12.8,
+            "same_family": false,
+            "required": [
+              15.0,
+              8.0
+            ],
+            "score": 1.225
+          },
+          {
+            "a": 2,
+            "b": 10,
+            "class": "far",
+            "gap_deg": 49.09,
+            "hausdorff_deg": 51.6,
+            "hulls_overlap": false,
+            "colour_a": "#7D4AF2",
+            "colour_b": "#8B1196",
+            "dE_normal": 16.7,
+            "dE_cvd": 14.8,
+            "same_family": false,
+            "required": [
+              15.0,
+              8.0
+            ],
+            "score": 1.113
+          },
+          {
+            "a": 3,
+            "b": 5,
+            "class": "far",
+            "gap_deg": 155.32,
+            "hausdorff_deg": 177.4,
+            "hulls_overlap": false,
+            "colour_a": "#94180D",
+            "colour_b": "#9A6509",
+            "dE_normal": 16.1,
+            "dE_cvd": 11.7,
+            "same_family": false,
+            "required": [
+              15.0,
+              8.0
+            ],
+            "score": 1.076
+          },
+          {
+            "a": 4,
+            "b": 9,
+            "class": "far",
+            "gap_deg": 81.45,
+            "hausdorff_deg": 95.5,
+            "hulls_overlap": false,
+            "colour_a": "#0B839E",
+            "colour_b": "#60A5FC",
+            "dE_normal": 17.4,
+            "dE_cvd": 16.3,
+            "same_family": false,
+            "required": [
+              15.0,
+              8.0
+            ],
+            "score": 1.157
+          },
+          {
+            "a": 5,
+            "b": 7,
+            "class": "far",
+            "gap_deg": 18.3,
+            "hausdorff_deg": 40.4,
+            "hulls_overlap": false,
+            "colour_a": "#9A6509",
+            "colour_b": "#66A516",
+            "dE_normal": 18.5,
+            "dE_cvd": 10.0,
+            "same_family": false,
+            "required": [
+              15.0,
+              8.0
+            ],
+            "score": 1.231
+          },
+          {
+            "a": 6,
+            "b": 7,
+            "class": "far",
+            "gap_deg": 142.6,
+            "hausdorff_deg": 144.0,
+            "hulls_overlap": false,
+            "colour_a": "#22CBB9",
+            "colour_b": "#66A516",
+            "dE_normal": 17.3,
+            "dE_cvd": 16.9,
+            "same_family": false,
+            "required": [
+              15.0,
+              8.0
+            ],
+            "score": 1.155
+          },
+          {
+            "a": 6,
+            "b": 9,
+            "class": "far",
+            "gap_deg": 54.97,
+            "hausdorff_deg": 56.3,
+            "hulls_overlap": false,
+            "colour_a": "#22CBB9",
+            "colour_b": "#60A5FC",
+            "dE_normal": 16.8,
+            "dE_cvd": 14.3,
+            "same_family": false,
+            "required": [
+              15.0,
+              8.0
+            ],
+            "score": 1.119
+          },
+          {
+            "a": 8,
+            "b": 10,
+            "class": "far",
+            "gap_deg": 156.92,
+            "hausdorff_deg": 158.2,
+            "hulls_overlap": false,
+            "colour_a": "#E22E7E",
+            "colour_b": "#8B1196",
+            "dE_normal": 19.9,
+            "dE_cvd": 13.8,
+            "same_family": false,
+            "required": [
+              15.0,
+              8.0
+            ],
+            "score": 1.329
+          }
+        ],
+        "closest_pairs": [
+          {
+            "a": 3,
+            "b": 5,
+            "class": "far",
+            "gap_deg": 155.32,
+            "hausdorff_deg": 177.4,
+            "hulls_overlap": false,
+            "colour_a": "#94180D",
+            "colour_b": "#9A6509",
+            "dE_normal": 16.1,
+            "dE_cvd": 11.7,
+            "same_family": false,
+            "required": [
+              15.0,
+              8.0
+            ],
+            "score": 1.076
+          },
+          {
+            "a": 2,
+            "b": 10,
+            "class": "far",
+            "gap_deg": 49.09,
+            "hausdorff_deg": 51.6,
+            "hulls_overlap": false,
+            "colour_a": "#7D4AF2",
+            "colour_b": "#8B1196",
+            "dE_normal": 16.7,
+            "dE_cvd": 14.8,
+            "same_family": false,
+            "required": [
+              15.0,
+              8.0
+            ],
+            "score": 1.113
+          },
+          {
+            "a": 6,
+            "b": 9,
+            "class": "far",
+            "gap_deg": 54.97,
+            "hausdorff_deg": 56.3,
+            "hulls_overlap": false,
+            "colour_a": "#22CBB9",
+            "colour_b": "#60A5FC",
+            "dE_normal": 16.8,
+            "dE_cvd": 14.3,
+            "same_family": false,
+            "required": [
+              15.0,
+              8.0
+            ],
+            "score": 1.119
+          },
+          {
+            "a": 6,
+            "b": 7,
+            "class": "far",
+            "gap_deg": 142.6,
+            "hausdorff_deg": 144.0,
+            "hulls_overlap": false,
+            "colour_a": "#22CBB9",
+            "colour_b": "#66A516",
+            "dE_normal": 17.3,
+            "dE_cvd": 16.9,
+            "same_family": false,
+            "required": [
+              15.0,
+              8.0
+            ],
+            "score": 1.155
+          },
+          {
+            "a": 4,
+            "b": 9,
+            "class": "far",
+            "gap_deg": 81.45,
+            "hausdorff_deg": 95.5,
+            "hulls_overlap": false,
+            "colour_a": "#0B839E",
+            "colour_b": "#60A5FC",
+            "dE_normal": 17.4,
+            "dE_cvd": 16.3,
+            "same_family": false,
+            "required": [
+              15.0,
+              8.0
+            ],
+            "score": 1.157
+          },
+          {
+            "a": 1,
+            "b": 8,
+            "class": "far",
+            "gap_deg": 127.51,
+            "hausdorff_deg": 137.3,
+            "hulls_overlap": false,
+            "colour_a": "#E68C78",
+            "colour_b": "#E22E7E",
+            "dE_normal": 18.4,
+            "dE_cvd": 12.8,
+            "same_family": false,
+            "required": [
+              15.0,
+              8.0
+            ],
+            "score": 1.225
+          },
+          {
+            "a": 5,
+            "b": 7,
+            "class": "far",
+            "gap_deg": 18.3,
+            "hausdorff_deg": 40.4,
+            "hulls_overlap": false,
+            "colour_a": "#9A6509",
+            "colour_b": "#66A516",
+            "dE_normal": 18.5,
+            "dE_cvd": 10.0,
+            "same_family": false,
+            "required": [
+              15.0,
+              8.0
+            ],
+            "score": 1.231
+          },
+          {
+            "a": 1,
+            "b": 5,
+            "class": "far",
+            "gap_deg": 162.48,
+            "hausdorff_deg": 168.6,
+            "hulls_overlap": false,
+            "colour_a": "#E68C78",
+            "colour_b": "#9A6509",
+            "dE_normal": 19.5,
+            "dE_cvd": 17.3,
+            "same_family": false,
+            "required": [
+              15.0,
+              8.0
+            ],
+            "score": 1.299
+          },
+          {
+            "a": 8,
+            "b": 10,
+            "class": "far",
+            "gap_deg": 156.92,
+            "hausdorff_deg": 158.2,
+            "hulls_overlap": false,
+            "colour_a": "#E22E7E",
+            "colour_b": "#8B1196",
+            "dE_normal": 19.9,
+            "dE_cvd": 13.8,
+            "same_family": false,
+            "required": [
+              15.0,
+              8.0
+            ],
+            "score": 1.329
+          },
+          {
+            "a": 3,
+            "b": 10,
+            "class": "far",
+            "gap_deg": 77.36,
+            "hausdorff_deg": 80.4,
+            "hulls_overlap": false,
+            "colour_a": "#94180D",
+            "colour_b": "#8B1196",
+            "dE_normal": 20.4,
+            "dE_cvd": 19.9,
+            "same_family": false,
+            "required": [
+              15.0,
+              8.0
+            ],
+            "score": 1.361
+          }
+        ],
+        "pairs_by_class": {
+          "far": 43,
+          "near": 1,
+          "interleaved": 1
+        },
+        "interleaved_or_near_pairs": [
+          {
+            "a": 1,
+            "b": 3,
+            "class": "near",
+            "gap_deg": 3.99,
+            "hausdorff_deg": 13.8,
+            "hulls_overlap": false,
+            "colour_a": "#E68C78",
+            "colour_b": "#94180D",
+            "dE_normal": 30.3,
+            "dE_cvd": 29.5,
+            "same_family": true,
+            "required": [
+              12.0,
+              6.0
+            ],
+            "score": 2.521
+          },
+          {
+            "a": 6,
+            "b": 10,
+            "class": "interleaved",
+            "gap_deg": 0.15,
+            "hausdorff_deg": 1.5,
+            "hulls_overlap": false,
+            "colour_a": "#22CBB9",
+            "colour_b": "#8B1196",
+            "dE_normal": 43.5,
+            "dE_cvd": 31.5,
+            "same_family": false,
+            "required": [
+              20.0,
+              8.0
+            ],
+            "score": 2.176
+          }
+        ]
+      },
+      "pair_relations_top": {
+        "1-2": {
+          "class": "far",
+          "gap_deg": 113.36,
+          "hausdorff_deg": 123.07,
+          "hulls_overlap": false
+        },
+        "1-3": {
+          "class": "near",
+          "gap_deg": 3.99,
+          "hausdorff_deg": 13.75,
+          "hulls_overlap": false
+        },
+        "1-4": {
+          "class": "far",
+          "gap_deg": 88.46,
+          "hausdorff_deg": 102.47,
+          "hulls_overlap": false
+        },
+        "1-5": {
+          "class": "far",
+          "gap_deg": 162.48,
+          "hausdorff_deg": 168.57,
+          "hulls_overlap": false
+        },
+        "1-6": {
+          "class": "far",
+          "gap_deg": 61.97,
+          "hausdorff_deg": 71.69,
+          "hulls_overlap": false
+        },
+        "1-7": {
+          "class": "far",
+          "gap_deg": 143.26,
+          "hausdorff_deg": 153.02,
+          "hulls_overlap": false
+        },
+        "1-8": {
+          "class": "far",
+          "gap_deg": 127.51,
+          "hausdorff_deg": 137.27,
+          "hulls_overlap": false
+        },
+        "1-9": {
+          "class": "far",
+          "gap_deg": 6.39,
+          "hausdorff_deg": 16.11,
+          "hulls_overlap": false
+        },
+        "1-10": {
+          "class": "far",
+          "gap_deg": 63.56,
+          "hausdorff_deg": 73.27,
+          "hulls_overlap": false
+        },
+        "1-11": {
+          "class": "far",
+          "gap_deg": 17.33,
+          "hausdorff_deg": 27.05,
+          "hulls_overlap": false
+        },
+        "1-12": {
+          "class": "far",
+          "gap_deg": 79.76,
+          "hausdorff_deg": 89.53,
+          "hulls_overlap": false
+        },
+        "1-13": {
+          "class": "far",
+          "gap_deg": 74.91,
+          "hausdorff_deg": 84.62,
+          "hulls_overlap": false
+        },
+        "1-14": {
+          "class": "far",
+          "gap_deg": 74.19,
+          "hausdorff_deg": 130.37,
+          "hulls_overlap": false
+        },
+        "1-15": {
+          "class": "far",
+          "gap_deg": 90.35,
+          "hausdorff_deg": 115.76,
+          "hulls_overlap": false
+        },
+        "2-3": {
+          "class": "far",
+          "gap_deg": 127.16,
+          "hausdorff_deg": 130.23,
+          "hulls_overlap": false
+        },
+        "2-4": {
+          "class": "far",
+          "gap_deg": 10.84,
+          "hausdorff_deg": 24.8,
+          "hulls_overlap": false
+        },
+        "2-5": {
+          "class": "far",
+          "gap_deg": 49.65,
+          "hausdorff_deg": 71.74,
+          "hulls_overlap": false
+        },
+        "2-6": {
+          "class": "far",
+          "gap_deg": 49.95,
+          "hausdorff_deg": 52.46,
+          "hulls_overlap": false
+        },
+        "2-7": {
+          "class": "far",
+          "gap_deg": 90.09,
+          "hausdorff_deg": 92.5,
+          "hulls_overlap": false
+        },
+        "2-8": {
+          "class": "far",
+          "gap_deg": 105.28,
+          "hausdorff_deg": 107.68,
+          "hulls_overlap": false
+        },
+        "2-9": {
+          "class": "far",
+          "gap_deg": 106.35,
+          "hausdorff_deg": 108.86,
+          "hulls_overlap": false
+        },
+        "2-10": {
+          "class": "far",
+          "gap_deg": 49.09,
+          "hausdorff_deg": 51.59,
+          "hulls_overlap": false
+        },
+        "2-11": {
+          "class": "far",
+          "gap_deg": 93.98,
+          "hausdorff_deg": 96.48,
+          "hulls_overlap": false
+        },
+        "2-12": {
+          "class": "far",
+          "gap_deg": 153.59,
+          "hausdorff_deg": 155.99,
+          "hulls_overlap": false
+        },
+        "2-13": {
+          "class": "far",
+          "gap_deg": 34.77,
+          "hausdorff_deg": 38.4,
+          "hulls_overlap": false
+        },
+        "2-14": {
+          "class": "far",
+          "gap_deg": 103.8,
+          "hausdorff_deg": 160.03,
+          "hulls_overlap": false
+        },
+        "2-15": {
+          "class": "interleaved",
+          "gap_deg": 0.0,
+          "hausdorff_deg": 22.96,
+          "hulls_overlap": true
+        },
+        "3-4": {
+          "class": "far",
+          "gap_deg": 102.26,
+          "hausdorff_deg": 116.27,
+          "hulls_overlap": false
+        },
+        "3-5": {
+          "class": "far",
+          "gap_deg": 155.32,
+          "hausdorff_deg": 177.41,
+          "hulls_overlap": false
+        },
+        "3-6": {
+          "class": "far",
+          "gap_deg": 75.78,
+          "hausdorff_deg": 78.84,
+          "hulls_overlap": false
+        },
+        "3-7": {
+          "class": "far",
+          "gap_deg": 136.1,
+          "hausdorff_deg": 139.22,
+          "hulls_overlap": false
+        },
+        "3-8": {
+          "class": "far",
+          "gap_deg": 120.35,
+          "hausdorff_deg": 123.47,
+          "hulls_overlap": false
+        },
+        "3-9": {
+          "class": "far",
+          "gap_deg": 20.2,
+          "hausdorff_deg": 23.26,
+          "hulls_overlap": false
+        },
+        "3-10": {
+          "class": "far",
+          "gap_deg": 77.36,
+          "hausdorff_deg": 80.43,
+          "hulls_overlap": false
+        },
+        "3-11": {
+          "class": "far",
+          "gap_deg": 31.14,
+          "hausdorff_deg": 34.21,
+          "hulls_overlap": false
+        },
+        "3-12": {
+          "class": "far",
+          "gap_deg": 72.61,
+          "hausdorff_deg": 75.72,
+          "hulls_overlap": false
+        },
+        "3-13": {
+          "class": "far",
+          "gap_deg": 88.71,
+          "hausdorff_deg": 92.14,
+          "hulls_overlap": false
+        },
+        "3-14": {
+          "class": "far",
+          "gap_deg": 67.03,
+          "hausdorff_deg": 123.21,
+          "hulls_overlap": false
+        },
+        "3-15": {
+          "class": "far",
+          "gap_deg": 104.15,
+          "hausdorff_deg": 129.57,
+          "hulls_overlap": false
+        },
+        "4-5": {
+          "class": "far",
+          "gap_deg": 63.04,
+          "hausdorff_deg": 85.13,
+          "hulls_overlap": false
+        },
+        "4-6": {
+          "class": "far",
+          "gap_deg": 25.05,
+          "hausdorff_deg": 39.06,
+          "hulls_overlap": false
+        },
+        "4-7": {
+          "class": "far",
+          "gap_deg": 103.49,
+          "hausdorff_deg": 117.45,
+          "hulls_overlap": false
+        },
+        "4-8": {
+          "class": "far",
+          "gap_deg": 118.67,
+          "hausdorff_deg": 132.63,
+          "hulls_overlap": false
+        },
+        "4-9": {
+          "class": "far",
+          "gap_deg": 81.45,
+          "hausdorff_deg": 95.46,
+          "hulls_overlap": false
+        },
+        "4-10": {
+          "class": "far",
+          "gap_deg": 24.18,
+          "hausdorff_deg": 38.19,
+          "hulls_overlap": false
+        },
+        "4-11": {
+          "class": "far",
+          "gap_deg": 69.08,
+          "hausdorff_deg": 83.09,
+          "hulls_overlap": false
+        },
+        "4-12": {
+          "class": "far",
+          "gap_deg": 166.98,
+          "hausdorff_deg": 179.36,
+          "hulls_overlap": false
+        },
+        "4-13": {
+          "class": "far",
+          "gap_deg": 9.87,
+          "hausdorff_deg": 23.88,
+          "hulls_overlap": false
+        },
+        "4-14": {
+          "class": "far",
+          "gap_deg": 117.19,
+          "hausdorff_deg": 172.46,
+          "hulls_overlap": false
+        },
+        "4-15": {
+          "class": "interleaved",
+          "gap_deg": 0.0,
+          "hausdorff_deg": 13.24,
+          "hulls_overlap": true
+        },
+        "5-6": {
+          "class": "far",
+          "gap_deg": 102.16,
+          "hausdorff_deg": 124.25,
+          "hulls_overlap": false
+        },
+        "5-7": {
+          "class": "far",
+          "gap_deg": 18.3,
+          "hausdorff_deg": 40.39,
+          "hulls_overlap": false
+        },
+        "5-8": {
+          "class": "far",
+          "gap_deg": 33.49,
+          "hausdorff_deg": 55.58,
+          "hulls_overlap": false
+        },
+        "5-9": {
+          "class": "far",
+          "gap_deg": 158.56,
+          "hausdorff_deg": 178.9,
+          "hulls_overlap": false
+        },
+        "5-10": {
+          "class": "far",
+          "gap_deg": 101.29,
+          "hausdorff_deg": 123.38,
+          "hulls_overlap": false
+        },
+        "5-11": {
+          "class": "far",
+          "gap_deg": 146.18,
+          "hausdorff_deg": 168.27,
+          "hulls_overlap": false
+        },
+        "5-12": {
+          "class": "far",
+          "gap_deg": 81.8,
+          "hausdorff_deg": 103.89,
+          "hulls_overlap": false
+        },
+        "5-13": {
+          "class": "far",
+          "gap_deg": 86.97,
+          "hausdorff_deg": 109.06,
+          "hulls_overlap": false
+        },
+        "5-14": {
+          "class": "far",
+          "gap_deg": 32.01,
+          "hausdorff_deg": 88.24,
+          "hulls_overlap": false
+        },
+        "5-15": {
+          "class": "far",
+          "gap_deg": 49.7,
+          "hausdorff_deg": 75.16,
+          "hulls_overlap": false
+        },
+        "6-7": {
+          "class": "far",
+          "gap_deg": 142.6,
+          "hausdorff_deg": 143.98,
+          "hulls_overlap": false
+        },
+        "6-8": {
+          "class": "far",
+          "gap_deg": 157.79,
+          "hausdorff_deg": 159.17,
+          "hulls_overlap": false
+        },
+        "6-9": {
+          "class": "far",
+          "gap_deg": 54.97,
+          "hausdorff_deg": 56.35,
+          "hulls_overlap": false
+        },
+        "6-10": {
+          "class": "interleaved",
+          "gap_deg": 0.15,
+          "hausdorff_deg": 1.53,
+          "hulls_overlap": false
+        },
+        "6-11": {
+          "class": "far",
+          "gap_deg": 42.59,
+          "hausdorff_deg": 44.59,
+          "hulls_overlap": false
+        },
+        "6-12": {
+          "class": "far",
+          "gap_deg": 151.55,
+          "hausdorff_deg": 152.93,
+          "hulls_overlap": false
+        },
+        "6-13": {
+          "class": "near",
+          "gap_deg": 11.5,
+          "hausdorff_deg": 14.93,
+          "hulls_overlap": false
+        },
+        "6-14": {
+          "class": "far",
+          "gap_deg": 145.98,
+          "hausdorff_deg": 156.66,
+          "hulls_overlap": false
+        },
+        "6-15": {
+          "class": "far",
+          "gap_deg": 26.95,
+          "hausdorff_deg": 52.36,
+          "hulls_overlap": false
+        },
+        "7-8": {
+          "class": "far",
+          "gap_deg": 14.27,
+          "hausdorff_deg": 15.59,
+          "hulls_overlap": false
+        },
+        "7-9": {
+          "class": "far",
+          "gap_deg": 159.47,
+          "hausdorff_deg": 160.33,
+          "hulls_overlap": false
+        },
+        "7-10": {
+          "class": "far",
+          "gap_deg": 141.73,
+          "hausdorff_deg": 142.6,
+          "hulls_overlap": false
+        },
+        "7-11": {
+          "class": "far",
+          "gap_deg": 170.41,
+          "hausdorff_deg": 172.4,
+          "hulls_overlap": false
+        },
+        "7-12": {
+          "class": "far",
+          "gap_deg": 62.57,
+          "hausdorff_deg": 63.44,
+          "hulls_overlap": false
+        },
+        "7-13": {
+          "class": "far",
+          "gap_deg": 127.42,
+          "hausdorff_deg": 131.05,
+          "hulls_overlap": false
+        },
+        "7-14": {
+          "class": "far",
+          "gap_deg": 12.78,
+          "hausdorff_deg": 69.02,
+          "hulls_overlap": false
+        },
+        "7-15": {
+          "class": "far",
+          "gap_deg": 90.14,
+          "hausdorff_deg": 115.61,
+          "hulls_overlap": false
+        },
+        "8-9": {
+          "class": "far",
+          "gap_deg": 143.72,
+          "hausdorff_deg": 145.15,
+          "hulls_overlap": false
+        },
+        "8-10": {
+          "class": "far",
+          "gap_deg": 156.92,
+          "hausdorff_deg": 158.25,
+          "hulls_overlap": false
+        },
+        "8-11": {
+          "class": "far",
+          "gap_deg": 154.66,
+          "hausdorff_deg": 156.65,
+          "hulls_overlap": false
+        },
+        "8-12": {
+          "class": "far",
+          "gap_deg": 46.82,
+          "hausdorff_deg": 48.26,
+          "hulls_overlap": false
+        },
+        "8-13": {
+          "class": "far",
+          "gap_deg": 142.6,
+          "hausdorff_deg": 146.23,
+          "hulls_overlap": false
+        },
+        "8-14": {
+          "class": "interleaved",
+          "gap_deg": 1.07,
+          "hausdorff_deg": 53.27,
+          "hulls_overlap": true
+        },
+        "8-15": {
+          "class": "far",
+          "gap_deg": 105.33,
+          "hausdorff_deg": 130.79,
+          "hulls_overlap": false
+        },
+        "9-10": {
+          "class": "far",
+          "gap_deg": 56.55,
+          "hausdorff_deg": 57.22,
+          "hulls_overlap": false
+        },
+        "9-11": {
+          "class": "near",
+          "gap_deg": 10.33,
+          "hausdorff_deg": 12.32,
+          "hulls_overlap": false
+        },
+        "9-12": {
+          "class": "far",
+          "gap_deg": 95.97,
+          "hausdorff_deg": 96.84,
+          "hulls_overlap": false
+        },
+        "9-13": {
+          "class": "far",
+          "gap_deg": 67.9,
+          "hausdorff_deg": 71.33,
+          "hulls_overlap": false
+        },
+        "9-14": {
+          "class": "far",
+          "gap_deg": 90.4,
+          "hausdorff_deg": 146.58,
+          "hulls_overlap": false
+        },
+        "9-15": {
+          "class": "far",
+          "gap_deg": 83.34,
+          "hausdorff_deg": 108.75,
+          "hulls_overlap": false
+        },
+        "10-11": {
+          "class": "far",
+          "gap_deg": 44.18,
+          "hausdorff_deg": 46.17,
+          "hulls_overlap": false
+        },
+        "10-12": {
+          "class": "far",
+          "gap_deg": 153.14,
+          "hausdorff_deg": 154.01,
+          "hulls_overlap": false
+        },
+        "10-13": {
+          "class": "near",
+          "gap_deg": 10.64,
+          "hausdorff_deg": 14.06,
+          "hulls_overlap": false
+        },
+        "10-14": {
+          "class": "far",
+          "gap_deg": 147.56,
+          "hausdorff_deg": 155.8,
+          "hulls_overlap": false
+        },
+        "10-15": {
+          "class": "far",
+          "gap_deg": 26.08,
+          "hausdorff_deg": 51.49,
+          "hulls_overlap": false
+        },
+        "11-12": {
+          "class": "far",
+          "gap_deg": 106.91,
+          "hausdorff_deg": 108.91,
+          "hulls_overlap": false
+        },
+        "11-13": {
+          "class": "far",
+          "gap_deg": 55.53,
+          "hausdorff_deg": 58.95,
+          "hulls_overlap": false
+        },
+        "11-14": {
+          "class": "far",
+          "gap_deg": 101.34,
+          "hausdorff_deg": 157.52,
+          "hulls_overlap": false
+        },
+        "11-15": {
+          "class": "far",
+          "gap_deg": 70.97,
+          "hausdorff_deg": 96.38,
+          "hulls_overlap": false
+        },
+        "12-13": {
+          "class": "far",
+          "gap_deg": 164.49,
+          "hausdorff_deg": 167.91,
+          "hulls_overlap": false
+        },
+        "12-14": {
+          "class": "interleaved",
+          "gap_deg": 5.52,
+          "hausdorff_deg": 49.69,
+          "hulls_overlap": true
+        },
+        "12-15": {
+          "class": "far",
+          "gap_deg": 153.64,
+          "hausdorff_deg": 179.1,
+          "hulls_overlap": false
+        },
+        "13-14": {
+          "class": "far",
+          "gap_deg": 141.12,
+          "hausdorff_deg": 158.91,
+          "hulls_overlap": false
+        },
+        "13-15": {
+          "class": "far",
+          "gap_deg": 11.76,
+          "hausdorff_deg": 37.17,
+          "hulls_overlap": false
+        },
+        "14-15": {
+          "class": "far",
+          "gap_deg": 103.85,
+          "hausdorff_deg": 160.08,
+          "hulls_overlap": false
+        }
+      },
+      "per_cluster": {
+        "1": {
+          "domains_in_file": 53,
+          "domains_on_leaves": 53,
+          "places": 27,
+          "clades_ge2_leaves": 11,
+          "single_leaves": 16,
+          "angular_range_deg": [
+            225.43,
+            235.25
+          ],
+          "colour": "#E68C78",
+          "rank": 1
+        },
+        "2": {
+          "domains_in_file": 39,
+          "domains_on_leaves": 39,
+          "places": 17,
+          "clades_ge2_leaves": 8,
+          "single_leaves": 9,
+          "angular_range_deg": [
+            109.52,
+            112.08
+          ],
+          "colour": "#7D4AF2",
+          "rank": 2
+        },
+        "3": {
+          "domains_in_file": 38,
+          "domains_on_leaves": 38,
+          "places": 22,
+          "clades_ge2_leaves": 9,
+          "single_leaves": 13,
+          "angular_range_deg": [
+            239.24,
+            242.41
+          ],
+          "colour": "#94180D",
+          "rank": 3
+        },
+        "4": {
+          "domains_in_file": 30,
+          "domains_on_leaves": 30,
+          "places": 18,
+          "clades_ge2_leaves": 6,
+          "single_leaves": 12,
+          "angular_range_deg": [
+            122.92,
+            136.98
+          ],
+          "colour": "#0B839E",
+          "rank": 4
+        },
+        "5": {
+          "domains_in_file": 22,
+          "domains_on_leaves": 22,
+          "places": 9,
+          "clades_ge2_leaves": 3,
+          "single_leaves": 6,
+          "angular_range_deg": [
+            37.73,
+            59.87
+          ],
+          "colour": "#9A6509",
+          "rank": 5
+        },
+        "6": {
+          "domains_in_file": 20,
+          "domains_on_leaves": 20,
+          "places": 13,
+          "clades_ge2_leaves": 3,
+          "single_leaves": 10,
+          "angular_range_deg": [
+            162.03,
+            163.46
+          ],
+          "colour": "#22CBB9",
+          "rank": 6
+        },
+        "7": {
+          "domains_in_file": 15,
+          "domains_on_leaves": 15,
+          "places": 7,
+          "clades_ge2_leaves": 2,
+          "single_leaves": 5,
+          "angular_range_deg": [
+            18.51,
+            19.43
+          ],
+          "colour": "#66A516",
+          "rank": 7
+        },
+        "8": {
+          "domains_in_file": 12,
+          "domains_on_leaves": 12,
+          "places": 7,
+          "clades_ge2_leaves": 2,
+          "single_leaves": 5,
+          "angular_range_deg": [
+            2.76,
+            4.24
+          ],
+          "colour": "#E22E7E",
+          "rank": 8
+        },
+        "9": {
+          "domains_in_file": 11,
+          "domains_on_leaves": 11,
+          "places": 4,
+          "clades_ge2_leaves": 2,
+          "single_leaves": 2,
+          "angular_range_deg": [
+            218.43,
+            219.04
+          ],
+          "colour": "#60A5FC",
+          "rank": 9
+        },
+        "10": {
+          "domains_in_file": 10,
+          "domains_on_leaves": 10,
+          "places": 6,
+          "clades_ge2_leaves": 2,
+          "single_leaves": 4,
+          "angular_range_deg": [
+            161.16,
+            161.88
+          ],
+          "colour": "#8B1196",
+          "rank": 10
+        },
+        "11": {
+          "domains_in_file": 9,
+          "domains_on_leaves": 9,
+          "places": 5,
+          "clades_ge2_leaves": 2,
+          "single_leaves": 3,
+          "angular_range_deg": [
+            206.06,
+            208.1
+          ],
+          "colour": null,
+          "rank": 11
+        },
+        "12": {
+          "domains_in_file": 9,
+          "domains_on_leaves": 9,
+          "places": 5,
+          "clades_ge2_leaves": 3,
+          "single_leaves": 2,
+          "angular_range_deg": [
+            315.02,
+            315.94
+          ],
+          "colour": null,
+          "rank": 12
+        },
+        "13": {
+          "domains_in_file": 8,
+          "domains_on_leaves": 8,
+          "places": 4,
+          "clades_ge2_leaves": 1,
+          "single_leaves": 3,
+          "angular_range_deg": [
+            146.85,
+            150.53
+          ],
+          "colour": null,
+          "rank": 13
+        },
+        "14": {
+          "domains_in_file": 6,
+          "domains_on_leaves": 6,
+          "places": 5,
+          "clades_ge2_leaves": 1,
+          "single_leaves": 4,
+          "angular_range_deg": [
+            5.32,
+            309.49
+          ],
+          "colour": null,
+          "rank": 14
+        },
+        "15": {
+          "domains_in_file": 6,
+          "domains_on_leaves": 6,
+          "places": 5,
+          "clades_ge2_leaves": 1,
+          "single_leaves": 4,
+          "angular_range_deg": [
+            109.57,
+            135.09
+          ],
+          "colour": null,
+          "rank": 15
+        },
+        "16": {
+          "domains_in_file": 6,
+          "domains_on_leaves": 6,
+          "places": 3,
+          "clades_ge2_leaves": 3,
+          "single_leaves": 0,
+          "angular_range_deg": [
+            224.21,
+            224.62
+          ],
+          "colour": null,
+          "rank": 16
+        },
+        "17": {
+          "domains_in_file": 6,
+          "domains_on_leaves": 6,
+          "places": 3,
+          "clades_ge2_leaves": 2,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            16.21,
+            16.62
+          ],
+          "colour": null,
+          "rank": 17
+        },
+        "18": {
+          "domains_in_file": 6,
+          "domains_on_leaves": 6,
+          "places": 4,
+          "clades_ge2_leaves": 1,
+          "single_leaves": 3,
+          "angular_range_deg": [
+            312.25,
+            312.71
+          ],
+          "colour": null,
+          "rank": 18
+        },
+        "19": {
+          "domains_in_file": 5,
+          "domains_on_leaves": 5,
+          "places": 1,
+          "clades_ge2_leaves": 1,
+          "single_leaves": 0,
+          "angular_range_deg": [
+            122.97,
+            123.22
+          ],
+          "colour": null,
+          "rank": 19
+        },
+        "20": {
+          "domains_in_file": 5,
+          "domains_on_leaves": 5,
+          "places": 3,
+          "clades_ge2_leaves": 1,
+          "single_leaves": 2,
+          "angular_range_deg": [
+            50.26,
+            50.87
+          ],
+          "colour": null,
+          "rank": 20
+        },
+        "21": {
+          "domains_in_file": 5,
+          "domains_on_leaves": 5,
+          "places": 1,
+          "clades_ge2_leaves": 1,
+          "single_leaves": 0,
+          "angular_range_deg": [
+            200.02,
+            200.28
+          ],
+          "colour": null,
+          "rank": 21
+        },
+        "22": {
+          "domains_in_file": 5,
+          "domains_on_leaves": 5,
+          "places": 3,
+          "clades_ge2_leaves": 2,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            219.09,
+            219.4
+          ],
+          "colour": null,
+          "rank": 22
+        },
+        "23": {
+          "domains_in_file": 4,
+          "domains_on_leaves": 4,
+          "places": 4,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 4,
+          "angular_range_deg": [
+            3.43,
+            123.58
+          ],
+          "colour": null,
+          "rank": 23
+        },
+        "24": {
+          "domains_in_file": 4,
+          "domains_on_leaves": 4,
+          "places": 2,
+          "clades_ge2_leaves": 1,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            37.02,
+            99.86
+          ],
+          "colour": null,
+          "rank": 24
+        },
+        "25": {
+          "domains_in_file": 4,
+          "domains_on_leaves": 4,
+          "places": 3,
+          "clades_ge2_leaves": 1,
+          "single_leaves": 2,
+          "angular_range_deg": [
+            1.12,
+            6.29
+          ],
+          "colour": null,
+          "rank": 25
+        },
+        "26": {
+          "domains_in_file": 3,
+          "domains_on_leaves": 3,
+          "places": 3,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 3,
+          "angular_range_deg": [
+            134.78,
+            136.88
+          ],
+          "colour": null,
+          "rank": 26
+        },
+        "27": {
+          "domains_in_file": 3,
+          "domains_on_leaves": 3,
+          "places": 2,
+          "clades_ge2_leaves": 1,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            218.23,
+            218.43
+          ],
+          "colour": null,
+          "rank": 27
+        },
+        "28": {
+          "domains_in_file": 3,
+          "domains_on_leaves": 3,
+          "places": 2,
+          "clades_ge2_leaves": 1,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            59.26,
+            59.41
+          ],
+          "colour": null,
+          "rank": 28
+        },
+        "29": {
+          "domains_in_file": 3,
+          "domains_on_leaves": 3,
+          "places": 1,
+          "clades_ge2_leaves": 1,
+          "single_leaves": 0,
+          "angular_range_deg": [
+            6.34,
+            6.49
+          ],
+          "colour": null,
+          "rank": 29
+        },
+        "30": {
+          "domains_in_file": 3,
+          "domains_on_leaves": 3,
+          "places": 2,
+          "clades_ge2_leaves": 1,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            319.0,
+            319.98
+          ],
+          "colour": null,
+          "rank": 30
+        },
+        "31": {
+          "domains_in_file": 3,
+          "domains_on_leaves": 3,
+          "places": 1,
+          "clades_ge2_leaves": 1,
+          "single_leaves": 0,
+          "angular_range_deg": [
+            72.09,
+            72.25
+          ],
+          "colour": null,
+          "rank": 31
+        },
+        "32": {
+          "domains_in_file": 3,
+          "domains_on_leaves": 3,
+          "places": 1,
+          "clades_ge2_leaves": 1,
+          "single_leaves": 0,
+          "angular_range_deg": [
+            3.78,
+            3.94
+          ],
+          "colour": null,
+          "rank": 32
+        },
+        "33": {
+          "domains_in_file": 2,
+          "domains_on_leaves": 2,
+          "places": 2,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 2,
+          "angular_range_deg": [
+            37.53,
+            37.68
+          ],
+          "colour": null,
+          "rank": 33
+        },
+        "34": {
+          "domains_in_file": 2,
+          "domains_on_leaves": 2,
+          "places": 2,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 2,
+          "angular_range_deg": [
+            225.38,
+            225.59
+          ],
+          "colour": null,
+          "rank": 34
+        },
+        "35": {
+          "domains_in_file": 2,
+          "domains_on_leaves": 2,
+          "places": 2,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 2,
+          "angular_range_deg": [
+            230.96,
+            231.26
+          ],
+          "colour": null,
+          "rank": 35
+        },
+        "36": {
+          "domains_in_file": 2,
+          "domains_on_leaves": 2,
+          "places": 2,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 2,
+          "angular_range_deg": [
+            163.21,
+            163.36
+          ],
+          "colour": null,
+          "rank": 36
+        },
+        "37": {
+          "domains_in_file": 2,
+          "domains_on_leaves": 2,
+          "places": 2,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 2,
+          "angular_range_deg": [
+            221.4,
+            221.75
+          ],
+          "colour": null,
+          "rank": 37
+        },
+        "38": {
+          "domains_in_file": 2,
+          "domains_on_leaves": 2,
+          "places": 1,
+          "clades_ge2_leaves": 1,
+          "single_leaves": 0,
+          "angular_range_deg": [
+            216.74,
+            216.85
+          ],
+          "colour": null,
+          "rank": 38
+        },
+        "39": {
+          "domains_in_file": 2,
+          "domains_on_leaves": 2,
+          "places": 2,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 2,
+          "angular_range_deg": [
+            121.13,
+            121.28
+          ],
+          "colour": null,
+          "rank": 39
+        },
+        "40": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            216.69,
+            216.74
+          ],
+          "colour": null,
+          "rank": 40
+        },
+        "41": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            206.98,
+            207.03
+          ],
+          "colour": null,
+          "rank": 41
+        },
+        "42": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            258.36,
+            258.41
+          ],
+          "colour": null,
+          "rank": 42
+        },
+        "43": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            221.29,
+            221.34
+          ],
+          "colour": null,
+          "rank": 43
+        },
+        "44": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            136.47,
+            136.52
+          ],
+          "colour": null,
+          "rank": 44
+        },
+        "45": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            123.63,
+            123.69
+          ],
+          "colour": null,
+          "rank": 45
+        },
+        "46": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            136.62,
+            136.67
+          ],
+          "colour": null,
+          "rank": 46
+        },
+        "47": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            134.83,
+            134.88
+          ],
+          "colour": null,
+          "rank": 47
+        },
+        "48": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            134.73,
+            134.78
+          ],
+          "colour": null,
+          "rank": 48
+        },
+        "49": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            208.87,
+            208.92
+          ],
+          "colour": null,
+          "rank": 49
+        },
+        "50": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            221.24,
+            221.29
+          ],
+          "colour": null,
+          "rank": 50
+        },
+        "51": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            59.72,
+            59.77
+          ],
+          "colour": null,
+          "rank": 51
+        },
+        "52": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            59.77,
+            59.82
+          ],
+          "colour": null,
+          "rank": 52
+        },
+        "53": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            118.98,
+            119.03
+          ],
+          "colour": null,
+          "rank": 53
+        },
+        "54": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            118.88,
+            118.93
+          ],
+          "colour": null,
+          "rank": 54
+        },
+        "55": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            118.93,
+            118.98
+          ],
+          "colour": null,
+          "rank": 55
+        },
+        "56": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            136.01,
+            136.06
+          ],
+          "colour": null,
+          "rank": 56
+        },
+        "57": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            59.67,
+            59.72
+          ],
+          "colour": null,
+          "rank": 57
+        },
+        "58": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            59.87,
+            59.93
+          ],
+          "colour": null,
+          "rank": 58
+        },
+        "59": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            0.82,
+            0.87
+          ],
+          "colour": null,
+          "rank": 59
+        },
+        "60": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            218.28,
+            218.33
+          ],
+          "colour": null,
+          "rank": 60
+        },
+        "61": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            221.45,
+            221.5
+          ],
+          "colour": null,
+          "rank": 61
+        },
+        "62": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            4.14,
+            4.19
+          ],
+          "colour": null,
+          "rank": 62
+        },
+        "63": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            50.31,
+            50.36
+          ],
+          "colour": null,
+          "rank": 63
+        },
+        "64": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            16.26,
+            16.31
+          ],
+          "colour": null,
+          "rank": 64
+        },
+        "65": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            122.76,
+            122.82
+          ],
+          "colour": null,
+          "rank": 65
+        },
+        "66": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            4.09,
+            4.14
+          ],
+          "colour": null,
+          "rank": 66
+        },
+        "67": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            314.4,
+            314.45
+          ],
+          "colour": null,
+          "rank": 67
+        },
+        "68": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            122.87,
+            122.92
+          ],
+          "colour": null,
+          "rank": 68
+        },
+        "69": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            219.04,
+            219.09
+          ],
+          "colour": null,
+          "rank": 69
+        },
+        "70": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            162.6,
+            162.65
+          ],
+          "colour": null,
+          "rank": 70
+        },
+        "71": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            163.11,
+            163.16
+          ],
+          "colour": null,
+          "rank": 71
+        },
+        "72": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            161.21,
+            161.27
+          ],
+          "colour": null,
+          "rank": 72
+        },
+        "73": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            290.22,
+            290.27
+          ],
+          "colour": null,
+          "rank": 73
+        },
+        "74": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            98.07,
+            98.12
+          ],
+          "colour": null,
+          "rank": 74
+        },
+        "75": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            98.02,
+            98.07
+          ],
+          "colour": null,
+          "rank": 75
+        },
+        "76": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            18.2,
+            18.25
+          ],
+          "colour": null,
+          "rank": 76
+        },
+        "77": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            218.94,
+            218.99
+          ],
+          "colour": null,
+          "rank": 77
+        },
+        "78": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            37.58,
+            37.63
+          ],
+          "colour": null,
+          "rank": 78
+        },
+        "79": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            275.13,
+            275.19
+          ],
+          "colour": null,
+          "rank": 79
+        },
+        "80": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            122.66,
+            122.71
+          ],
+          "colour": null,
+          "rank": 80
+        },
+        "81": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            122.71,
+            122.76
+          ],
+          "colour": null,
+          "rank": 81
+        },
+        "82": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            230.29,
+            230.34
+          ],
+          "colour": null,
+          "rank": 82
+        },
+        "83": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            84.52,
+            84.57
+          ],
+          "colour": null,
+          "rank": 83
+        },
+        "84": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            136.31,
+            136.37
+          ],
+          "colour": null,
+          "rank": 84
+        },
+        "85": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            135.09,
+            135.14
+          ],
+          "colour": null,
+          "rank": 85
+        },
+        "86": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            59.41,
+            59.46
+          ],
+          "colour": null,
+          "rank": 86
+        },
+        "87": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            192.0,
+            192.05
+          ],
+          "colour": null,
+          "rank": 87
+        },
+        "88": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            315.48,
+            315.53
+          ],
+          "colour": null,
+          "rank": 88
+        },
+        "89": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            312.51,
+            312.56
+          ],
+          "colour": null,
+          "rank": 89
+        },
+        "90": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            59.06,
+            59.11
+          ],
+          "colour": null,
+          "rank": 90
+        },
+        "91": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            121.08,
+            121.13
+          ],
+          "colour": null,
+          "rank": 91
+        },
+        "92": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            225.33,
+            225.38
+          ],
+          "colour": null,
+          "rank": 92
+        },
+        "93": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            216.38,
+            216.44
+          ],
+          "colour": null,
+          "rank": 93
+        },
+        "94": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            135.34,
+            135.39
+          ],
+          "colour": null,
+          "rank": 94
+        },
+        "95": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            214.14,
+            214.19
+          ],
+          "colour": null,
+          "rank": 95
+        },
+        "96": {
+          "domains_in_file": 1,
+          "domains_on_leaves": 1,
+          "places": 1,
+          "clades_ge2_leaves": 0,
+          "single_leaves": 1,
+          "angular_range_deg": [
+            72.04,
+            72.09
+          ],
+          "colour": null,
+          "rank": 96
+        }
+      },
+      "not_coloured": {
+        "clusters": 86,
+        "domains": 180,
+        "places": 133,
+        "clusters_in_file": 86,
+        "domains_in_file": 180
+      },
+      "domains_in_file_per_cluster": {
+        "1": 53,
+        "2": 39,
+        "3": 38,
+        "4": 30,
+        "5": 22,
+        "6": 20,
+        "7": 15,
+        "8": 12,
+        "9": 11,
+        "10": 10,
+        "11": 9,
+        "12": 9,
+        "13": 8,
+        "14": 6,
+        "15": 6,
+        "16": 6,
+        "17": 6,
+        "18": 6,
+        "19": 5,
+        "20": 5,
+        "21": 5,
+        "22": 5,
+        "23": 4,
+        "24": 4,
+        "25": 4,
+        "26": 3,
+        "27": 3,
+        "28": 3,
+        "29": 3,
+        "30": 3,
+        "31": 3,
+        "32": 3,
+        "33": 2,
+        "34": 2,
+        "35": 2,
+        "36": 2,
+        "37": 2,
+        "38": 2,
+        "39": 2,
+        "40": 1,
+        "41": 1,
+        "42": 1,
+        "43": 1,
+        "44": 1,
+        "45": 1,
+        "46": 1,
+        "47": 1,
+        "48": 1,
+        "49": 1,
+        "50": 1,
+        "51": 1,
+        "52": 1,
+        "53": 1,
+        "54": 1,
+        "55": 1,
+        "56": 1,
+        "57": 1,
+        "58": 1,
+        "59": 1,
+        "60": 1,
+        "61": 1,
+        "62": 1,
+        "63": 1,
+        "64": 1,
+        "65": 1,
+        "66": 1,
+        "67": 1,
+        "68": 1,
+        "69": 1,
+        "70": 1,
+        "71": 1,
+        "72": 1,
+        "73": 1,
+        "74": 1,
+        "75": 1,
+        "76": 1,
+        "77": 1,
+        "78": 1,
+        "79": 1,
+        "80": 1,
+        "81": 1,
+        "82": 1,
+        "83": 1,
+        "84": 1,
+        "85": 1,
+        "86": 1,
+        "87": 1,
+        "88": 1,
+        "89": 1,
+        "90": 1,
+        "91": 1,
+        "92": 1,
+        "93": 1,
+        "94": 1,
+        "95": 1,
+        "96": 1
+      },
+      "domains_not_on_tree": {
+        "on_tree": 430,
+        "removed": 0,
+        "removed_by_stage": {},
+        "not_a_hit": 0,
+        "not_a_hit_by_reason": {}
+      },
+      "leaves_coloured": 250,
+      "coloured_nodes": 370,
+      "branch_lines_per_colour": {
+        "#E22E7E": 34,
+        "#66A516": 46,
+        "#9A6509": 70,
+        "#7D4AF2": 122,
+        "#0B839E": 84,
+        "#8B1196": 28,
+        "#22CBB9": 54,
+        "#60A5FC": 36,
+        "#E68C78": 158,
+        "#94180D": 108
+      },
+      "largest_coloured_clades": [
+        {
+          "cluster": 1,
+          "leaves": 9,
+          "node": "N_2344"
+        },
+        {
+          "cluster": 2,
+          "leaves": 9,
+          "node": "N_4779"
+        },
+        {
+          "cluster": 5,
+          "leaves": 9,
+          "node": "N_5324"
+        },
+        {
+          "cluster": 1,
+          "leaves": 8,
+          "node": "N_2520"
+        },
+        {
+          "cluster": 4,
+          "leaves": 6,
+          "node": "N_4512"
+        },
+        {
+          "cluster": 7,
+          "leaves": 6,
+          "node": "N_6405"
+        },
+        {
+          "cluster": 9,
+          "leaves": 6,
+          "node": "N_3611"
+        },
+        {
+          "cluster": 3,
+          "leaves": 5,
+          "node": "N_1007"
+        }
+      ],
+      "structure_labels": {
+        "n": 12,
+        "with_leader": 7,
+        "crossings": 0
+      },
+      "labels": {
+        "n": 11,
+        "with_leader": 1,
+        "crossings": 0,
+        "per_cluster": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "5": 2,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1,
+          "10": 1
+        }
+      },
+      "rule_check": {
+        "nodes_checked": 13881,
+        "violations": 0,
+        "rule": "coloured iff every leaf below carries one and the same coloured cluster"
+      },
+      "rootings_compared": {
+        "edges": 13879,
+        "edges_differing": 0,
+        "midpoint_root_edge_halves_disagree": 0,
+        "differing_colours_drawn_vs_unrooted": []
+      }
+    },
+    "verification": {
+      "svg_width_pt": 595.275591,
+      "svg_height_pt": 769.400381,
+      "svg_viewbox": [
+        0.0,
+        0.0,
+        595.275591,
+        769.400381
+      ],
+      "svg_font_families": [
+        "Arial"
+      ],
+      "png_width_px": 4961,
+      "png_height_px": 6412,
+      "png_dpi": 600.0,
+      "svg_text_elements": 108,
+      "svg_bytes": 4562012,
+      "png_bytes": 7465328,
+      "expected_page_size_pt": [
+        595.276,
+        769.4
+      ],
+      "expected_png_px": [
+        4961,
+        6412
+      ],
+      "svg_markers_per_colour": {
+        "#CCBB44": 5,
+        "#000000": 10,
+        "#FFFFFF": 12
+      }
+    },
+    "structures": {
+      "7OFQ_A": {
+        "status": "published",
+        "colour": "#000000",
+        "short": "ArlB1 (7OFQ)"
+      },
+      "AAG50068.1": {
+        "status": "this_study",
+        "colour": "#CCBB44",
+        "short": "ArlB1 (this study)"
+      },
+      "ADX84219.1": {
+        "status": "published",
+        "colour": "#000000",
+        "short": "ArlB (8CWM)"
+      },
+      "CAF31222.1": {
+        "status": "published",
+        "colour": "#000000",
+        "short": "ArlB1 (5Z1L)"
+      },
+      "WP_010902680.1": {
+        "status": "published",
+        "colour": "#000000",
+        "short": "ArlB1 (9EQ7)"
+      },
+      "WP_011222137.1": {
+        "status": "both",
+        "colour": "#CCBB44",
+        "short": "ArlA2 (this study; 9V96, 9XTB)"
+      },
+      "WP_011224081.1": {
+        "status": "published",
+        "colour": "#000000",
+        "short": "ArlB (9V95)"
+      },
+      "WP_011278027.1": {
+        "status": "published",
+        "colour": "#000000",
+        "short": "ArlB (8QX4)"
+      },
+      "WP_011450070.1": {
+        "status": "published",
+        "colour": "#000000",
+        "short": "ArlB3 (5TFY)"
+      },
+      "WP_018154256.1": {
+        "status": "this_study",
+        "colour": "#CCBB44",
+        "short": "ArlB3 (this study)"
+      },
+      "WP_149586322.1": {
+        "status": "published",
+        "colour": "#000000",
+        "short": "ArlB (5O4U)"
+      },
+      "WP_393971826.1": {
+        "status": "published",
+        "colour": "#000000",
+        "short": "ArlB (8RH5)"
+      }
+    }
+  },
+  "notes": [
+    "USER 2026-11-29: circular tree with kingdom, niche, the three motility tracks (green/red/white) and structural clusters as BRANCH colours, no structural-cluster ring.",
+    "USER 2026-11-29 'leaves without domain do stop the color': strict junction rule (was: unclustered leaves transparent, 2,463 leaves coloured).",
+    "USER 2026-11-29 'multiple cluster colors that look very similar' (tab20 pairs) and 'clusters that are close to eachother on the tree will have the closer the color': STRUCT_CLUSTER_COLOURS assigned by tree position; cluster-number labels; key with domains (the 'places' column was dropped at the user's request on 2026-11-29).",
+    "USER 2026-11-29 'unknown and no data should be the same niche category': step 09 writes niche Unknown for the leaves without an NCBI record; no niche 'no data' row.",
+    "2026-11-29: new niche colours (lib.tree_helpers.NICHE_COLOURS); motility tracks follow step 11's window rule for all three criteria (step 14).",
+    "USER 2026-12-02: new structural-cluster list (input/archellins_280plus_table_filtered.xlsx, 96 clusters, 430 members, all tree leaves; numbers not comparable with the 117-cluster file); colours re-assigned by the same rule; key with plain domain counts and a note that every member is on the tree.",
+    "Same picture as step 14's SuppFig_archaellin_tree_circular (layout fingerprint checked).",
+    "SVG + PNG only (no PDF)."
+  ]
+}

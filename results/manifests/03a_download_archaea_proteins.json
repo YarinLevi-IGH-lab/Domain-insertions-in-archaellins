@@ -1,0 +1,26 @@
+{
+  "step": "03a_download_archaea_proteins",
+  "run_utc": "2026-10-19T08:26:16+00:00",
+  "python": "3.11.3",
+  "params": {
+    "db": "protein",
+    "term": "txid2157[ORGN]",
+    "block": 9999
+  },
+  "inputs": [],
+  "outputs": [
+    {
+      "path": "data\\raw\\archaea_protein\\snapshot.json",
+      "sha256": "4543c6971d5fc83fef26606e4f262c4f16f83c04779aff789f2a580dcadfe580",
+      "bytes": 719
+    }
+  ],
+  "stats": {
+    "esearch_count_first": 11638866,
+    "esearch_count_last": 11634351,
+    "n_records": 11634351,
+    "n_unique_accessions": 11629836,
+    "n_chunks": 1164
+  },
+  "notes": []
+}

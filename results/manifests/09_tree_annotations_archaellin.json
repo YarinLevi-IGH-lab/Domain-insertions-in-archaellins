@@ -1,0 +1,737 @@
+{
+  "step": "09_tree_annotations_archaellin",
+  "run_utc": "2026-12-02T06:58:17+00:00",
+  "python": "3.11.3",
+  "params": {
+    "tree": "archaellin",
+    "long_length_flag_aa": 280,
+    "tree_annotation": {
+      "max_phylum_colours": 9,
+      "phylum_colour_order": [
+        "Methanobacteriota",
+        "Thermoplasmatota",
+        "Nitrososphaerota",
+        "Thermoproteota",
+        "Candidatus Bathyarchaeota",
+        "Candidatus Woesearchaeota",
+        "Nanobdellota",
+        "Halobacteriota",
+        "Microcaldota"
+      ],
+      "reference_status_both": {
+        "Q5V881_Har.marismortui_ArlA2": "this study; also Meshcheryakov et al. 2026 (9V96, 9XTB)"
+      }
+    },
+    "motility_annotation": {
+      "tree": "archaellin",
+      "table": "data/interim/archaellin_records_all.tsv"
+    },
+    "compare_itol": null,
+    "layers_and_colours": "lib.leaf_annotations.leaf_views (colours lib.tree_helpers)",
+    "branch_rule": "lib.leaf_annotations.junction_branch_categories"
+  },
+  "inputs": [
+    {
+      "path": "results\\tree\\archaellin\\archaellins_full.nwk",
+      "sha256": "0eebda4e01aa91bdd95ab06c78522486625642f8797eea6c30015cdf4fb7c827",
+      "bytes": 310941
+    },
+    {
+      "path": "results\\tree\\archaellin\\leaf_map.tsv",
+      "sha256": "77e54011661218f19b7a686492e59589d42e09dc6714edaa323f32615db9aad1",
+      "bytes": 651042,
+      "lines": 6944
+    },
+    {
+      "path": "data\\interim\\tree_set_archaellin.tsv",
+      "sha256": "a5df93f303ca768815efb2419fa1524a0915327b90db2a5797e5045360ac9e5d",
+      "bytes": 2944157,
+      "lines": 6944
+    },
+    {
+      "path": "data\\interim\\tree_set_archaellin_clusters.tsv",
+      "sha256": "87034d1d03f3563a2acc2aa4eb9120d4fae08d3fb410379f0fc161d48fa2d975",
+      "bytes": 2888147,
+      "lines": 6944
+    },
+    {
+      "path": "input\\archellins_280plus_table_filtered.xlsx",
+      "sha256": "f5cfe24d5eff885f9c1bac243a5930fe66d246ae3c992eacbbde3d4dcfe50544",
+      "bytes": 49671
+    },
+    {
+      "path": "data\\interim\\hits.tsv",
+      "sha256": "95726268907b8e379452191d3016390dee9a896c1fe0d098b407fb0551005407",
+      "bytes": 1810059,
+      "lines": 7172
+    },
+    {
+      "path": "data\\interim\\funnel_filtered_set.tsv",
+      "sha256": "9727fb7ec54aed3139db2a88a933feb17ef6ffb0c3a05f77d7f8be2691ad28fd",
+      "bytes": 2656099,
+      "lines": 7172
+    },
+    {
+      "path": "data\\interim\\blastdb_archaea\\identical_groups.tsv.gz",
+      "sha256": "83eb749336e8b25f398719506133f30bdeb795a987014fb4d338cf04325aec74",
+      "bytes": 243885765
+    },
+    {
+      "path": "data\\raw\\psiblast_local\\pi_alignment\\pi_alignment.tsv",
+      "sha256": "f42ce8dff6d0962169fbc97522347291f7504613768cae0cee87b6357bd08237",
+      "bytes": 12552573,
+      "lines": 138683
+    },
+    {
+      "path": "results\\tables\\cut_domains_id_map.csv",
+      "sha256": "470218b247063e1859fc19677c3e035a659788d91d982eb0b2c2b3dff6b0ba20",
+      "bytes": 141971,
+      "lines": 370
+    },
+    {
+      "path": "results\\tables\\cut_domains_folder_files.csv",
+      "sha256": "700bc961a000a6ac667988d547d8f4492ecf50fad5c5e9c194575c5c2481397c",
+      "bytes": 114083,
+      "lines": 431
+    },
+    {
+      "path": "results\\annotation\\genomic_context.tsv",
+      "sha256": "851a85319e6f06b2731f14c366dc03946185da7a51072d246a351ca6b9f71079",
+      "bytes": 4920792,
+      "lines": 6869
+    },
+    {
+      "path": "results\\annotation\\ecology.tsv",
+      "sha256": "0873b5ac42de8b9d55f5339f57af0251b909bc320fe1f315a4b099052b5ae8dd",
+      "bytes": 7426481,
+      "lines": 6869
+    },
+    {
+      "path": "data\\interim\\hits_meta.tsv",
+      "sha256": "875e3828d57a5b013fa2a1faf8c8c9aac03de2f5ad2d5a23225be548ee9fbd23",
+      "bytes": 2401254,
+      "lines": 7172
+    },
+    {
+      "path": "results\\annotation\\neighbourhood_genes.tsv",
+      "sha256": "81f7f7b5844a760062d9c09621bb37b60d11674656b8b71332c6e81b4dcbbae6",
+      "bytes": 42690958,
+      "lines": 190864
+    },
+    {
+      "path": "data\\interim\\reference_structures.tsv",
+      "sha256": "1fc488473d5a732b1a1f11a6da84af94bba27139324ce43efa5c9f420d9803ab",
+      "bytes": 5649,
+      "lines": 13
+    },
+    {
+      "path": "data\\interim\\archaellin_records_all.tsv",
+      "sha256": "28da58378f5493fec087bc838964829aa3e9432d1abdba5cc76066956b3ce154",
+      "bytes": 3737415,
+      "lines": 6944
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results\\tables\\tree_leaf_annotations.csv",
+      "sha256": "5e9a19c834ea4a29e3fc815a8350fef357ba5b7fa5d2d58bf5f1d48c4c0390cf",
+      "bytes": 4482495,
+      "lines": 6944
+    },
+    {
+      "path": "results\\tables\\structural_cluster_members_on_trees.csv",
+      "sha256": "c1caa9a60c064fcdcdab99bf6c5993b86355a2ff82baaeb669cec072c37cffeb",
+      "bytes": 62017,
+      "lines": 431
+    },
+    {
+      "path": "data\\interim\\tandem_archaellins.tsv",
+      "sha256": "d27d7513750257aa96963c63dafdc5907504792e66e4a54d10ef0a07d8ae2d1f",
+      "bytes": 241766,
+      "lines": 6599
+    }
+  ],
+  "stats": {
+    "tree": "archaellin",
+    "n_leaves": 6943,
+    "n_columns": 72,
+    "columns": [
+      "leaf_id",
+      "protein_acc",
+      "identical_accessions",
+      "ncbi_protein_acc_mapped",
+      "upi",
+      "annot_key",
+      "id_source",
+      "organism",
+      "taxid",
+      "kingdom",
+      "phylum",
+      "niche",
+      "habitat",
+      "niche_evidence_level",
+      "niche_evidence",
+      "genome_source",
+      "length_aa",
+      "length_ge_280",
+      "best_ref_class",
+      "best_evalue",
+      "first_iteration_included",
+      "first_iteration_min",
+      "archaellum_locus_call",
+      "locus_HIJ",
+      "flaH_present",
+      "flaI_present",
+      "flaJ_present",
+      "flaF_present",
+      "flaG_present",
+      "flaCDE_present",
+      "flaX_present",
+      "flaH_dist_bp",
+      "flaI_dist_bp",
+      "flaJ_dist_bp",
+      "flaF_dist_bp",
+      "flaG_dist_bp",
+      "flaCDE_dist_bp",
+      "flaX_dist_bp",
+      "min_dist_flaHIJ_bp",
+      "flaI_walkerA_exact",
+      "locus_window",
+      "window_truncated_side",
+      "n_che_core_window",
+      "n_che_genes_window",
+      "che_closest_gene",
+      "che_closest_dist_bp",
+      "n_other_archaellins_window",
+      "tandem_archaellin",
+      "archaellin_cluster_size",
+      "adjacent_archaellins",
+      "n_window_archaellins",
+      "has_FlaH_locus",
+      "has_tandem_archaellin",
+      "has_chemotaxis_gene",
+      "FlaH_locus_status",
+      "tandem_archaellin_status",
+      "chemotaxis_gene_status",
+      "criteria_combination",
+      "window_status",
+      "locus_HIJ_class",
+      "ref_labels",
+      "structure_status",
+      "structure_label",
+      "structure_pdb_ids",
+      "structural_clusters",
+      "structural_cluster_n_domains",
+      "force_included",
+      "force_reason",
+      "taxonomy_conflict",
+      "source_domain",
+      "taxonomy_note",
+      "taxonomy_evidence"
+    ],
+    "redundancy_clusters": false,
+    "layers": {
+      "niche": {
+        "title": "Ecological niche",
+        "counts": {
+          "Halophile": 2334,
+          "Thermophile": 1353,
+          "Unknown": 1679,
+          "Mesophile": 1577
+        }
+      },
+      "kingdom": {
+        "title": "Kingdom",
+        "counts": {
+          "Methanobacteriati": 5571,
+          "Thermoproteati": 1017,
+          "Promethearchaeati": 13,
+          "Nanobdellati": 294,
+          "no data": 48
+        }
+      },
+      "phylum": {
+        "title": "Phylum",
+        "counts": {
+          "Methanobacteriota": 4588,
+          "Thermoproteota": 344,
+          "Thermoplasmatota": 925,
+          "Nitrososphaerota": 339,
+          "other phyla": 46,
+          "Candidatus Woesearchaeota": 167,
+          "Nanobdellota": 80,
+          "Candidatus Bathyarchaeota": 328,
+          "no data": 52,
+          "Halobacteriota": 46,
+          "Microcaldota": 28
+        }
+      },
+      "protein_class": {
+        "title": "Protein class",
+        "counts": {
+          "archaellin": 6943
+        }
+      },
+      "locus_call": {
+        "title": "Archaellum locus call",
+        "counts": {
+          "none": 2810,
+          "complete_core": 3025,
+          "no data": 420,
+          "J/I_only_ambiguous_T4F": 141,
+          "accessory_only": 249,
+          "partial_with_H": 298
+        }
+      },
+      "locus_HIJ": {
+        "title": "Archaellum locus (FlaH/I/J)",
+        "counts": {
+          "none (contig ends inside window)": 2213,
+          "H+I+J": 3025,
+          "none (full window examined)": 846,
+          "not determined / no genome record": 420,
+          "2 of 3": 260,
+          "1 of 3": 179
+        }
+      },
+      "locus_window": {
+        "title": "Locus window (+/-20 kb)",
+        "counts": {
+          "window truncated by contig end": 3578,
+          "complete window": 2945,
+          "no genomic location": 268,
+          "no data": 152
+        }
+      },
+      "genome_source": {
+        "title": "Genome source (MAG flag)",
+        "counts": {
+          "isolate/other": 2636,
+          "SAG": 93,
+          "unknown": 197,
+          "MAG": 3865,
+          "no data": 152
+        }
+      },
+      "id_source": {
+        "title": "Sequence source",
+        "counts": {
+          "ncbi_snapshot": 3780,
+          "uniparc": 3163
+        }
+      },
+      "tandem": {
+        "title": "Tandem archaellin(s) on locus (binary)",
+        "counts": {
+          "no": 2425,
+          "yes": 4096,
+          "no data": 422
+        }
+      },
+      "length280": {
+        "title": "Length >= 280 aa",
+        "counts": {
+          "yes": 719,
+          "no": 6224
+        }
+      },
+      "motility_criteria": {
+        "title": "Motility context (FlaH / tandem / Che)",
+        "counts": {
+          "none found (contig ends inside window)": 1077,
+          "FlaH+tandem+Che": 1426,
+          "FlaH only": 492,
+          "FlaH+tandem": 1182,
+          "tandem only": 1260,
+          "not assessed (no genomic location)": 420,
+          "none (full window examined)": 450,
+          "tandem+Che": 228,
+          "Che only": 185,
+          "FlaH+Che": 223
+        }
+      },
+      "motility_FlaH": {
+        "title": "FlaH within +/-20 kb",
+        "counts": {
+          "not found (contig ends inside window)": 2324,
+          "yes": 3323,
+          "no (full window examined)": 876,
+          "not assessed (no genomic location)": 420
+        }
+      },
+      "motility_tandem": {
+        "title": "Tandem archaellin",
+        "counts": {
+          "not found (contig ends inside window)": 1548,
+          "yes": 4096,
+          "no (full window examined)": 879,
+          "not assessed (no genomic location)": 420
+        }
+      },
+      "motility_chemotaxis": {
+        "title": "Chemotaxis gene within +/-20 kb",
+        "counts": {
+          "not found (contig ends inside window)": 2954,
+          "yes": 2062,
+          "no (full window examined)": 1507,
+          "not assessed (no genomic location)": 420
+        }
+      }
+    },
+    "coverage": {
+      "with_genomic_context": 6791,
+      "with_ecology_niche": 6791,
+      "niche_unknown_without_ncbi_record": 152,
+      "solved_structures": 12,
+      "with_structural_cluster": 430
+    },
+    "motility_annotation": {
+      "table": "data/interim/archaellin_records_all.tsv",
+      "check": {
+        "step11_manifest": "results/manifests/11_archaellin_motility_table.json",
+        "same_tree_set_tandem_table_and_table": true,
+        "records_equal_leaves": true
+      },
+      "locus_HIJ_09_vs_11": {
+        "1 of 3 | 1 of 3 (H)": 107,
+        "1 of 3 | 1 of 3 (I)": 5,
+        "1 of 3 | 1 of 3 (J)": 67,
+        "2 of 3 | 2 of 3 (H+I)": 123,
+        "2 of 3 | 2 of 3 (H+J)": 68,
+        "2 of 3 | 2 of 3 (I+J)": 69,
+        "H+I+J | H+I+J": 3025,
+        "none (contig ends inside window) | none (contig ends in window)": 2213,
+        "none (full window examined) | none (full ±20 kb)": 846,
+        "not determined / no genome record | not determined": 420
+      },
+      "locus_window_09_vs_window_status_11": {
+        "(no context row) | no genomic location": 152,
+        "complete window | full window": 2945,
+        "no genomic location | no genomic location": 268,
+        "window truncated by contig end | contig ends inside window": 3578
+      }
+    },
+    "tandem_archaellin": {
+      "definition": "A neighbouring CDS counts as an archaellin if (i) it is a PSI-BLAST hit (hits.tsv, matched by accession, UniParc-mapped NCBI accession or identical-sequence accession) whose best_ref_class is 'archaellin', or (ii) it is not a hit and step 05 called it archaellin with high confidence through full-length homology to a reference archaellin or the competitive N-terminal test with E <= 1e-10; NCBI annotation alone does not count. Starting from the leaf's gene, archaellins separated by <= 2 other genes are chained in both directions; cluster size = 1 (the leaf's gene, whatever its class) + chained archaellins; tandem = size >= 2.",
+      "neighbourhood_stats": {
+        "neighbour_cds": 184265,
+        "basis_counts": {
+          "not_archaellin": 175208,
+          "hit_archaellin": 6787,
+          "05_high_homology_or_nterm": 1320,
+          "05_rejected_weak_or_annotation_only": 944,
+          "hit_other_class": 6
+        },
+        "queries": 6598,
+        "queries_with_tandem": 4119,
+        "hits_excluded_by_all_trees_stages": [
+          "5TFY_A",
+          "7OFQ_B",
+          "8QX4_A",
+          "8RH5_A",
+          "9EQ7_A",
+          "AAB32838.1",
+          "CAA28975.1",
+          "ELY70779.1",
+          "EMA34408.1",
+          "ERH00312.1",
+          "ERH01445.1",
+          "ESS02776.1",
+          "KAA0004699.1",
+          "KAA0015237.1",
+          "KUL00951.1",
+          "PBO84724.1",
+          "PKL54918.1",
+          "RLF51632.1",
+          "RLF85343.1",
+          "RLF86736.1",
+          "RLG79850.1",
+          "RLG93666.1",
+          "TFH14854.1",
+          "TKX62690.1",
+          "TKX82482.1",
+          "TKX84050.1",
+          "UPI000AB4629A",
+          "UPI000AB83C85",
+          "UPI000AE7C5AF",
+          "UPI000B253F9E",
+          "UPI000C3818AC",
+          "UPI000C49D58B",
+          "UPI000C4B3407",
+          "UPI000C50A65F",
+          "UPI000C51BB7B",
+          "UPI000C53AC07",
+          "UPI000C551149",
+          "UPI000C573AD9",
+          "UPI000C5BE4DF",
+          "UPI000C5CC412",
+          "UPI000C5E0149",
+          "UPI000C6BD8FD",
+          "UPI001323E6C3",
+          "UPI00175EA64D",
+          "UPI0017BFC00B",
+          "UPI0017D138B1",
+          "UPI0017EAF9C2",
+          "UPI0018059BEA",
+          "UPI00182442A0",
+          "UPI0018453457",
+          "UPI0019DFB1BE",
+          "UPI001B6BBCC3",
+          "UPI001D27EA4D",
+          "UPI001D760E97",
+          "UPI0023889594",
+          "UPI0023A5F01A",
+          "UPI00246DC4D3",
+          "UPI0026545672",
+          "UPI0027604B1B",
+          "UPI0027633B27",
+          "UPI00280784AC",
+          "UPI002A15295C",
+          "UPI002A473662",
+          "UPI002B132463",
+          "UPI002B175404",
+          "UPI002B7B54BF",
+          "UPI002BC647B0",
+          "UPI002BF31F9C",
+          "UPI002C19B1A9",
+          "UPI002C8ADD85",
+          "UPI002CBBC919",
+          "UPI002E9B505F",
+          "UPI002EC37DC0",
+          "UPI002F01A70D",
+          "UPI00312AF0AA",
+          "UPI003170F25A",
+          "UPI0031724D01",
+          "UPI0031774214",
+          "UPI0031798BB7",
+          "UPI0032925616",
+          "UPI003292D3F8",
+          "UPI003479498D",
+          "UPI0034B6CD7F",
+          "UPI0035E848CF",
+          "UPI003619772E",
+          "UPI00375A5514",
+          "UPI00375AF256",
+          "UPI003778B06D",
+          "UPI00378210E3",
+          "UPI00391FEEC8",
+          "UPI003A06F57D",
+          "UPI003C5A808A",
+          "UPI003C5C46CC",
+          "UPI003C913D9F",
+          "UPI003E956F83",
+          "UPI0041D28DE4",
+          "UPI004248CFDE",
+          "UPI00425C6CB4",
+          "UPI00439C1037",
+          "UPI0043EB3A2C",
+          "UPI0043ED3E2C",
+          "UPI0043EE54E6",
+          "UPI0043EEF00D",
+          "UPI0043F13642",
+          "UPI0044042959",
+          "UPI004408AB7B",
+          "UPI00440DDFFA",
+          "UPI0044251FA7",
+          "UPI0044259C15",
+          "UPI00448A2628",
+          "UPI00449F1F53",
+          "UPI004516BCAB",
+          "UPI00451C6821",
+          "UPI004523A499",
+          "UPI004537306B",
+          "UPI004569F5E6",
+          "UPI004574DF97",
+          "UPI0045B1A307",
+          "UPI0045E681C1",
+          "UPI00469EFB16",
+          "UPI0046A84569",
+          "UPI0046BEB9D9",
+          "WP_005577755.1",
+          "WP_082229494.1",
+          "WP_089649823.1",
+          "WP_089650163.1",
+          "WP_089676151.1",
+          "WP_089676152.1",
+          "WP_101477168.1",
+          "WP_101932248.1",
+          "WP_115821745.1",
+          "WP_121571358.1",
+          "WP_121598601.1",
+          "WP_179208111.1",
+          "WP_256948863.1",
+          "WP_268541811.1",
+          "WP_271970541.1",
+          "WP_288070943.1",
+          "WP_290899719.1",
+          "WP_292461140.1",
+          "WP_305309584.1",
+          "WP_342788072.1",
+          "WP_343241276.1",
+          "WP_367184466.1",
+          "WP_382269280.1",
+          "WP_424416734.1",
+          "WP_435070318.1",
+          "WP_456365569.1",
+          "WP_456369931.1",
+          "WP_456444237.1",
+          "WP_496365306.1"
+        ]
+      }
+    },
+    "structural_clusters": {
+      "n_clusters": 96,
+      "n_domains": 430,
+      "status": {
+        "leaf_representative": 430
+      },
+      "file": {
+        "file": "input/archellins_280plus_table_filtered.xlsx",
+        "format": "xlsx",
+        "sheet": "Sheet1",
+        "columns": [
+          "upi",
+          "all_identical_accessions",
+          "Cluster_ID",
+          "length_aa",
+          "organism",
+          "taxid",
+          "kingdom",
+          "phylum",
+          "niche",
+          "nuc_acc",
+          "criteria_met",
+          "flaI_walkerA_exact",
+          "accessory_operon_genes",
+          "tandem_cluster_size",
+          "che_closest_gene",
+          "isoelectric_Point",
+          "acidic_AA_Percent"
+        ],
+        "columns_read": [
+          "upi",
+          "Cluster_ID"
+        ],
+        "columns_not_read": [
+          "all_identical_accessions",
+          "length_aa",
+          "organism",
+          "taxid",
+          "kingdom",
+          "phylum",
+          "niche",
+          "nuc_acc",
+          "criteria_met",
+          "flaI_walkerA_exact",
+          "accessory_operon_genes",
+          "tandem_cluster_size",
+          "che_closest_gene",
+          "isoelectric_Point",
+          "acidic_AA_Percent"
+        ],
+        "n_rows": 430,
+        "n_empty_rows_dropped": 0,
+        "sha256": "f5cfe24d5eff885f9c1bac243a5930fe66d246ae3c992eacbbde3d4dcfe50544",
+        "n_members": 430,
+        "n_clusters": 96,
+        "cluster_ids": "1-96",
+        "cluster_ids_consecutive": true,
+        "numbered_by_size": true,
+        "n_singleton_clusters": 57,
+        "member_id_types": {
+          "uniparc_id": 424,
+          "other": 1,
+          "ncbi_accession_no_version": 5
+        },
+        "member_id_not_upper_case": [],
+        "representative_rule": "first member of the cluster in file order (the list names no representative; label only)",
+        "loader": "lib.cluster_list.load_cluster_list",
+        "expected_checked": {
+          "n_members": 430,
+          "n_clusters": 96
+        }
+      },
+      "checks": {
+        "n_members": 430,
+        "n_clusters": 96,
+        "members_on_tree": 430,
+        "all_members_on_tree": true,
+        "rows_per_cluster_equal_list": true,
+        "domains_on_leaves_per_cluster_equal_list": true,
+        "expected": {
+          "n_members": 430,
+          "n_clusters": 96,
+          "members_on_tree": 430
+        }
+      },
+      "mapping": {
+        "n_members": 430,
+        "member_id_type": {
+          "uniparc_id": 424,
+          "other": 1,
+          "ncbi_accession_no_version": 5
+        },
+        "match_basis": {
+          "uniparc_id": 424,
+          "step15_file_name": 1,
+          "ncbi_accession_base": 5
+        },
+        "status_archaellin": {
+          "leaf_representative": 430
+        },
+        "step15_cross_check": {
+          "members_in_step15_table": 315,
+          "with_a_step15_hit": 315,
+          "members_whose_model_file_has_a_step15_hit": 430,
+          "differences": 0
+        },
+        "ncbi_accession_matches": {
+          "WP_505377257": "WP_505377257.1",
+          "WP_498174025": "WP_498174025.1",
+          "WP_518340066": "WP_518340066.1",
+          "WP_496641157": "WP_496641157.1",
+          "WP_510979341": "WP_510979341.1"
+        },
+        "ncbi_accession_all_versions_in_database": {
+          "WP_505377257": [
+            "WP_505377257.1"
+          ],
+          "WP_498174025": [
+            "WP_498174025.1"
+          ],
+          "WP_518340066": [
+            "WP_518340066.1"
+          ],
+          "WP_496641157": [
+            "WP_496641157.1"
+          ],
+          "WP_510979341": [
+            "WP_510979341.1"
+          ]
+        },
+        "hit_not_in_tree": {},
+        "not_a_hit": {},
+        "leaves_with_several_members_archaellin": {},
+        "cut_domain_file_match": {
+          "name": 430
+        },
+        "members_without_cut_domain_file": [],
+        "cut_domain_files_not_in_cluster_file": [],
+        "search_database_scan": {
+          "groups": 24206510,
+          "seconds": 27.4
+        }
+      },
+      "leaves_with_cluster": 430,
+      "leaves_with_cluster_1_to_15_only": 288,
+      "leaves_with_cluster_16_plus_only": 142,
+      "leaves_with_several_clusters": 0
+    },
+    "compare_itol": null
+  },
+  "notes": [
+    "USER 2026-11-24: no iTOL files; one per-leaf CSV (columns in docs/RESULT_TABLES.md).",
+    "Replaces scripts/09_itol.py (superseded).",
+    "USER 2026-12-02: structural clusters from the new list (config inputs.structure_clusters, one row per protein, read by lib.cluster_list.load_cluster_list); cluster numbers are not comparable with the 117-cluster file used until 2026-12-02."
+  ]
+}

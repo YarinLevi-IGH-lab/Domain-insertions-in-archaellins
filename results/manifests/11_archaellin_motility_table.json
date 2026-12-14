@@ -1,0 +1,134 @@
+{
+  "step": "11_archaellin_motility_table",
+  "run_utc": "2026-11-24T15:24:49+00:00",
+  "python": "3.11.3",
+  "params": {
+    "window_kb": 20,
+    "tree": "archaellin",
+    "table": "data/interim/archaellin_records_all.tsv",
+    "record_definition": "archaellin tree set (step 07), best_ref_class archaellin (USER 2026-11-24: annotation on the one tree; until 2026-11-24 the helix_all set)",
+    "definitions": {
+      "record": "one unique sequence of the tree (config motility_annotation.tree, here 'archaellin'); record_id = its representative accession in the searched database",
+      "archaellin": "PSI-BLAST hit whose best full-length BLASTP reference class = archaellin (not pilin, FlaG, none) and that passed the alpha1-helix coverage stage (>= 50% of the 67-residue query, the seed's master sequence); hits removed by step 07's all-trees stages (the sequence-quality filter, hits with two or more base-helix copies, curated exclusions) are not records",
+      "has_FlaH_locus": "FlaH gene within +/-20 kb (step 05 final call, homology preferred); FlaI/FlaJ and the H/I/J class are given separately",
+      "has_tandem_archaellin": "another archaellin (hit with archaellin class, or non-hit with a high-confidence homology/competitive N-terminal call) in the same gene cluster, <= 2 genes apart",
+      "has_chemotaxis_gene": "any chemotaxis gene (Che proteins incl. CheY, or MCP) within +/-20 kb; n_core_che_window counts CheA/B/C/D/F/R/W",
+      "window_status": "'full window': the +/-20 kb window lies inside the contig (an absent gene is absent); 'contig ends inside window': a contig end falls inside the window (an absent gene may lie beyond the contig end: absence unverified); 'no genomic location': no CDS location (UniParc-only record without an NCBI record, or no NCBI IPG location): not assessed",
+      "*_status (FlaH_locus, tandem_archaellin, chemotaxis_gene)": "yes / no (full window examined) / not found (contig ends inside window) / not assessed (no genomic location)",
+      "criteria_combination": "the criteria met (FlaH+tandem+Che ... Che only); if none: none (full window examined) / none found (contig ends inside window) / not assessed (no genomic location)",
+      "all_identical_accessions": "every NCBI/UniParc identifier sharing the identical sequence",
+      "archaellin_tree_leaf": "accession of the tree leaf that stands for the record (the record itself: the tree has no redundancy reduction since USER 2026-11-24)"
+    }
+  },
+  "inputs": [
+    {
+      "path": "data\\interim\\tree_set_archaellin_clusters.tsv",
+      "sha256": "87034d1d03f3563a2acc2aa4eb9120d4fae08d3fb410379f0fc161d48fa2d975",
+      "bytes": 2888147,
+      "lines": 6944
+    },
+    {
+      "path": "results\\annotation\\genomic_context.tsv",
+      "sha256": "851a85319e6f06b2731f14c366dc03946185da7a51072d246a351ca6b9f71079",
+      "bytes": 4920792,
+      "lines": 6869
+    },
+    {
+      "path": "data\\interim\\tandem_archaellins.tsv",
+      "sha256": "d27d7513750257aa96963c63dafdc5907504792e66e4a54d10ef0a07d8ae2d1f",
+      "bytes": 241766,
+      "lines": 6599
+    },
+    {
+      "path": "results\\annotation\\ecology.tsv",
+      "sha256": "0873b5ac42de8b9d55f5339f57af0251b909bc320fe1f315a4b099052b5ae8dd",
+      "bytes": 7426481,
+      "lines": 6869
+    },
+    {
+      "path": "data\\interim\\blastdb_archaea\\identical_groups.tsv.gz",
+      "sha256": "83eb749336e8b25f398719506133f30bdeb795a987014fb4d338cf04325aec74",
+      "bytes": 243885765
+    }
+  ],
+  "outputs": [
+    {
+      "path": "data\\interim\\archaellin_records_all.tsv",
+      "sha256": "28da58378f5493fec087bc838964829aa3e9432d1abdba5cc76066956b3ce154",
+      "bytes": 3737415,
+      "lines": 6944
+    },
+    {
+      "path": "results\\tables\\archaellins_FlaH_tandem_chemotaxis.csv",
+      "sha256": "bceb964cc3d29dea3627dc2eb6f992a7b20fb9147a3ed10d21cd1444802115f4",
+      "bytes": 2809417,
+      "lines": 4997
+    }
+  ],
+  "stats": {
+    "tree": "archaellin",
+    "n_archaellin_records": 6943,
+    "n_listed": 4996,
+    "n_by_criterion": {
+      "has_FlaH_locus": 3323,
+      "has_tandem_archaellin": 4096,
+      "has_chemotaxis_gene": 2062
+    },
+    "combinations": {
+      "has_FlaH_locus;has_tandem_archaellin;has_chemotaxis_gene": 1426,
+      "has_tandem_archaellin": 1260,
+      "has_FlaH_locus;has_tandem_archaellin": 1182,
+      "has_FlaH_locus": 492,
+      "has_tandem_archaellin;has_chemotaxis_gene": 228,
+      "has_FlaH_locus;has_chemotaxis_gene": 223,
+      "has_chemotaxis_gene": 185
+    },
+    "criteria_combination": {
+      "none found (contig ends inside window)": 1077,
+      "FlaH+tandem+Che": 1426,
+      "FlaH only": 492,
+      "FlaH+tandem": 1182,
+      "tandem only": 1260,
+      "not assessed (no genomic location)": 420,
+      "none (full window examined)": 450,
+      "tandem+Che": 228,
+      "Che only": 185,
+      "FlaH+Che": 223
+    },
+    "window_status": {
+      "contig ends inside window": 3578,
+      "full window": 2945,
+      "no genomic location": 420
+    },
+    "no_criterion_by_window_status": {
+      "contig ends inside window": 1077,
+      "no genomic location": 420,
+      "full window": 450
+    },
+    "status_per_criterion": {
+      "FlaH_locus_status": {
+        "not found (contig ends inside window)": 2324,
+        "yes": 3323,
+        "no (full window examined)": 876,
+        "not assessed (no genomic location)": 420
+      },
+      "tandem_archaellin_status": {
+        "not found (contig ends inside window)": 1548,
+        "yes": 4096,
+        "no (full window examined)": 879,
+        "not assessed (no genomic location)": 420
+      },
+      "chemotaxis_gene_status": {
+        "not found (contig ends inside window)": 2954,
+        "yes": 2062,
+        "no (full window examined)": 1507,
+        "not assessed (no genomic location)": 420
+      }
+    },
+    "records_by_id_source": {
+      "ncbi_snapshot": 3780,
+      "uniparc": 3163
+    }
+  },
+  "notes": []
+}

@@ -1,0 +1,125 @@
+{
+  "step": "06_ecology",
+  "run_utc": "2026-11-16T06:53:24+00:00",
+  "python": "3.11.3",
+  "params": {
+    "input": "data\\interim\\annotation_input.tsv",
+    "rules_file": "config/niche_rules.yaml",
+    "rules_version": 1,
+    "batch_size": 200,
+    "ncbi_tool": "archaellin_pipeline_bgu",
+    "retrieval_started_utc": "2026-11-16T06:52:42+00:00",
+    "data_sources": [
+      "NCBI IPG (efetch db=ipg rettype=ipg)",
+      "NCBI Protein GenPept (efetch db=protein rettype=gp)",
+      "NCBI Assembly (esearch/esummary db=assembly)",
+      "NCBI BioSample (efetch db=biosample)",
+      "NCBI Taxonomy (efetch db=taxonomy)",
+      "elink nuccore->assembly / nuccore->biosample (fallback)"
+    ],
+    "note": "Raw responses cached under data/raw/ncbi_eutils; each first retrieval logged with UTC time in logs/api_calls.jsonl."
+  },
+  "inputs": [
+    {
+      "path": "data\\interim\\annotation_input.tsv",
+      "sha256": "8ef15bbbd7d352a7dd8dbfaf91a8d9e069cf3c1da56fd42f0008383ae959b5a4",
+      "bytes": 286086,
+      "lines": 6869
+    },
+    {
+      "path": "config\\niche_rules.yaml",
+      "sha256": "23e635c0929fa7768751abee55aba8b55166684ee27f002f08a8b9f66cae872b",
+      "bytes": 17336
+    }
+  ],
+  "outputs": [
+    {
+      "path": "results\\annotation\\ecology.tsv",
+      "sha256": "0873b5ac42de8b9d55f5339f57af0251b909bc320fe1f315a4b099052b5ae8dd",
+      "bytes": 7426481,
+      "lines": 6869
+    },
+    {
+      "path": "data\\interim\\biosample_attributes_long.tsv",
+      "sha256": "66822b19d416daf904d2a80cffb8ec5a8d586b60b0f7399cc5030843d80b6f97",
+      "bytes": 6045025,
+      "lines": 75991
+    }
+  ],
+  "stats": {
+    "n_proteins": 6868,
+    "n_ipg_ok": 6600,
+    "n_with_assembly": 6580,
+    "n_unique_assemblies": 3135,
+    "n_with_biosample": 6671,
+    "n_unique_biosamples": 3064,
+    "n_unique_taxids": 1239,
+    "n_metagenome_derived": 3938,
+    "niche_category": {
+      "Halophile": 2339,
+      "Mesophile": 1585,
+      "Unknown": 1584,
+      "Thermophile": 1354,
+      "Halothermophile": 6
+    },
+    "niche_category_4": {
+      "Halophile": 2345,
+      "Mesophile": 1585,
+      "Unknown": 1584,
+      "Thermophile": 1354
+    },
+    "niche_evidence_level": {
+      "biosample_text": 3605,
+      "none": 1584,
+      "taxonomy": 1573,
+      "biosample_numeric": 106
+    },
+    "habitat": {
+      "other/unknown": 1478,
+      "hypersaline": 1312,
+      "hydrothermal/hot spring": 1192,
+      "marine": 613,
+      "marine sediment": 611,
+      "wastewater/bioreactor": 511,
+      "freshwater": 458,
+      "subsurface": 340,
+      "soil": 273,
+      "host-associated": 80
+    },
+    "genome_source": {
+      "MAG": 3938,
+      "isolate/other": 2639,
+      "unknown": 197,
+      "SAG": 94
+    }
+  },
+  "notes": [
+    "niche rules: see config/niche_rules.yaml header (evidence hierarchy numeric > text > taxonomy)."
+  ],
+  "api_requests": {
+    "live_requests": {
+      "ncbi_eutils": 4
+    },
+    "cache_hits": {
+      "ncbi_eutils": 426
+    },
+    "cached_responses": {
+      "ncbi_eutils": {
+        "n_distinct_cached_responses": 426,
+        "n_with_logged_first_retrieval": 426,
+        "first_retrieval_utc_min": "2026-10-18T15:30:37+00:00",
+        "first_retrieval_utc_max": "2026-11-16T06:40:52+00:00",
+        "first_retrieval_by_date": {
+          "2026-10-18": 35,
+          "2026-10-19": 385,
+          "2026-11-15": 5,
+          "2026-11-16": 1
+        }
+      }
+    },
+    "cached_id_batches": {
+      "replayed": 426,
+      "new": 4
+    }
+  }
+}

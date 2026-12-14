@@ -6,10 +6,7 @@ Code for the computational analyses in:
 > Grossman-Haham I. *Domain insertions in archaellins create distinct archaella filament architectures.*
 > Nature Communications.
 
-The code finds candidate archaellins across Archaea with one PSI-BLAST search, filters them in documented steps,
-builds one tree of the 6,943 candidate archaellins, annotates every leaf (taxonomy, ecological niche, genomic
-context), clusters the AlphaFold models of the 430 inserted regions by sequence and structure, and compares the
-sequence divergence of the inserted and canonical regions.
+The code identifies candidate archaellins in a local database of all archaeal protein records in NCBI Protein and UniParc (taxonomy ID 2157), using a PSI-BLAST search seeded with an alignment of the N-terminal regions of 18 confirmed archaellins (7,171 hits). After sequence-quality filtering, hits are classified by full-length BLASTP against a set of reference archaeal proteins, yielding 6,943 candidate archaellins. The code builds an approximate maximum-likelihood tree of these sequences and annotates each with its taxonomy, the ecological niche of its source organism and its motility-associated genomic context. For the 430 candidate archaellins predicted to contain inserted domains (identified by inspection of AlphaFold models), it filters the models of the inserted regions by secondary-structure content (389 models), clusters them by sequence and then by structure (61 clusters), and, for the 23 largest clusters, compares the pairwise sequence identities and evolutionary distances of the inserted and canonical regions.
 
 | | |
 |---|---|

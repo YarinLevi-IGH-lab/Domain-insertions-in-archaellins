@@ -51,7 +51,6 @@ Steps are named `NN_name.py` in `scripts/`; shared code is in `scripts/lib/`.
 
 | Item | Needed for |
 |---|---|
-| `data/raw/`: the database snapshot (NCBI Protein Archaea 2026-10-19; UniParc 2026_03) and every cached web response (~6 GB) | Reproducing the hit counts, tree and annotations |
 | `results/tree/`: the alignment and the tree | Every figure step without re-running step 08 |
 | `results/tables/cut_domain_nt_pairs.csv` (step 19) and `cut_domain_profile_homology_pairs.csv` (step 21) | Step 33 without re-running 19 and 21 |
 
@@ -69,7 +68,7 @@ models that step 33 reads.
 - **Python 3.11** (3.11.3 used); packages in [env_requirements.txt](env_requirements.txt).
 - **Google Chrome** installed (Kaleido 1.x needs it to write the static Plotly figures).
 - About **40 GB** free disk.
-- An **NCBI API key** (free), for any step not fully cached in `data/raw/`.
+- An **NCBI API key** (free)
 
 | Program | Version | Used by |
 |---|---|---|
@@ -164,10 +163,7 @@ Standalone scripts (set the paths at the top of each), run once to make the clus
 
 ## Reproducing the published numbers
 
-The search database is a fixed snapshot (NCBI Protein, Archaea, taxid 2157, 2026-10-19 08:52 UTC; UniParc
-2026_03), archived in `data/raw/` in the Zenodo data record together with every cached web response. Use it and skip
-steps 03a/03c: downloading again gives today's records, and step 07 then stops at the check
-`expected_n_leaves: 6943` in `config/config.yaml`.
+The search database is a fixed snapshot: NCBI Protein, Archaea (taxid 2157), downloaded on 2026-10-19 (08:52 UTC), merged with UniParc release 2026_03. The snapshot itself is not archived; its query, date, release and record counts are recorded in results/manifests/03a_download_archaea_proteins.json, 03c_download_uniparc_archaea.json and 03b_local_psiblast_build__blastdb_archaea.json, and the 6,943 sequences in the tree are listed, with their accessions, in results/tables/tree_leaf_annotations.csv. Steps 03a and 03c download the current records, so hit counts and the tree will differ from those in the paper. Step 07 then stops at the check expected_n_leaves: 6943 in config/config.yaml; to continue with a new snapshot, change or remove that value. The annotation steps (05, 06, taxonomy) likewise download the current records.
 
 
 ## Citation
